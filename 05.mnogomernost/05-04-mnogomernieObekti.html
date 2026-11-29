@@ -43,104 +43,241 @@
 
         <h2>Многомерные объекты в JavaScript</h2>
 
-        Многомерными могут быть не только массивы, но и объекты, вот пример:
+        <p>Многомерными могут быть не только массивы, но и объекты, вот пример:</p>
 
-        let obj = {
-        a: {
-        key1: 'a1',
-        key2: 'a2',
-        key3: 'a3',
-        },
-        b: {
-        key1: 'b1',
-        key2: 'b2',
-        key3: 'b3',
-        },
-        c: {
-        1: 'c1',
-        2: 'c2',
-        3: 'c3',
-        },
-        }
-        Давайте выведем какие-нибудь элементы нашего объекта:
 
-        console.log(obj['a']['key1']); // выведет 'a1'
-        console.log(obj['c'][1]); // выведет 'c1'
-        Можно также обращаться к элементам как к свойствам, то есть через точку:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>a: {
+<span class="-n"></span>key1: 'a1',
+<span class="-n"></span>key2: 'a2',
+<span class="-n"></span>key3: 'a3',
+<span class="-n"></span>},
+<span class="-n"></span> b: {
+<span class="-n"></span>key1: 'b1',
+<span class="-n"></span>key2: 'b2',
+<span class="-n"></span>key3: 'b3',
+<span class="-n"></span>},
+<span class="-n"></span>c: {
+<span class="-n"></span>1: 'c1',
+<span class="-n"></span>2: 'c2',
+<span class="-n"></span>3: 'c3',
+<span class="-n"></span>},
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        console.log(obj.a.key1); // выведет 'a1'
-        Можно комбинировать оба способа:
+        <p>Давайте выведем какие-нибудь элементы нашего объекта:</p>
 
-        console.log(obj['a'].key1); // выведет 'a1'
-        console.log(obj.a['key1']); // выведет 'a1'
-        А вот если ключ представляет собой число, то его нельзя использовать как свойство:
+        <p>console.log(obj['a']['key1']); // выведет 'a1'</p>
+        <p>console.log(obj['c'][1]); // выведет 'c1'</p>
 
-        console.log(obj.c.1); // будет ошибка
-        А вот так будет работать:
+        <p>Можно также обращаться к элементам как к свойствам, то есть через точку:</p>
 
-        console.log(obj.c[1]); // выведет 'c1'
-        Задача 1⋕js.Pm.Md.MO.1
+        <p>console.log(obj.a.key1); // выведет 'a1'</p>
+        <p>Можно комбинировать оба способа:</p>
 
-        Дан следующий объект:
+        <p>console.log(obj['a'].key1); // выведет 'a1'</p>
+        <p>console.log(obj.a['key1']); // выведет 'a1'</p>
+        <p>А вот если ключ представляет собой число, то его нельзя использовать как свойство:</p>
 
-        let obj = {
-        key1: {
-        key1: 1,
-        key2: 2,
-        key3: 3,
-        },
-        key2: {
-        key1: 4,
-        key2: 5,
-        key3: 6,
-        },
-        key3: {
-        key1: 7,
-        key2: 8,
-        key3: 9,
-        },
-        }
-        Найдите сумму элементов приведенного объекта.
+        <p>console.log(obj.c.1); // будет ошибка</p>
+        <p>А вот так будет работать:</p>
 
-        Задача 2⋕js.Pm.Md.MO.2
+        <p>console.log(obj.c[1]); // выведет 'c1'</p>
 
-        Дан следующий объект:
+        <h3>Задача 1</h3>
 
-        let obj = {
-        1: {
-        1: 'a1',
-        2: 'a2',
-        3: 'a3',
-        },
-        2: {
-        1: 'b1',
-        2: 'b2',
-        3: 'b3',
-        },
-        3: {
-        1: 'c1',
-        2: 'c2',
-        3: 'c3',
-        },
-        }
-        Выведите на экран элемент 'b2' и элемент 'c1'.
+        <p>Дан следующий объект:</p>
 
-        Задача 3⋕js.Pm.Md.MO.3
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>key1: {key1: 1, key2: 2, key3: 3,},
+<span class="-n"></span>key2: {key1: 4, key2: 5, key3: 6,},
+<span class="-n"></span>key3: {key1: 7, key2: 8, key3: 9,},
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Дан следующий объект:
+        <p>Найдите сумму элементов приведенного объекта.</p>
 
-        let obj = {
-        key1: {
-        a: 1, b: 2, c: {
-        d: 3,
-        e: 4,
-        }, f: 5,
-        },
-        key2: {
-        g: 6, h: 7,
-        },
-        }
-        Найдите сумму всех элементов-чисел.
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>    key1: {key1: 1, key2: 2, key3: 3,},
+<span class="-n"></span>    key2: {key1: 4, key2: 5, key3: 6,},
+<span class="-n"></span>    key3: {key1: 7, key2: 8, key3: 9,},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>for (const outerKey in obj1) {
+<span class="-n"></span>    const innerObj = obj1[outerKey];
+<span class="-n"></span>    for (const innerKey in innerObj) {
+<span class="-n"></span>        sum += innerObj[innerKey];
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>console.log(sum);
+// 45
+</pre>
+        </div>
+
+        <script>
+            let obj1 = {
+                key1: { key1: 1, key2: 2, key3: 3, },
+                key2: { key1: 4, key2: 5, key3: 6, },
+                key3: { key1: 7, key2: 8, key3: 9, },
+            }
+
+            let sum = 0;
+
+            for (const outerKey in obj1) {
+                const innerObj = obj1[outerKey];
+                for (const innerKey in innerObj) {
+                    sum += innerObj[innerKey];
+                }
+            }
+
+            console.log(sum);
+
+
+        </script>
+
+
+
+
+        <h3>Задача 2</h3>
+
+        <p>Дан следующий объект:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>
+<span class="-n"></span>1: {1: 'a1',2: 'a2',3: 'a3',},
+<span class="-n"></span>2: {1: 'b1',2: 'b2',3: 'b3',},
+<span class="-n"></span>3: {1: 'c1',2: 'c2',3: 'c3',},
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p> Выведите на экран элемент 'b2' и элемент 'c1'.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>
+<span class="-n"></span>1: {1: 'a1',2: 'a2',3: 'a3',},
+<span class="-n"></span>2: {1: 'b1',2: 'b2',3: 'b3',},
+<span class="-n"></span>3: {1: 'c1',2: 'c2',3: 'c3',},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj2[2][2]);
+<span class="-n"></span>console.log(obj2[3][1]);
+</pre>
+        </div>
+
+        <script>
+            let obj2 = {
+
+                1: { 1: 'a1', 2: 'a2', 3: 'a3', },
+                2: { 1: 'b1', 2: 'b2', 3: 'b3', },
+                3: { 1: 'c1', 2: 'c2', 3: 'c3', },
+            }
+
+            console.log(obj2[2][2]);
+            console.log(obj2[3][1]);
+        </script>
+
+
+        <h3>Задача 3</h3>
+
+        <p>Дан следующий объект:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>
+<span class="-n"></span>key1: {a: 1, b: 2, c: { d: 3, e: 4,}, f: 5,},
+<span class="-n"></span>key2: {g: 6, h: 7,},
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p> Найдите сумму всех элементов-чисел.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>
+<span class="-n"></span>    key1: {a: 1, b: 2, c: { d: 3, e: 4,}, f: 5,},
+<span class="-n"></span>    key2: {g: 6, h: 7,},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function sumNumbers(data) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>    for (const key in data) {
+<span class="-n"></span>        const value = data[key];
+
+<span class="-n"></span>        if (typeof value === 'number') {
+<span class="-n"></span>           sum += value;
+<span class="-n"></span>        } else if (typeof value === 'object' && value !== null) {
+// Рекурсивно считаем сумму внутри вложенного объекта
+<span class="-n"></span>           sum += sumNumbers(value);
+<span class="-n"></span>    }
+// Если встретится массив или другой тип  —  можно добавить обработку,
+// но для этой задачи достаточно объектов и чисел.
+<span class="-n"></span>    }
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+
+<span class="-n"></span>const total = sumNumbers(obj);
+<span class="-n"></span>console.log(total);
+// 28
+</pre>
+        </div>
+
+        <script>
+            let obj = {
+
+                key1: { a: 1, b: 2, c: { d: 3, e: 4, }, f: 5, },
+                key2: { g: 6, h: 7, },
+            }
+
+            function sumNumbers(data) {
+                let sum = 0;
+                for (const key in data) {
+                    const value = data[key];
+
+                    if (typeof value === 'number') {
+                        sum += value;
+                    } else if (typeof value === 'object' && value !== null) {
+                        // Рекурсивно считаем сумму внутри вложенного объекта
+                        sum += sumNumbers(value);
+                    }
+                    // Если встретится массив или другой тип — можно добавить обработку,
+                    // но для этой задачи достаточно объектов и чисел.
+                }
+                return sum;
+            }
+
+            const total = sumNumbers(obj);
+            console.log(total);
+        </script>
 
 
 

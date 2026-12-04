@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="05-04-mnogomernieObekti.html">Многомерные
                 объекты в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="05-06-kluziIzPeremenVmnogStrukt.html">Ключи из переменных в многомерных структурах
+                JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -41,58 +42,108 @@
 
         <h2>Перебор многомерных объектов в JavaScript</h2>
 
-        Пусть дан следующий двухмерный массив:
+        <p>Пусть дан следующий двухмерный массив:</p>
 
-        let obj = {
-        a: {
-        1: 'a1',
-        2: 'a2',
-        3: 'a3',
-        },
-        b: {
-        1: 'b1',
-        2: 'b2',
-        3: 'b3',
-        },
-        c: {
-        1: 'c1',
-        2: 'c2',
-        3: 'c3',
-        },
-        }
-        Давайте выведем все его элементы на экран. Для этого нам необходимо запустить два вложенных друг в друга цикла
-        for-in:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>
+<span class="-n"></span>a: {1: 'a1', 2: 'a2', 3: 'a3',},
+<span class="-n"></span>b: {1: 'b1', 2: 'b2', 3: 'b3',},
+<span class="-n"></span>c: {1: 'c1', 2: 'c2', 3: 'c3',},
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        for (let key in obj) {
-        let subObj = obj[key];
+        <p>Давайте выведем все его элементы на экран. Для этого нам необходимо запустить два вложенных друг в друга
+            цикла for-in: </p>
 
-        for (let subKey in subObj) {
-        console.log(subObj[subKey]);
-        }
-        }
-        Задача 1⋕js.Pm.Md.MOI.1
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let key in obj) {
+<span class="-n"></span>let subObj = obj[key];
+<span class="-n"></span>for (let subKey in subObj) {
+<span class="-n"></span>    console.log(subObj[subKey]);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Дан следующий объект:
+        <script>
+            let obj = {
 
-        let obj = {
-        1: {
-        1: 11,
-        2: 12,
-        3: 13,
-        },
-        2: {
-        1: 21,
-        2: 22,
-        3: 23,
-        },
-        3: {
-        1: 24,
-        2: 25,
-        3: 26,
-        },
-        }
-        Используя циклы, найдите сумму элементов этого объекта.
+                a: { 1: 'a1', 2: 'a2', 3: 'a3', },
+                b: { 1: 'b1', 2: 'b2', 3: 'b3', },
+                c: { 1: 'c1', 2: 'c2', 3: 'c3', },
+            }
 
+            for (let key in obj) {
+                let subObj = obj[key];
+                for (let subKey in subObj) {
+                    console.log(subObj[subKey]);
+                }
+            }
+
+
+        </script>
+
+
+        <h3>Задача 1</h3>
+
+        <p> Дан следующий объект:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>1: {1: 11, 2: 12, 3: 13,},
+<span class="-n"></span>2: {1: 21, 2: 22, 3: 23,},
+<span class="-n"></span>3: {1: 24, 2: 25, 3: 26,},
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>Используя циклы, найдите сумму элементов этого объекта.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj1 = {
+<span class="-n"></span>1: {1: 11, 2: 12, 3: 13,},
+<span class="-n"></span>2: {1: 21, 2: 22, 3: 23,},
+<span class="-n"></span>3: {1: 24, 2: 25, 3: 26,},
+<span class="-n"></span>}
+<span class="-n"></span>let sum1 = 0;
+<span class="-n"></span>for (let key1 in obj1) {
+<span class="-n"></span>for (let subKey1 in subObj1) {
+<span class="-n"></span>sum1 += subObj1[subKey1];
+<span class="-n"></span>}
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write('sum1 = ', sum1);
+</pre>
+        </div>
+
+        <script>
+            let obj1 = {
+                1: { 1: 11, 2: 12, 3: 13, },
+                2: { 1: 21, 2: 22, 3: 23, },
+                3: { 1: 24, 2: 25, 3: 26, },
+            }
+            let sum1 = 0;
+
+            for (let key1 in obj1) {
+                let subObj1 = obj1[key1];
+                for (let subKey1 in subObj1) {
+                    sum1 += subObj1[subKey1];
+                }
+            }
+            document.write('sum1 = ', sum1);
+        </script>
 
 
 

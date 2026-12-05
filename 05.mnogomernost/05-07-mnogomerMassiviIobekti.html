@@ -28,7 +28,8 @@
                     JavaScript</a><span class="arrow-right">&rarr;</span>
             </a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="05-08-pereborMnogomerKombinaci.html">Перебор многомерных комбинаций в
+                JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -44,75 +45,159 @@
 
         <h2>Многомерные массивы и объекты в JavaScript</h2>
 
-        Можно комбинировать многомерные массивы и объекты, создавая различные конструкции.
+        <p> Можно комбинировать многомерные массивы и объекты, создавая различные конструкции.</p>
 
-        Давайте, к примеру, сделаем объект, содержащий внутри себя массивы:
+        <p>Давайте, к примеру, сделаем объект, содержащий внутри себя массивы:</p>
 
-        let days = {
-        'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
-        'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
-        };
-        Выведем какие-нибудь элементы из этого объекта:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let days = {
+<span class="-n"></span>'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
+<span class="-n"></span>'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
+<span class="-n"></span>};
+</pre>
+        </div>
+        <p>Выведем какие-нибудь элементы из этого объекта:</p>
 
-        console.log(days['ru'][0]); // выведет 'пн'
-        console.log(days['en'][2]); // выведет 'wd'
-        Массив объектов
-        А вот в следующем примере вы можете наблюдать массив, состоящий из объектов:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(days['ru'][0]); // выведет 'пн'
+<span class="-n"></span>console.log(days['en'][2]); // выведет 'wd'
+</pre>
+        </div>
 
-        let users = [
-        {
-        name: 'name1',
-        age: 31,
-        },
-        {
-        name: 'name2',
-        age: 32,
-        },
-        {
-        name: 'name3',
-        age: 33,
-        },
-        ];
-        Давайте выведем данные какого-либо из юзеров на экран:
+        <h2>Массив объектов</h2>
 
-        console.log(users[1]); // выведет {name: 'name2', age: 32}
-        А теперь выведем имя юзера из элемента массива с номером 1:
+        <p>А вот в следующем примере вы можете наблюдать массив, состоящий из объектов:</p>
 
-        console.log(users[1]['name']); // выведет 'name2'
-        Можно также использовать обращение через точку:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let users = [
+<span class="-n"></span>{name: 'name1',age: 31,},
+<span class="-n"></span>{name: 'name2',age: 32,},
+<span class="-n"></span>{name: 'name3',age: 33,},
+<span class="-n"></span>];
+</pre>
+        </div>
 
-        console.log(users[1].name); // выведет 'name2'
-        Задача 1⋕js.Pm.Md.MS.1
+        <p>Давайте выведем данные какого-либо из юзеров на экран:</p>
 
-        Дан следующий массив работников:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(users[1]); // выведет {name: 'name2', age: 32}
+</pre>
+        </div>
 
-        let employees = [
-        {
-        name: 'name1',
-        salary: 300,
-        },
-        {
-        name: 'name2',
-        salary: 400,
-        },
-        {
-        name: 'name3',
-        salary: 500,
-        },
-        ];
-        Выведите на экран сумму зарплат первого и второго работников.
+        <p>А теперь выведем имя юзера из элемента массива с номером 1:</p>
 
-        Задача 2⋕js.Pm.Md.MS.2
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(users[1]['name']); // выведет 'name2'
+</pre>
+        </div>
 
-        Дан следующий объект со студентами:
+        <p>Можно также использовать обращение через точку:</p>
 
-        let students = {
-        'boys': ['Коля', 'Вася', 'Петя'],
-        'girls': ['Даша', 'Маша', 'Лена'],
-        };
-        Выведите на экран элемент 'Вася' и элемент 'Лена'.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(users[1].name); // выведет 'name2'
+</pre>
+        </div>
 
+        <h3>Задача 1 </h3>
 
+        <p>Дан следующий массив работников:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let employees = [
+<span class="-n"></span>     {name: 'name1',salary: 300,},
+<span class="-n"></span>     {name: 'name2',salary: 400,},
+<span class="-n"></span>     {name: 'name3',salary: 500,},
+<span class="-n"></span>];
+</pre>
+        </div>
+
+        <p>Выведите на экран сумму зарплат первого и второго работников.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let employees = [
+<span class="-n"></span>    { name: 'name1', salary: 300, },
+<span class="-n"></span>    { name: 'name2', salary: 400, },
+<span class="-n"></span>    { name: 'name3', salary: 500, },
+<span class="-n"></span>];
+<span class="-n"></span>let sum1 = 0;
+<span class="-n"></span>sum1 = employees[0].salary + employees[1].salary;
+<span class="-n"></span>document.write('sum1 = ', sum1);
+</pre>
+        </div>
+
+        <script>
+            let employees = [
+                { name: 'name1', salary: 300, },
+                { name: 'name2', salary: 400, },
+                { name: 'name3', salary: 500, },
+            ];
+
+            let sum1 = 0;
+
+            sum1 = employees[0].salary + employees[1].salary;
+
+            document.write('sum1 = ', sum1);
+
+        </script>
+
+        <h3>Задача 2</h3>
+
+        <p>Дан следующий объект со студентами:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let students = {
+<span class="-n"></span>'boys': ['Коля', 'Вася', 'Петя'],
+<span class="-n"></span>'girls': ['Даша', 'Маша', 'Лена'],
+<span class="-n"></span>};
+</pre>
+        </div>
+
+        <p>Выведите на экран элемент 'Вася' и элемент 'Лена'.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let students = {
+<span class="-n"></span>'boys': ['Коля', 'Вася', 'Петя'],
+<span class="-n"></span>'girls': ['Даша', 'Маша', 'Лена'],
+<span class="-n"></span>};
+<span class="-n"></span>console.log(students.boys[1]); // Вася
+<span class="-n"></span>console.log(students.girls[2]); // Лена
+</pre>
+        </div>
+
+        <script>
+            let students = {
+                'boys': ['Коля', 'Вася', 'Петя'],
+                'girls': ['Даша', 'Маша', 'Лена'],
+            };
+
+            console.log(students.boys[1]);
+            console.log(students.girls[2]);
+
+        </script>
 
 
     </main>

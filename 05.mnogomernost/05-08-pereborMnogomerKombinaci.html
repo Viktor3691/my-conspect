@@ -19,10 +19,11 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-05-mnogomernost.html">Многомерность</a>
-            <a href="05-.html"># of 312</a>
+            <a href="05-08-pereborMnogomerKombinaci.html">103 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="05-07-mnogomerMassiviIobekti.html">Многомерные
+                массивы и объекты в JavaScript</a>
 
             <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
         </div>
@@ -40,263 +41,204 @@
 
         <h2>Перебор многомерных комбинаций в JavaScript</h2>
 
-        Пусть дан следующий массив с юзерами:
+        <p> Пусть дан следующий массив с юзерами:</p>
 
-        let users = [
-        {
-        name: 'name1',
-        age: 31,
-        },
-        {
-        name: 'name2',
-        age: 32,
-        },
-        {
-        name: 'name3',
-        age: 33,
-        },
-        ];
-        Давайте переберем этот массив циклом и выведем данные юзеров на экран:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let users = [
+<span class="-n"></span>{name: 'name1',age: 31,},
+<span class="-n"></span>{name: 'name2',age: 32,},
+<span class="-n"></span>{name: 'name3',age: 33,},
+<span class="-n"></span>];
+</pre>
+        </div>
 
-        for (let user of users) {
-        document.write(user.name + ' ' + user.age + '<br>');
-        }
-        Как вы видите, не смотря на то, что данная конструкция массивов-объектов двухмерная, для вывода юзеров мы
-        используем
-        один цикл, просто обращаясь внутри этого цикла к различным данным юзера.
+        <p>Давайте переберем этот массив циклом и выведем данные юзеров на экран:</p>
 
-        Задача 1⋕js.Pm.Md.MSI.1
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let user of users) {
+<span class="-n"></span>document.write(user.name + ' ' + user.age + '&lt;br>');
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Дан следующий массив работников:
+        <p>Как вы видите, не смотря на то, что данная конструкция массивов-объектов двухмерная, для вывода юзеров мы
+            используем
+            один цикл, просто обращаясь внутри этого цикла к различным данным юзера.</p>
 
-        let employees = [
-        {
-        name: 'name1',
-        salary: 300,
-        },
-        {
-        name: 'name2',
-        salary: 400,
-        },
-        {
-        name: 'name3',
-        salary: 500,
-        },
-        ];
-        Выведите на экран данные каждого работника в формате имя - зарплата.
+        <h3>Задача 1</h3>
 
-        Задача 2⋕js.Pm.Md.MSI.2
+        <p>Дан следующий массив работников:</p>
 
-        Дан следующий массив работников:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let employees = [
+<span class="-n"></span>{name: 'name1',salary: 300,},
+<span class="-n"></span>{name: 'name2',salary: 400,},
+<span class="-n"></span>{name: 'name3',salary: 500,},
+<span class="-n"></span>];
+</pre>
+        </div>
 
-        let employees = [
-        {
-        name: 'name1',
-        salary: 300,
-        },
-        {
-        name: 'name2',
-        salary: 400,
-        },
-        {
-        name: 'name3',
-        salary: 500,
-        },
-        ];
-        Выведите на экран сумму зарплат всех работников.
+        <p>Выведите на экран данные каждого работника в формате имя - зарплата.</p>
 
-        Задача 3⋕js.Pm.Md.MSI.3
+        <h3>Задача 2 </h3>
 
-        Дан следующий массив работников:
+        <p>Дан следующий массив работников:</p>
 
-        let employees = [
-        {
-        name: 'name1',
-        salary: 300,
-        age: 28,
-        },
-        {
-        name: 'name2',
-        salary: 400,
-        age: 29,
-        },
-        {
-        name: 'name3',
-        salary: 500,
-        age: 30,
-        },
-        {
-        name: 'name4',
-        salary: 600,
-        age: 31,
-        },
-        {
-        name: 'name5',
-        salary: 700,
-        age: 32,
-        },
-        ];
-        Выведите на экран сумму зарплат тех работников, возраст которых равен или более 30 лет.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let employees = [
+<span class="-n"></span>{name: 'name1',salary: 300,},
+<span class="-n"></span>{name: 'name2',salary: 400,},
+<span class="-n"></span>{name: 'name3',salary: 500,},
+<span class="-n"></span>];
+</pre>
+        </div>
 
-        Задача 4⋕js.Pm.Md.MSI.4
+        <p>Выведите на экран сумму зарплат всех работников.</p>
 
-        Дан следующий массив работников, в котором поле dismissed хранит в себе информацию о том, уволен работник или
-        нет (true
-        - уволен):
+        <h3>Задача 3</h3>
 
-        let employees = [
-        {
-        name: 'name1',
-        salary: 300,
-        dismissed: false,
-        },
-        {
-        name: 'name2',
-        salary: 400,
-        dismissed: true,
-        },
-        {
-        name: 'name3',
-        salary: 500,
-        dismissed: false,
-        },
-        {
-        name: 'name4',
-        salary: 600,
-        dismissed: true,
-        },
-        {
-        name: 'name5',
-        salary: 700,
-        dismissed: false,
-        },
-        ];
-        Выведите на экран имена и зарплаты неуволенных работников.
+        <p>Дан следующий массив работников:</p>
 
-        Сложные структуры
-        Пусть теперь у нас дан следующий объект со студентами:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let employees = [
+<span class="-n"></span>{name: 'name1',salary: 300,age: 28,},
+<span class="-n"></span>{name: 'name2',salary: 400,age: 29,},
+<span class="-n"></span>{name: 'name3',salary: 500,age: 30,},
+<span class="-n"></span>{name: 'name4',salary: 600,age: 31,},
+<span class="-n"></span>{name: 'name5',salary: 700,age: 32,},
+<span class="-n"></span>];
+</pre>
+        </div>
 
-        let students = {
-        'group1': ['student11', 'student12', 'student13'],
-        'group2': ['student21', 'student22', 'student23'],
-        'group3': ['student31', 'student32'],
-        };
-        Пусть количество групп и количество студентов в каждой группе может быть любым.
+        <p>Выведите на экран сумму зарплат тех работников, возраст которых равен или более 30 лет.</p>
 
-        Давайте выведем на экран имена всех студентов, перебрав наш объект двумя вложенными циклами.
+        <h3>Задача 4 </h3>
 
-        Как вы видите, у нас объект с массивами. Это значит, что первый цикл должен быть по объекту, а второй - по
-        массивам. То
-        есть первый цикл будет for-in, а второй - for-of, вот так:
+        <p>Дан следующий массив работников, в котором поле dismissed хранит в себе информацию о том, уволен работник или
+            нет (true
+            - уволен): </p>
 
-        for (let group in students) {
-        for (let name of students[group]) {
-        console.log(name);
-        }
-        }
-        Задача 5⋕js.Pm.Md.MSI.5
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let employees = [
+<span class="-n"></span>{name: 'name1',salary: 300,dismissed: false,},
+<span class="-n"></span>{name: 'name2',salary: 400,dismissed: true,},
+<span class="-n"></span>{name: 'name3',salary: 500,dismissed: false,},
+<span class="-n"></span>{name: 'name4',salary: 600,dismissed: true,},
+<span class="-n"></span>{name: 'name5',salary: 700,dismissed: false,},
+<span class="-n"></span>];
+</pre>
+        </div>
 
-        Дана следующая структура с данными:
+        <p>Выведите на экран имена и зарплаты неуволенных работников.</p>
 
-        let data = {
-        1: [
-        'data11',
-        'data12',
-        'data13',
-        ],
-        2: [
-        'data21',
-        'data22',
-        'data23',
-        ],
-        3: [
-        'data31',
-        'data32',
-        'data33',
-        'data34',
-        'data35',
-        ],
-        4: [
-        'data41',
-        'data42',
-        ],
-        };
-        С помощью вложенных циклов выведите на экран все строки с данными.
+        <h2>Сложные структуры</h2>
+        <p>Пусть теперь у нас дан следующий объект со студентами:</p>
 
-        Задача 6⋕js.Pm.Md.MSI.6
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let students = {
+<span class="-n"></span>'group1': ['student11', 'student12', 'student13'],
+<span class="-n"></span>'group2': ['student21', 'student22', 'student23'],
+<span class="-n"></span>'group3': ['student31', 'student32'],
+<span class="-n"></span>};
+</pre>
+        </div>
 
-        Дана следующая структура с данными:
+        <p>Пусть количество групп и количество студентов в каждой группе может быть любым.</p>
 
-        let data = [
-        {
-        1: 'data11',
-        2: 'data12',
-        3: 'data13',
-        4: 'data14',
-        },
-        {
-        1: 'data21',
-        2: 'data22',
-        3: 'data33',
-        },
-        {
-        1: 'data31',
-        2: 'data32',
-        },
-        ];
-        Количество объектов в массиве и количество элементов в объекте может быть произвольным. С помощью вложенных
-        циклов
-        выведите на экран все строки с данными.
+        <p>Давайте выведем на экран имена всех студентов, перебрав наш объект двумя вложенными циклами.</p>
 
-        Задача 7⋕js.Pm.Md.MSI.7
+        <p> Как вы видите, у нас объект с массивами. Это значит, что первый цикл должен быть по объекту, а второй - по
+            массивам. То
+            есть первый цикл будет for-in, а второй - for-of, вот так:</p>
 
-        Дана следующая структура с данными:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let group in students) {
+<span class="-n"></span>for (let name of students[group]) {
+<span class="-n"></span>console.log(name);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
+        <h3>Задача 5</h3>
 
-        let data = [
-        {
-        1: [
-        'data111',
-        'data112',
-        'data113',
-        ],
-        2: [
-        'data121',
-        'data122',
-        'data123',
-        ],
-        },
-        {
-        1: [
-        'data211',
-        'data212',
-        'data213',
-        ],
-        2: [
-        'data221',
-        'data222',
-        'data223',
-        'data224',
-        ],
-        3: [
-        'data231',
-        'data232',
-        'data233',
-        'data234',
-        'data235',
-        ],
-        },
-        {
-        1: [
-        'data411',
-        'data412',
-        'data413',
-        ],
-        2: [
-        'data421',
-        ],
-        },
-        ];
-        С помощью вложенных циклов выведите на экран все строки с данными.
+        <p>Дана следующая структура с данными:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let data = {
+<span class="-n"></span>1: ['data11','data12','data13',],
+<span class="-n"></span>2: ['data21','data22','data23',],
+<span class="-n"></span>3: ['data31','data32','data33','data34','data35',],
+<span class="-n"></span>4: ['data41','data42',],
+<span class="-n"></span>};
+</pre>
+        </div>
+
+        <p>С помощью вложенных циклов выведите на экран все строки с данными.</p>
+
+        <h3>Задача 6</h3>
+
+        <p>Дана следующая структура с данными:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let data = [
+<span class="-n"></span>{1: 'data11',2: 'data12',3: 'data13',4: 'data14',},
+<span class="-n"></span>{1: 'data21',2: 'data22',3: 'data33',},
+<span class="-n"></span>{1: 'data31',2: 'data32',},
+<span class="-n"></span>];
+</pre>
+        </div>
+
+        <p>Количество объектов в массиве и количество элементов в объекте может быть произвольным. С помощью вложенных
+            циклов
+            выведите на экран все строки с данными.</p>
+
+        <h3>Задача 7</h3>
+
+        <p>Дана следующая структура с данными:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let data = [
+<span class="-n"></span>{
+<span class="-n"></span>1: ['data111','data112','data113',],
+<span class="-n"></span>2: ['data121','data122','data123',],
+<span class="-n"></span>},
+<span class="-n"></span>{
+<span class="-n"></span>1: ['data211','data212','data213',],
+<span class="-n"></span>2: ['data221','data222','data223','data224',],
+<span class="-n"></span>3: ['data231','data232','data233','data234','data235',],
+<span class="-n"></span>},
+<span class="-n"></span>{
+<span class="-n"></span>1: ['data411','data412','data413',],
+<span class="-n"></span>2: ['data421',],
+<span class="-n"></span>},
+<span class="-n"></span>];
+</pre>
+        </div>
+
+
+        <p> С помощью вложенных циклов выведите на экран все строки с данными.</p>
 
 
 

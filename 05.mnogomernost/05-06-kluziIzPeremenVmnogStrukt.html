@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="05-05-pereborMnogomernObektov.html">Перебор
                 многомерных объектов в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="05-07-mnogomerMassiviIobekti.html">Многомерные массивы и объекты в
+                JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -214,134 +215,246 @@
         </script>
 
 
-
-
-
-
-
-
         <h2> Подводный камень с ключами объектов </h2>
         <p>Пусть у нас опять дан наш объект с днями и переменные с языком и номером дня:</p>
 
-        let obj = {
-        'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
-        'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
-        };
-
-        let lang = 'ru';
-        let day = 3;
-
-        console.log(obj[lang][day]);
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
+<span class="-n"></span>'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
+<span class="-n"></span>};
+<span class="-n"></span>
+<span class="-n"></span>let lang = 'ru';
+<span class="-n"></span>let day = 3;
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj[lang][day]);
+</pre>
+        </div>
 
         <p>Сейчас я хочу обратить ваше внимание на распространенные ошибки, возникающие в подобном коде.</p>
 
         <p>Ошибка первая - имена переменных не следует брать в кавычки:</p>
 
-        let obj = {
-        'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
-        'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
-        };
-
-        let lang = 'ru';
-        let day = 3;
-
-        console.log(obj['lang']['day']); // так делать неправильно
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
+<span class="-n"></span>'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
+<span class="-n"></span>};
+<span class="-n"></span>
+<span class="-n"></span>let lang = 'ru';
+<span class="-n"></span>let day = 3;
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj['lang']['day']); // так делать неправильно
+</pre>
+        </div>
 
         <p>Ошибка вторая - имена переменных нельзя записывать как свойства объекта:</p>
 
-        let obj = {
-        'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
-        'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
-        };
-
-        let lang = 'ru';
-        let day = 3;
-
-        console.log(obj.lang[day]); // так делать неправильно
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>'ru': ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'],
+<span class="-n"></span>'en': ['mn', 'ts', 'wd', 'th', 'fr', 'st', 'sn'],
+<span class="-n"></span>};
+<span class="-n"></span>
+<span class="-n"></span>let lang = 'ru';
+<span class="-n"></span>let day = 3;
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj.lang[day]); // так делать неправильно
+</pre>
+        </div>
 
         <h3>Задача 3</h3>
 
 
         <p>Автор следующего кода хотел вывести элемент со значением '24':</p>
 
-        let obj = {
-        key1: {
-        key2: '12',
-        key3: '13',
-        },
-        key2: {
-        key4: '24',
-        key5: '25',
-        },
-        }
-
-        let key1 = 'key2';
-        let key2 = 'key4';
-        console.log(obj['key1'][key2]);
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>key1: {key2: '12', key3: '13',},
+<span class="-n"></span>key2: {key4: '24', key5: '25',},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let key1 = 'key2';
+<span class="-n"></span>let key2 = 'key4';
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj['key1'][key2]);
+//undefined
+</pre>
+        </div>
 
         <p>Код, однако, выводит не то, что ожидал автор. Исправьте ошибку.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(obj3[key1][key2]);
+//24
+//['key1']
+</pre>
+        </div>
+
+        <script>
+            let obj3 = {
+                key1: { key2: '12', key3: '13', },
+                key2: { key4: '24', key5: '25', },
+            }
+
+            let key1 = 'key2';
+            let key2 = 'key4';
+
+            console.log(obj3[key1][key2]);
+        </script>
 
         <h3> Задача 4 </h3>
 
         <p>Автор следующего кода хотел вывести элемент со значением '24':</p>
 
-        let obj = {
-        key1: {
-        key2: '12',
-        key3: '13',
-        },
-        key2: {
-        key4: '24',
-        key5: '25',
-        },
-        }
-
-        let key1 = 'key2';
-        let key2 = 'key4';
-        console.log(obj.key1.key2);
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj = {
+<span class="-n"></span>key1: {key2: '12', key3: '13',},
+<span class="-n"></span>key2: {key4: '24', key5: '25',},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let key1 = 'key2';
+<span class="-n"></span>let key2 = 'key4';
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj.key1.key2);
+</pre>
+        </div>
 
         <p> Код, однако, выводит не то, что ожидал автор. Исправьте ошибку.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(obj4[key41][key42]);
+</pre>
+        </div>
+
+        <script>
+            let obj4 = {
+                key1: { key2: '12', key3: '13', },
+                key2: { key4: '24', key5: '25', },
+            }
+
+            let key41 = 'key2';
+            let key42 = 'key4';
+
+            console.log(obj4[key41][key42]);
+        </script>
 
         <h3>Задача 5 </h3>
 
         <p> Автор следующего кода хотел вывести элемент со значением '24':</p>
 
-        let obj = {
-        key1: {
-        key2: '12',
-        key3: '13',
-        },
-        key2: {
-        key4: '24',
-        key5: '25',
-        },
-        }
-
-        let key1 = 'key2';
-        let key2 = 'key4';
-        console.log(obj.key1['key2']);
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj5 = {
+<span class="-n"></span>key1: {key2: '12',key3: '13',},
+<span class="-n"></span>key2: {key4: '24',key5: '25',},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let key51 = 'key2';
+<span class="-n"></span>let key52 = 'key4';
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj5.key51['key52']);
+// Uncaught TypeError: Cannot read properties of
+undefined (reading 'key52')
+</pre>
+        </div>
 
         <p> Код, однако, выводит не то, что ожидал автор. Исправьте ошибку.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(obj5[key51][key52]);
+</pre>
+        </div>
+
+        <script>
+            let obj5 = {
+                key1: { key2: '12', key3: '13', },
+                key2: { key4: '24', key5: '25', },
+            }
+
+            let key51 = 'key2';
+            let key52 = 'key4';
+
+            console.log(obj5[key51][key52]);
+        </script>
 
         <h3>Задача 6</h3>
 
         <p>Автор следующего кода хотел вывести элемент со значением '24':</p>
 
-        let obj = {
-        key1: {
-        key2: '12',
-        key3: '13',
-        },
-        key2: {
-        key4: '24',
-        key5: '25',
-        },
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj6 = {
+<span class="-n"></span>key1: {key2: '12',key3: '13',},
+<span class="-n"></span>key2: {key4: '24',key5: '25',},
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let key61 = 'key2';
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj['key1']['key4']);
+//undefined
 
-        let key1 = 'key2';
-        console.log(obj['key1']['key4']);
+</pre>
+        </div>
 
         <p>Код, однако, выводит не то, что ожидал автор. Исправьте ошибку.</p>
+
+        <p>Решение</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let obj6 = {
+<span class="-n"></span>key1: { key2: '12', key3: '13', },
+<span class="-n"></span>key2: { key4: '24', key5: '25', },
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let key61 = 'key2';
+<span class="-n"></span>let key62 = 'key4';
+<span class="-n"></span>
+<span class="-n"></span>console.log(obj6[key61][key62]);
+</pre>
+        </div>
+
+        <script>
+            let obj6 = {
+                key1: { key2: '12', key3: '13', },
+                key2: { key4: '24', key5: '25', },
+            }
+
+            let key61 = 'key2';
+            let key62 = 'key4';
+
+            console.log(obj6[key61][key62]);
+        </script>
+
+
+
+
 
 
 

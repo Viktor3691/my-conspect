@@ -19,12 +19,15 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-06-standart_metod.html">Стандартные методы</a>
-            <a href="06-.html"># of 312</a>
+            <a href="06-01-matematMetodi.html">104 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T"
+                href="../05.mnogomernost/05-08-pereborMnogomerKombinaci.html">Перебор многомерных комбинаций в
+                JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="06-02-strokovieMetodi.html">Строковые методы JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -43,69 +46,887 @@
         Работа со степенью и корнем
         Изучите теорию по следующим ссылкам:
 
-        Math.pow Math.sqrt
+        <h2>Метод Math.pow</h2>
 
-        Задача 1⋕js.Pm.SM.Mth.1
+        <p>Метод Math.pow возводит число в заданную степень. Первым параметром передается число, вторым - в какую
+            степень его возвести.</p>
 
-        Возведите 2 в 10 степень.
+        <h3>Синтаксис</h3>
 
-        Задача 2⋕js.Pm.SM.Mth.2
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.pow(число, степень)
+</pre>
+        </div>
 
-        Найдите квадратный корень из 245.
+        <h3>Пример 1</h3>
 
-        Задача 3⋕js.Pm.SM.Mth.3
+        <p>Давайте возведем число 3 в степень 4:</p>
 
-        Дан следующий массив:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.pow(3, 4));
+//81
+</pre>
+        </div>
 
-        [4, 2, 5, 19, 13, 0, 10]
-        Найдите квадратный корень из суммы кубов его элементов. Для решения воспользуйтесь циклом for.
+        <h3>Пример 2</h3>
 
-        Работа с функциями округления
-        Изучите теорию по следующим ссылкам:
+        <p>Давайте возведем число 2 в степень -5:</p>
 
-        Math.round Math.ceil Math.floor toFixed toPrecision
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.pow(2, -5));
+0.03125
+</pre>
+        </div>
 
-        Задача 4⋕js.Pm.SM.Mth.4
+        <h2>Метод Math.sqrt</h2>
 
-        Найдите квадратный корень из 379. Результат округлите до целых, до десятых, до сотых.
+        <p>Метод Math.sqrt возвращает квадратный корень числа.</p>
 
-        Задача 5⋕js.Pm.SM.Mth.5
+        <h3>Синтаксис</h3>
 
-        Найдите квадратный корень из 587. Округлите результат в большую и меньшую стороны, запишите результаты
-        округления в
-        объект с ключами 'floor' и 'ceil'.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.sqrt(положительное число)
+</pre>
+        </div>
 
-        Нахождение максимального и минимального числа
-        Изучите теорию по следующим ссылкам:
+        <h3>Пример 1</h3>
 
-        Math.max Math.min
+        <p>Давайте выведем квадратный корень из 4:</p>
 
-        Задача 6⋕js.Pm.SM.Mth.6
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.sqrt(4));
+// 2
+</pre>
+        </div>
 
-        Даны числа 4, -2, 5, 19, -130, 0, 10. Найдите минимальное и максимальное число.
+        <h3>Пример 2</h3>
 
-        Работа с рандомом
-        Изучите теорию по следующим ссылкам:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.sqrt(15));
+Давайте выведем квадратный корень из 15:
+3.872983346207417
+</pre>
+        </div>
 
-        Math.random
+        <h3>Пример 3</h3>
 
-        Задача 7⋕js.Pm.SM.Mth.7
+        <p>Давайте выведем квадратный корень из -100. Так как передано отрицательное число, то будет выведен NaN:</p>
 
-        Выведите на экран случайное целое число от 1 до 100.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.sqrt(-100));
+// NaN
+</pre>
+        </div>
 
-        Задача 8⋕js.Pm.SM.Mth.8
 
-        С помощью цикла заполните массив 10-ю случайными целыми числами.
+        <h3>Задача 1 </h3>
 
-        Работа с модулем
-        Изучите теорию по следующим ссылкам:
+        <p>Возведите 2 в 10 степень.</p>
 
-        Math.abs.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>document.write(Math.pow(2, 10));
+</pre>
+        </div>
 
-        Задача 9⋕js.Pm.SM.Mth.9
+        <script>
+            document.write('Math.pow(2, 10) =', Math.pow(2, 10));
+        </script>
 
-        Даны переменные a и b. Найдите модуль разности a и b. Проверьте работу скрипта самостоятельно для различных a и
-        b.
+
+        <h3>Задача 2 </h3>
+
+        <p>Найдите квадратный корень из 245.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>document.write(Math.sqrt(245));
+</pre>
+        </div>
+
+        <script>
+            document.write(Math.sqrt(245));
+        </script>
+
+        <h3>Задача 3 </h3>
+
+        <p>Дан следующий массив:</p>
+
+        <p>[4, 2, 5, 19, 13, 0, 10]</p>
+        <p>Найдите квадратный корень из суммы кубов его элементов. Для решения воспользуйтесь циклом for.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr = [4, 2, 5, 19, 13, 0, 10];
+<span class="-n"></span>let sum3 = 0;
+<span class="-n"></span>for (let i = 0; i &lt; arr.length; i++) {
+<span class="-n"></span>sum3 += arr[i];
+<span class="-n"></span>document.write(sum3, ', ');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write('Math.sqrt(sum3) =', Math.sqrt(sum3));
+</pre>
+        </div>
+
+        <script>
+            let arr = [4, 2, 5, 19, 13, 0, 10];
+            let sum3 = 0;
+            for (let i = 0; i < arr.length; i++) {
+                sum3 += arr[i];
+                document.write(`${sum3}`, ', ');
+            }
+            //
+            document.write(`Math.sqrt(${sum3}) =`, Math.sqrt(sum3));
+        </script>
+
+        <h2>Работа с функциями округления </h2>
+
+        <p> Изучите теорию по следующим ссылкам:</p>
+
+        <h2>Метод Math.round</h2>
+
+        <p>Метод Math.round выполняет округление до ближайшего целого числа по правилам математического округления.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.round(число)
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Округлим до целых число 6.4:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.round(6.4));
+// 6
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>Округлим до целых число 6.6:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.round(6.6));
+// 7
+</pre>
+        </div>
+
+        <h3>Пример 3</h3>
+
+        <p>Округлим до целых число 6.5:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.round(6.5));
+// 7
+</pre>
+        </div>
+
+        <h3>Пример 4</h3>
+
+        <p>Округлим до целых число 6.49999:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.round(6.49999));
+// 6
+</pre>
+        </div>
+
+
+        <h2>Метод Math.ceil</h2>
+
+        <p>Метод Math.ceil производит округление дробного числа до целого всегда в большую сторону.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.ceil(число)
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Округлим число 3.00001 в большую сторону:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.ceil(3.00001));
+// 4
+</pre>
+        </div>
+
+        <h2>Метод Math.floor</h2>
+
+        <p>Метод Math.floor производит округление числа до целых всегда в меньшую сторону.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.floor(число)
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Округлим число 2.9999 в меньшую сторону:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.floor(2.9999));
+// 2
+</pre>
+        </div>
+
+
+        <h2>Метод toFixed</h2>
+
+        <p>Метод toFixed производит округление числа до указанного знака в дробной части.
+            <br>
+            Количество знаков указывается параметром.
+            <br>
+            Если число знаков не указано, то по умолчанию берется 0 знаков, то есть округление до целого числа.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>число.toFixed([количество знаков в дробной части]);
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Пусть дана дробь. Давайте округлим ее до 3 знаков в дробной части:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 1.1111;
+<span class="-n"></span>console.log(num.toFixed(3));
+// 1.111
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>В следующем примере также оставлено только 3 знака в дробной части, однако последняя цифра увеличилась на 1,
+            так как
+            округление производится по правилам математики:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 1.1119;
+<span class="-n"></span>console.log(num.toFixed(3));
+// 1.112
+</pre>
+        </div>
+
+        <h3>Пример 3</h3>
+
+        <p>В следующем примере дробь округлится до целого числа, так как параметр метода пуст:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 1.111;
+<span class="-n"></span>console.log(num.toFixed());
+// 1
+</pre>
+        </div>
+
+        <h3>Пример 4</h3>
+
+        <p>В следующем примере параметр метода превышает количество знаков в дробной части исходной дроби, поэтому метод
+            добавит
+            две цифры 0 в конец нашей дроби:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 1.1111;
+<span class="-n"></span>console.log(num.toFixed(6));
+// 1.111100
+</pre>
+        </div>
+
+        <h2>Метод toPrecision</h2>
+
+        <p>
+            Метод toPrecision округляет число до заданного знака. В отличие от Math.round округление можно проводить не
+            только в
+            дробной части. <br>
+            <br>
+            Параметром метода указывается сколько цифр должно остаться в числе. Остальные цифры будут отброшены.
+            Последнее
+            оставшееся число будет округлено по правилам математического округления.<br>
+            <br>
+            Если указанное количество знаков не достижимо обрезанием десятичной части - переводит число в
+            экспоненциальную форму.<br>
+            <br>
+            Экспоненциальная форма - это числа вида 1.2e+3. Чтобы преобразовать в нормальную форму нужно сделать так:
+            1.2e+3 = 1.2 *
+            10*3 = 1.2 * 1000 = 1200.
+            <br>
+            Если параметр пуст, то будет возращено исходное число.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>число.toPrecision(длина);
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>В данном примере число 678.19324 с помощью toPrecision приведется к 4 цифрам, причем, так как после 1 стоит
+            цифра 9, то
+            по правилам математики единица преобразуется к двойке:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 678.19324;
+<span class="-n"></span>console.log(num.toPrecision(4));
+// 678.2
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>В данном примере число должно сократиться до двух знаков и будет отброшена не только дробная часть, но и
+            целая. Поэтому
+            число переведется в экспоненциальную форму:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 678.19324;
+<span class="-n"></span>console.log(num.toPrecision(2));
+// 6.8e+2
+</pre>
+        </div>
+
+        <h3>Пример 3</h3>
+
+        <p>В данном примере число 12 приводится к 3 цифрам. Так как число целое, то в дробной части появится 0:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12;
+<span class="-n"></span>console.log(num.toPrecision(3));
+// 12.0
+</pre>
+        </div>
+
+        <h3>Пример 4</h3>
+
+        <p>Давайте теперь приведем число 12 к четырем цифрам. В дробной части появятся два 0:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12;
+<span class="-n"></span>console.log(num.toPrecision(4));
+// 12.00
+</pre>
+        </div>
+
+        <h3>Пример 5</h3>
+
+        <p>Давайте теперь приведем число 12.1 к пяти цифрам:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12.1;
+<span class="-n"></span>console.log(num.toPrecision(5));
+// 12.100
+</pre>
+        </div>
+
+        <h3>Задача 4 </h3>
+
+        <p>Найдите квадратный корень из 379. Результат округлите до целых, до десятых, до сотых.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num4 = 379;
+<span class="-n"></span>let res4 = Math.sqrt(num4);
+<span class="-n"></span>document.write(res4.toFixed([0]));
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(res4.toFixed([1]));
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(res4.toFixed([2]));
+</pre>
+        </div>
+
+        <script>
+            let num4 = 379;
+            let res4 = Math.sqrt(num4);
+            document.write(res4.toFixed([0]));
+            document.write('<br>');
+            document.write(res4.toFixed([1]));
+            document.write('<br>');
+            document.write(res4.toFixed([2]));
+        </script>
+
+        <h3> Задача 5 </h3>
+
+        <p>Найдите квадратный корень из 587. Округлите результат в большую и меньшую стороны, запишите результаты
+            округления в
+            объект с ключами 'floor' и 'ceil'. </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num5 = 587;
+<span class="-n"></span>let res5 = Math.sqrt(num5);
+<span class="-n"></span>document.write(Math.floor(res5));
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(Math.ceil(res5));
+</pre>
+        </div>
+
+        <script>
+            let num5 = 587;
+            let res5 = Math.sqrt(num5);
+
+            document.write(Math.floor(res5));
+            document.write('<br>');
+            document.write(Math.ceil(res5));
+        </script>
+
+
+
+        <h2>Нахождение максимального и минимального числа </h2>
+
+        <p>Изучите теорию по следующим ссылкам:</p>
+
+        <h2>Метод Math.max</h2>
+
+        <p>Метод Math.max возвращает максимальное число из группы чисел, переданных в функцию.
+            <br>
+            Если в функцию ничего не передано, то будет возращено -Infinity.
+            <br>
+            По умолчанию функция не работает с массивами, однако с помощью хитрого приема можно найти максимальное
+            значение массива: <br>
+            Math.max.apply(null, arr), где arr - произвольный массив.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.max(число, число, число...)
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Давайте выведем максимальное число из группы чисел 1, 5, 10, 34, 100:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.max(1, 5, 10, 34, 100));
+// 100
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте выведем максимальное число из группы чисел -1, 0, -20, -56, -100:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.max(-1, 0, -20, -56, -100));
+// 0
+</pre>
+        </div>
+
+        <h3>Пример 3</h3>
+
+        <p>В следующем примере выведется -Infinity, так как методу не передали параметров:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.max());
+
+</pre>
+        </div>
+
+        <p>Math.max() без аргументов возвращает -Infinity, потому что логика метода такая: он ищет максимальное значение
+            среди
+            переданных чисел. Если чисел нет — нет и «кандидатов» на максимум, поэтому возвращается наименьшее возможное
+            число в JS,
+            то есть -Infinity.</p>
+
+        <h3>Почему именно -Infinity?</h3>
+
+        <ul>
+            <li>В JavaScript Infinity и -Infinity — это специальные числовые значения, обозначающие бесконечность и
+                минус бесконечность.</li>
+            <li> Когда Math.max «ищет максимум», он начинает с минимально возможного значения и сравнивает с каждым
+                аргументом. Без
+                аргументов сравнение не происходит, и остаётся начальное значение — -Infinity.</li>
+            <li>Для контраста: Math.min() без аргументов вернёт Infinity (потому что ищет минимум и стартует с
+                максимально возможного
+                значения).</li>
+        </ul>
+
+        <h3>Пример 4</h3>
+
+        <p>Давайте выведем максимальное значение массива:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr = [1, 5, 10, 34, 100];
+<span class="-n"></span>let max = Math.max.apply(null, arr);
+<span class="-n"></span>
+<span class="-n"></span>console.log(max);
+// 100
+</pre>
+        </div>
+
+        <h2>Метод Math.min</h2>
+
+        <p>Метод Math.min возвращает минимальное число из группы чисел, переданных параметрами. <br>
+            <br>
+            Если параметрами ничего не передано, то будет возращено Infinity.<br>
+            <br>
+            По умолчанию метод не работает с массивами, однако с помощью хитрого приема можно найти минимальное значение
+            массива:<br>
+            Math.min.apply(null, arr), где arr - произвольный массив.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.min(число, число, число...);
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Давайте выведем минимальное число из группы чисел 40, 20, 42, 100, 67:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.min(40, 20, 42, 100, 67));
+// 20
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте выведем минимальное число из группы чисел -1, -100, -30, -25, 40:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.min(-1, -100, -30, -25, 40));
+// -100
+</pre>
+        </div>
+
+        <h3>Пример 3</h3>
+
+        <p>В следующем примере выведется Infinity, так как методу не передали параметров:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.min());
+// Infinity
+</pre>
+        </div>
+
+        <p>Math.min() без аргументов возвращает Infinity — по той же логике, что и Math.max() с -Infinity.</p>
+
+        <h3>Как это работает</h3>
+
+        <p>Метод Math.min() ищет минимальное значение среди переданных чисел. Алгоритм внутри примерно такой:</p>
+
+        <ul>
+            <li>Берётся «стартовое» значение — максимально возможное число (Infinity).</li>
+            <li>Потом оно последовательно сравнивается с каждым аргументом: если встречается число меньше текущего
+                минимума — минимум
+                обновляется.</li>
+            <li>Если аргументов нет, сравнение не происходит, и остаётся стартовое значение — Infinity.</li>
+        </ul>
+
+        <h3>Пример 4</h3>
+
+        <p>Давайте выведем минимальное значение массива:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr = [40, 20, 42, 100, 67];
+<span class="-n"></span>let min = Math.min.apply(null, arr);
+<span class="-n"></span>
+<span class="-n"></span>console.log(min);
+// 20
+</pre>
+        </div>
+
+
+        <h3>Задача 6 </h3>
+
+        <p> Даны числа 4, -2, 5, 19, -130, 0, 10. Найдите минимальное и максимальное число.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>document.write(Math.min(4, -2, 5, 19, -130, 0, 10));
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(Math.max(4, -2, 5, 19, -130, 0, 10));
+</pre>
+        </div>
+
+        <script>
+            document.write(Math.min(4, -2, 5, 19, -130, 0, 10));
+            document.write('<br>');
+            document.write(Math.max(4, -2, 5, 19, -130, 0, 10));
+        </script>
+
+        <h2>Метод Math.random</h2>
+
+        <p>Метод Math.random возвращает случайное дробное число от 0 до 1.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.random()
+</pre>
+        </div>
+
+        <h3>Применение</h3>
+
+        <p>Чтобы получить случайное число в определенном промежутке (дробное или целое) следует пользоваться
+            специальными приемами. <br>
+            <br>
+            Получение случайного дробного числа между min и max:
+        </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getRandomArbitary(min, max) {
+<span class="-n"></span>return Math.random() * (max - min) + min;
+<span class="-n"></span>}
+</pre>
+        </div>
+        <p>Получение случайного целого числа между min и max:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getRandomInt(min, max) {
+<span class="-n"></span>return Math.floor(Math.random() * (max - min + 1)) + min;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Давайте выведем случайное число от 0 до 1:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.random());
+// 0.5416665468657356
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте выведем случайное целое число от 10 до 100:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getRandomInt(min, max) {
+<span class="-n"></span>return Math.floor(Math.random() * (max - min + 1)) + min;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(getRandomInt(10, 100));
+// 12
+</pre>
+        </div>
+
+        <h3>Задача 7</h3>
+
+        <p>Выведите на экран случайное целое число от 1 до 100.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getRandomInt(min, max) {
+<span class="-n"></span>return Math.floor(Math.random() * (max - min + 1)) + min;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(getRandomInt(1, 100));
+</pre>
+        </div>
+
+        <script>
+            function getRandomInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            document.write(getRandomInt(1, 100));
+        </script>
+
+
+        <h3>Задача 8 </h3>
+
+        <p>С помощью цикла заполните массив 10-ю случайными целыми числами.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr8 = [];
+<span class="-n"></span>for (let i = 0; i &lt; 10; i++) {
+<span class="-n"></span>let randomNum = Math.floor(Math.random() * 100);
+ // случайное целое от 0 до 99
+<span class="-n"></span>arr8.push(randomNum);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(arr8);
+</pre>
+        </div>
+
+        <script>
+            let arr8 = [];
+
+            for (let i = 0; i < 10; i++) {
+                let randomNum = Math.floor(Math.random() * 100); // случайное целое от 0 до 99
+                arr8.push(randomNum);
+
+            }
+            document.write(arr8);
+
+        </script>
+
+        <h2>Работа с модулем</h2>
+
+        <p> Изучите теорию по следующим ссылкам:</p>
+
+        <h2>Метод Math.abs</h2>
+
+        <p>Метод Math.abs возвращает модуль числа, то есть из отрицательного числа делает положительное.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>Math.abs(число)
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Давайте выведем модуль числа -3:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.abs(-3));
+// 3
+</pre>
+        </div>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте выведем модуль числа 3:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(Math.abs(3));
+// 3
+</pre>
+        </div>
+
+        <h3>Задача 9</h3>
+
+        <p> Даны переменные a и b. Найдите модуль разности a и b. Проверьте работу скрипта самостоятельно для различных
+            a и b.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let a = 15;
+<span class="-n"></span>let b = 7;
+<span class="-n"></span>
+<span class="-n"></span>let result = Math.abs(a - b);
+<span class="-n"></span>document.write(`a = ${a}, b = ${b}, |a - b| = ${result}`);
+</pre>
+        </div>
+
+        <script>
+            let a = 15;
+            let b = 7;
+
+            let result = Math.abs(a - b);
+            document.write(`a = ${a}, b = ${b}, |a - b| = ${result}`);
+
+        </script>
 
 
 

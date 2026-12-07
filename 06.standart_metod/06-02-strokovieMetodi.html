@@ -41,23 +41,270 @@
 
         <h2>Строковые методы JavaScript</h2>
 
-        Работа с регистром символов
-        Изучите теорию по следующим ссылкам:
+        <h3>Работа с регистром символов</h3>
 
-        toUpperCase toLowerCase
 
-        Задача 1⋕js.Pm.SM.St.1
+        <h2>Метод toUpperCase</h2>
 
-        Дана строка 'js'. Сделайте из нее строку 'JS'.
+        <p>Метод toUpperCase производит преобразование строки в верхний регистр (из маленьких букв делает большие). При
+            этом
+            возвращается новая строка, а исходная строка не меняется.</p>
 
-        Задача 2⋕js.Pm.SM.St.2
+        <h3>Синтаксис</h3>
 
-        Дана строка 'JS'. Сделайте из нее строку 'js'.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.toUpperCase()
+</pre>
+        </div>
 
-        Работа с substr, substring, slice
-        Изучите теорию по следующим ссылкам:
+        <h3>Пример 1</h3>
 
-        substr substring slice
+        <p>Давайте преобразуем все буквы в большие:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str = 'Язык JavaScript';
+<span class="-n"></span>document.write(str.toUpperCase());
+</pre>
+        </div>
+
+        <script>
+            let str = 'Язык JavaScript';
+            document.write(str.toUpperCase());
+        </script>
+
+
+
+        <h2>Метод toLowerCase</h2>
+
+        <p>Метод toLowerCase производит преобразование строки в нижний регистр (из больших букв делает маленькие). При
+            этом
+            возвращается новая строка, а исходная строка не меняется.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.toLowerCase()
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Давайте преобразуем все большие буквы строки в маленькие:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str2 = 'Язык JAVASCRIPT';
+<span class="-n"></span>document.write(str2.toLowerCase());
+</pre>
+        </div>
+
+        <script>
+            let str2 = 'Язык JAVASCRIPT';
+            document.write(str2.toLowerCase());
+        </script>
+
+
+        <h3> Задача 1 </h3>
+
+        <p>Дана строка 'js'. Сделайте из нее строку 'JS'.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str3 = 'js';
+<span class="-n"></span>document.write(str3.toUpperCase());
+</pre>
+        </div>
+
+        <script>
+            let str3 = 'js';
+            document.write(str3.toUpperCase());
+        </script>
+
+        <h3>Задача 2 </h3>
+
+        <p>Дана строка 'JS'. Сделайте из нее строку 'js'.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str4 = 'JS';
+<span class="-n"></span>document.write(str4.toLowerCase());
+</pre>
+        </div>
+
+        <script>
+            let str4 = 'JS';
+            document.write(str4.toLowerCase());
+        </script>
+
+        <h2>Работа с substr, substring, slice</h2>
+
+        <h2>Метод substr</h2>
+
+        <p>Метод substr возвращает подстроку из строки (исходная строка при этом не изменяется).
+            <br>
+            Первый параметр задает номер символа, с которого метод начинает отрезать (учтите, что нумерация с нуля), а
+            второй
+            параметр - сколько символов отрезать.<br>
+            <br>
+            Первый параметр может принимать отрицательные значения. В этом случае отсчет символа, с которого начинается
+            обрезание,
+            будет идти с конца строки. Причем последний символ имеет номер -1, предпоследний - -2 и так далее.<br>
+            <br>
+            Второй параметр не является обязательным, если он не указан, то вырезаны будут все символы до конца строки.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.substr(откуда отрезать, [сколько символов отрезать])
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Пусть дана строка. Давайте вырежем из нее первые 3 символа:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str5 = 'abcde';
+<span class="-n"></span>let sub5 = str5.substr(0, 3);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub5);
+</pre>
+        </div>
+
+        <script>
+            let str5 = 'abcde';
+            let sub5 = str5.substr(0, 3);
+
+            document.write(sub5);
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте теперь вырежем символы с 2-ой позиции и до конца строки (для этого не зададим второй параметр
+            метода):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str6 = 'abcde';
+<span class="-n"></span>let sub6 = str6.substr(2);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub6);
+</pre>
+        </div>
+
+        <script>
+            let str6 = 'abcde';
+            let sub6 = str6.substr(2);
+
+            document.write(sub6);
+        </script>
+
+        <h3>Пример 3</h3>
+
+        <p>Давайте вырежем подстроку с 3 - го символа с конца и возьмем 2 символа:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str7 = 'abcde';
+<span class="-n"></span>let sub7 = str7.substr(-3, 2);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub7);
+</pre>
+        </div>
+
+        <script>
+            let str7 = 'abcde';
+            let sub7 = str7.substr(-3, 2);
+
+            document.write(sub7);
+        </script>
+
+        <h3>Пример 4</h3>
+
+        <p>А теперь давайте вырежем подстроку с 3-го символа с конца и возьмем всю оставшуюся строку до конца (для этого
+            не зададим
+            второй параметр метода):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str8 = 'abcde';
+<span class="-n"></span>let sub8 = str8.substr(-3);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub8);
+</pre>
+        </div>
+
+        <script>
+            let str8 = 'abcde';
+            let sub8 = str8.substr(-3);
+
+            document.write(sub8);
+        </script>
+
+        <h3>Пример 5</h3>
+
+        <p>Давайте вырежем последний символ строки:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str9 = 'abcde';
+<span class="-n"></span>let sub9 = str9.substr(-1);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub9);
+</pre>
+        </div>
+
+        <script>
+            let str9 = 'abcde';
+            let sub9 = str9.substr(-1);
+
+            document.write(sub9);
+        </script>
+
+
+        <h2>Метод substring</h2>
+
+        <p>Метод substring возвращает подстроку из строки (исходная строка при этом не изменяется).
+            <br>
+            Первый параметр задает номер символа, с которого метод начинает отрезать (учтите, что нумерация с нуля), а
+            второй
+            параметр - номер символа, на котором следует закончить вырезание (символ с этим номером не включается в
+            вырезанную
+            часть).<br>
+            <br>
+            Второй параметр не является обязательным, если он не указан, то вырезаны будут все символы до конца
+            строки.<br>
+            <br>
+            Если первый параметр больше второго, тогда substring ведет себя, как будто они поменялись местами. Например,
+            написать
+            str.substring(3, 0) все равно что написать str.substring(0, 3).<br>
+            <br>
+            Если какой-то из параметров больше, чем длина строки - он считается равным длине строки.<br>
+            <br>
+            Отрицательные значения приравниваются к нулю.
+        </p>
+
+
+
+        slice
 
         Задача 3⋕js.Pm.SM.St.3
 

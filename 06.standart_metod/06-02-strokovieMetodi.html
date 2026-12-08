@@ -302,82 +302,665 @@
             Отрицательные значения приравниваются к нулю.
         </p>
 
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.substring(откуда начать отрезать, [докуда отрезать])
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Пусть дана строка. Давайте вырежем из нее символы с 1-го по 3-тий:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str = 'abcde';
+<span class="-n"></span>let sub = str.substring(1, 3);
+<span class="-n"></span>
+<span class="-n"></span>console.log(sub);
+</pre>
+        </div>
+
+        <script>
+            let str10 = 'abcde';
+            let sub10 = str10.substring(1, 3);
+
+            document.write(sub10);
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте теперь вырежем символы с 1-го и до конца строки (для этого не зададим второй параметр метода):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str11 = 'abcde';
+<span class="-n"></span>let sub11 = str11.substring(1);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub11);
+</pre>
+        </div>
+
+        <script>
+            let str11 = 'abcde';
+            let sub11 = str11.substring(1);
+
+            document.write(sub11);
+        </script>
 
 
-        slice
+        <h2>Метод slice</h2>
 
-        Задача 3⋕js.Pm.SM.St.3
+        <p>Метод slice возвращает подстроку из строки (исходная строка при этом не изменяется). <br>
+            <br>
+            Первым параметром указывается номер символа строки, с которого начинается вырезание, а вторым параметром -
+            номер
+            символа, на котором закончится вырезание (при этом символ с этим номером не включится в вырезанную
+            часть).<br>
+            <br>
+            Второй параметр не является обязательным. Если его не указать - подстрока возьмется с указанного в первом
+            параметре
+            символа до конца строки.<br>
+            <br>
+            Второй параметр также может принимать отрицательные значения. В этом случае отсчет символа, на котором
+            закончится
+            обрезание, начинается с конца строки. Причем последний символ имеет номер -1, предпоследний - -2 и так
+            далее.<br>
+            <br>
+            К примеру, если написать slice(1, -1), то вырезанная часть возьмется с первого символа включительно по
+            последний не
+            включая его. Если вам нужно включить и последний символ - нужно просто не задавать второй параметр для
+            slice, вот так:
+            slice(1).<br>
+            <br>
+            Если второй параметр меньше первого - возвратится пустая строка.
+        </p>
 
-        Дана строка 'я учу javascript!'. Вырежьте из нее слово 'учу' и слово 'javascript' тремя разными способами (через
-        substr,
-        substring, slice).
+        <h3>Синтаксис</h3>
 
-        Работа с indexOf
-        Изучите теорию по следующим ссылкам:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.slice(откуда отрезать, [докуда отрезать])
+</pre>
+        </div>
 
-        indexOf lastIndexOf
+        <h3>Пример 1</h3>
 
-        Задача 4⋕js.Pm.SM.St.4
+        <p>Пусть дана строка. Давайте вырежем из нее символы с 1-го по 3-тий:</p>
 
-        Дана строка 'abcde'. Определите позицию буквы 'c' в этой строке.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str12 = 'abcde';
+<span class="-n"></span>let sub12 = str12.slice(1, 3);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub12);
+</pre>
+        </div>
 
-        Задача 5⋕js.Pm.SM.St.5
+        <script>
+            let str12 = 'abcde';
+            let sub12 = str12.slice(1, 3);
 
-        Дана строка. Проверьте, есть ли в этой строке символ 'a'.
+            document.write(sub12);
+        </script>
 
-        Задача 6⋕js.Pm.SM.St.6
+        <h3>Пример 2</h3>
 
-        Дана строка. Проверьте, начинается ли эта строка с символа 'a'.
+        <p>Давайте теперь вырежем символы с 1-го и до конца строки (для этого не зададим второй параметр метода):</p>
 
-        Задача 7⋕js.Pm.SM.St.7
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str13 = 'abcde';
+<span class="-n"></span>let sub13 = str13.slice(1);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub13);
+</pre>
+        </div>
 
-        Дана строка. Проверьте, заканчивается ли эта строка на символ 'a'.
+        <script>
+            let str13 = 'abcde';
+            let sub13 = str13.slice(1);
 
-        Задача 8⋕js.Pm.SM.St.8
+            document.write(sub13);
+        </script>
 
-        Дана строка. Проверьте, начинается ли эта строка на 'http://'.
+        <h3>Пример 3</h3>
 
-        Задача 9⋕js.Pm.SM.St.9
+        <p>Давайте теперь вырежем символы с позиции 1 по позицию -2:</p>
 
-        Дана строка. Проверьте, заканчивается ли эта строка на '.html'.
+        <script>
+            let str14 = 'abcde';
+            let sub14 = str14.slice(1, -2);
+
+            document.write(sub14);
+        </script>
+
+
+        <h3>Задача 3 </h3>
+
+        <p> Дана строка 'я учу javascript!'. Вырежьте из нее слово 'учу' и слово 'javascript' тремя разными способами
+            (через substr, substring, slice).</p>
+
+        <h2>Метод indexOf</h2>
+
+        <p>Метод indexOf осуществляет поиск подстроки (указывается первым параметром) в строке. <br>
+            <br>
+            Метод вернет позицию первого совпадения, а если оно не найдено, то вернет -1.<br>
+            <br>
+            Вторым параметром (он необязателен) можно передать номер символа, откуда следует начинать поиск.<br>
+            <br>
+            Метод чувствителен к регистру символов.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.indexOf(что ищем, [откуда начинать поиск]);
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>В данном примере в строке 'Я учу учу Javascript' ищется слово 'учу'. Метод вернет 2 (с этой позиции
+            начинается первое
+            слово 'учу' в строке):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str15 = 'Я учу учу Javascript';
+<span class="-n"></span>document.write(str15.indexOf('учу'));
+</pre>
+        </div>
+
+        <script>
+            let str15 = 'Я учу учу Javascript';
+            document.write(str15.indexOf('учу'));
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>В данном примере в строке 'Я учу учу Javascript' также ищется слово 'учу', однако поиск начинается с 5-той
+            позиции (я
+            указал это вторым параметром). Метод вернет 6 (с этой позиции начинается второе слово 'учу' в строке):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str16 = 'Я учу учу Javascript';
+<span class="-n"></span>document.write(str16.indexOf('учу', 5));
+</pre>
+        </div>
+
+        <script>
+            let str16 = 'Я учу учу Javascript';
+            document.write(str16.indexOf('учу', 5));
+        </script>
+
+        <h3>Пример 3</h3>
+
+        <p>В данном примере метод вернет -1, так как подстроки 'PHP' в строке 'Я учу Javascript' нету:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str17 = 'Я учу Javascript';
+<span class="-n"></span>document.write(str17.indexOf('PHP', 5));
+</pre>
+        </div>
+
+        <script>
+            let str17 = 'Я учу Javascript';
+            document.write(str17.indexOf('PHP', 5));
+        </script>
+
+        <h3>Пример 4</h3>
+
+        <p>В данном примере метод вернет -1, так как он чувствителен к регистру (Javascript не равно JaVaScrIpt):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str18 = 'Я учу Javascript';
+<span class="-n"></span>document.write(str18.indexOf('JaVaScrIpt'));
+</pre>
+        </div>
+
+        <script>
+            let str18 = 'Я учу Javascript';
+            document.write(str18.indexOf('JaVaScrIpt'));
+        </script>
+
+        <h3>Пример 5</h3>
+
+        <p>В данном примере метод вернет -1, так как после выбранной позиции совпадения отсутствуют:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str19 = 'Я учу Javascript';
+<span class="-n"></span>document.write(str19.indexOf('учу', 8));
+</pre>
+        </div>
+
+        <script>
+            let str19 = 'Я учу Javascript';
+            document.write(str19.indexOf('учу', 8));
+        </script>
+
+
+
+        <h2>Метод lastIndexOf</h2>
+
+        <p>Метод lastIndexOf осуществляет поиск подстроки (указывается первым параметром) в строке. Поиск ведется с
+            конца строки. <br>
+            <br>
+            Метод вернет позицию первого совпадения, а если оно не найдено, то вернет -1.<br>
+            <br>
+            Вторым параметром (он необязателен) можно передать номер символа, откуда следует начинать поиск.<br>
+            <br>
+            Метод чувствителен к регистру символов.
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.lastIndexOf(что ищем, [откуда начинать поиск]);
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>В данном примере в строке 'Б..Б..Б' ищется буква 'Б'. Так как поиск начинается с конца строки, то метод
+            вернет 6
+            (позиция последней буквы 'Б'):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str20 = 'Б..Б..Б';
+<span class="-n"></span>document.write(str20.lastIndexOf('Б'));
+</pre>
+        </div>
+
+        <script>
+            let str20 = 'Б..Б..Б';
+            document.write(str20.lastIndexOf('Б'));
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>В данном примере с помощью второго параметра указано, что поиск следует начинать с пятой позиции (это
+            предпоследний
+            символ строки). Поиск все равно будет идти справа налево, но уже начиная не с конца строки, а с 5-той
+            позиции. Это
+            значит, что найдется буква 'Б', которая стоит посередине, и метод выведет 3:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str21 = 'Б..Б..Б';
+<span class="-n"></span>document.write(str21.lastIndexOf('Б', 5));
+</pre>
+        </div>
+
+        <script>
+            let str21 = 'Б..Б..Б';
+            document.write(str21.lastIndexOf('Б', 5));
+        </script>
+
+        <h3>Пример 3</h3>
+
+        <p>В данном примере в строке 'Б..Б..Б' ищется буква 'б'. Метод выведет -1, так как он чувствителен к регистру
+            символов (мы
+            ищем маленькую букву 'б', а в строке есть только большие):</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str22 = 'Б..Б..Б';
+<span class="-n"></span>document.write(str22.lastIndexOf('б'));
+</pre>
+        </div>
+
+        <script>
+            let str22 = 'Б..Б..Б';
+            document.write(str22.lastIndexOf('б'));
+        </script>
+
+
+
+
+        <h3>Задача 4 </h3>
+
+        <p>Дана строка 'abcde'. Определите позицию буквы 'c' в этой строке.</p>
+
+        <h3>Задача 5</h3>
+
+        <p>Дана строка. Проверьте, есть ли в этой строке символ 'a'.</p>
+
+        <h3>Задача 6</h3>
+
+        <p>Дана строка. Проверьте, начинается ли эта строка с символа 'a'.</p>
+
+        <h3>Задача 7</h3>
+
+        <p>Дана строка. Проверьте, заканчивается ли эта строка на символ 'a'.</p>
+
+        <h3>Задача 8</h3>
+
+        <p>Дана строка. Проверьте, начинается ли эта строка на 'http://'.</p>
+
+        <h3>Задача 9</h3>
+
+        <p>Дана строка. Проверьте, заканчивается ли эта строка на '.html'.</p>
 
         Работа с startsWith, endsWith
-        Изучите теорию по следующим ссылкам:
 
-        startsWith endsWith
 
-        Задача 10⋕js.Pm.SM.St.10
+        <h2>Метод startsWith()</h2>
 
-        Дана строка. Проверьте, начинается ли эта строка на 'http://'.
+        <p>Метод startsWith() помогает определить, начинается ли строка с символов указанных в скобках, возвращая,
+            соответственно,
+            true или false.</p>
 
-        Задача 11⋕js.Pm.SM.St.11
+        <h3>Синтаксис</h3>
 
-        Дана строка. Проверьте, заканчивается ли эта строка на '.html'.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>str.startsWith(searchString[, position])
+</pre>
+        </div>
+
+        <p><b>searchString</b> - Символы, искомые в начале данной строки.</p>
+
+        <p><b>position</b> - Необязательный параметр. Позиция в строке, с которой начинать поиск searchString; по
+            умолчанию 0.</p>
+
+        <h3>Описание</h3>
+
+        <p>Этот метод позволяет определять, начинается ли строка с указанных в скобках символов.</p>
+
+        <h3>Пример</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str23 = "Быть или не быть, вот в чём вопрос.";
+<span class="-n"></span>
+<span class="-n"></span>document.write(str23.startsWith("Быть")); // true
+document.write('&lt;br>');
+<span class="-n"></span>document.write(str23.startsWith("не быть")); // false
+document.write('&lt;br>');
+<span class="-n"></span>document.write(str23.startsWith("не быть", 9)); // true
+</pre>
+        </div>
+
+        <script>
+            let str23 = "Быть или не быть, вот в чём вопрос.";
+
+            document.write(str23.startsWith("Быть"));// true
+            document.write('<br>');
+            document.write(str23.startsWith("не быть")); // false
+            document.write('<br>');
+            document.write(str23.startsWith("не быть", 9)); // true
+        </script>
+
+        <h2>Метод endsWith()</h2>
+
+        <p>Метод endsWith() позволяет определить, заканчивается ли строка символами указанными в скобках, возвращая,
+            соответственно, true или false.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>str.endsWith(searchString[, length])
+</pre>
+        </div>
+
+        <h3>Параметры</h3>
+
+        <p><b>searchString</b> - Символы, искомые в конце строки.</p>
+
+        <p><b>length</b> - Необязательный параметр. Позволяет искать внутри строки, обрезая её по диапазону; по
+            умолчанию равен длине строки.</p>
+
+        <h3>Возвращаемое значение</h3>
+
+        <p> <b>true</b> если данные символы находятся в конце строки; в противном случае, <b>false </b>.</p>
+
+        <h3>Описание</h3>
+
+        <p>Этот метод позволяет определять, заканчивается ли строка искомыми символами. Метод чувствителен к регистру.
+        </p>
+
+        <h3>Пример</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str24 = "Быть или не быть, вот в чём вопрос.";
+<span class="-n"></span>
+<span class="-n"></span>document.write(str24.endsWith("вопрос.")); // true
+<span class="-n"></span>document.write(str24.endsWith("быть")); // false
+<span class="-n"></span>document.write(str24.endsWith("быть", 16)); // true
+</pre>
+        </div>
+
+        <script>
+            let str24 = "Быть или не быть, вот в чём вопрос.";
+
+            document.write(str24.endsWith("вопрос.")); // true
+            document.write('<br>');
+            document.write(str24.endsWith("быть")); // false
+            document.write('<br>');
+            document.write(str24.endsWith("быть", 16)); // true
+        </script>
+
+        <h3>Задача 10</h3>
+
+        <p>Дана строка. Проверьте, начинается ли эта строка на 'http://'.</p>
+
+        <h3>Задача 11</h3>
+
+        <p>Дана строка. Проверьте, заканчивается ли эта строка на '.html'.</p>
 
         Работа с split
         Изучите теорию по следующим ссылкам:
 
         split
 
-        Задача 12⋕js.Pm.SM.St.12
+        <h3>Задача 12</h3>
 
-        Дана строка '1-2-3-4-5'. С помощью метода split запишите каждое число этой строки в отдельный элемент массива.
+        <p>Дана строка '1-2-3-4-5'. С помощью метода split запишите каждое число этой строки в отдельный элемент
+            массива.</p>
 
-        Задача 13⋕js.Pm.SM.St.13
+        <h3> Задача 13 </h3>
 
-        Дана строка '12345'. С помощью метода split запишите каждый символ этой строки в отдельный элемент массива.
+        <p>Дана строка '12345'. С помощью метода split запишите каждый символ этой строки в отдельный элемент массива.
+        </p>
 
-        Работа с join
-        Изучите теорию по следующим ссылкам:
 
-        join
 
-        Задача 14⋕js.Pm.SM.St.14
+        <h2>Метод join</h2>
 
-        Дан следующий массив:
+        <p>Метод join объединяет элементы массива в строку с указанным разделителем (он будет вставлен между элементами
+            массива). <br>
+            <br>
+            Разделитель задается параметром метода и не является обязательным. Если он не задан - по умолчанию в
+            качестве
+            разделителя возьмется запятая. Если вы хотите слить элементы массива без разделителя - укажите его как
+            пустую строку ''.
+        </p>
 
-        let arr = [1, 2, 3, 4, 5];
-        С помощью метода join слейте его в строку '1-2-3-4-5'.
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>массив.join([разделитель])
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Пусть дан некоторый массив. Давайте объединим элементы этого массива в строку с разделителем '-':</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr25 = [1, 2, 3];
+<span class="-n"></span>let str25 = arr25.join('-');
+<span class="-n"></span>
+<span class="-n"></span>document.write(str25);
+</pre>
+        </div>
+
+        <script>
+            let arr25 = [1, 2, 3];
+            let str25 = arr25.join('-');
+
+            document.write(str25);
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>А теперь давайте не укажем разделитель и по умолчанию разделителем станет запятая:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr26 = [1, 2, 3];
+<span class="-n"></span>let str26 = arr26.join();
+<span class="-n"></span>
+<span class="-n"></span>document.write(str26);
+</pre>
+        </div>
+
+        <script>
+            let arr26 = [1, 2, 3];
+            let str26 = arr26.join();
+
+            document.write(str26);
+        </script>
+
+        <h3>Пример 3</h3>
+
+        <p>Давайте сольем элементы массива без всякого разделителя:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr27 = [1, 2, 3];
+<span class="-n"></span>let str27 = arr27.join('');
+<span class="-n"></span>
+<span class="-n"></span>document.write(str27);
+</pre>
+        </div>
+
+        <script>
+            let arr27 = [1, 2, 3];
+            let str27 = arr27.join('');
+
+            document.write(str27);
+        </script>
+
+        <h3>Пример 4. Применение</h3>
+
+        <p>Давайте перевернем символы строки в обратном порядке. Для этого разобьем строку в массив с помощью split по
+            разделителю
+            '' (этот разделитель положит каждый символ строки в отдельный элемент массива), перевернем этот массив с
+            помощью reverse
+            и затем сольем перевернутый массив обратно с помощью join:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str28 = '123456789';
+<span class="-n"></span>let arr281 = str28.split('');
+<span class="-n"></span>let arr282 = arr281.reverse();
+<span class="-n"></span>let result28 = arr282.join('');
+<span class="-n"></span>
+<span class="-n"></span>document.write(result28);
+</pre>
+        </div>
+
+        <script>
+            let str28 = '123456789';
+            let arr281 = str28.split('');
+            let arr282 = arr281.reverse();
+            let result28 = arr282.join('');
+
+            document.write(result28);
+        </script>
+
+        <h3>Пример 5. Применение</h3>
+
+        <p>Упростим решение предыдущей задачи - сольем все команды в цепочку:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str29 = '123456789';
+<span class="-n"></span>
+<span class="-n"></span>let result29 = str29.split('').reverse().join('');
+<span class="-n"></span>document.write(result29);
+</pre>
+        </div>
+
+        <script>
+            let str29 = '123456789';
+
+            let result29 = str29.split('').reverse().join('');
+            document.write(result29);
+        </script>
+
+        <h3>Пример 6. Применение</h3>
+
+        <p>Дана дата в формате '2025-12-31'. Давайте сделаем из нее формат '31.12.2025'. Для этого разобьем строку в
+            массив с
+            помощью split, перевернем этот массив с помощью reverse и затем сольем перевернутый массив обратно с помощью
+            join:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let date30 = '2025-12-31';
+<span class="-n"></span>
+<span class="-n"></span>let result30 = date30.split('-').reverse().join('.');
+<span class="-n"></span>document.write(result30);
+</pre>
+        </div>
+
+        <script>
+            let date30 = '2025-12-31';
+
+            let result30 = date30.split('-').reverse().join('.');
+            document.write(result30);
+        </script>
+
+        <h3> Задача 14</h3>
+
+        <p> Дан следующий массив: </p>
+
+        <p>let arr = [1, 2, 3, 4, 5]; </p>
+
+        <p>С помощью метода join слейте его в строку '1-2-3-4-5'.</p>
 
 
 

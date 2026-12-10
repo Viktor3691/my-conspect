@@ -436,6 +436,16 @@
 
         <p>Давайте теперь вырежем символы с позиции 1 по позицию -2:</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str14 = 'abcde';
+<span class="-n"></span>let sub14 = str14.slice(1, -2);
+<span class="-n"></span>
+<span class="-n"></span>document.write(sub14);
+</pre>
+        </div>
+
         <script>
             let str14 = 'abcde';
             let sub14 = str14.slice(1, -2);
@@ -448,6 +458,63 @@
 
         <p> Дана строка 'я учу javascript!'. Вырежьте из нее слово 'учу' и слово 'javascript' тремя разными способами
             (через substr, substring, slice).</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str30 = 'я учу javascript!'
+<span class="-n"></span>
+<span class="-n"></span>let substr30 = str30.substr(2, 4);
+<span class="-n"></span>let substr301 = str30.substr(6, 10);
+<span class="-n"></span>
+<span class="-n"></span>let substring30 = str30.substring(1, 5);
+<span class="-n"></span>let substring301 = str30.substring(6, 16);
+<span class="-n"></span>
+<span class="-n"></span>let slice30 = str30.slice(2, 5);
+<span class="-n"></span>let slice301 = str30.slice(6, 16);
+<span class="-n"></span>
+<span class="-n"></span>document.write(substr30);
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(substr301);
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>
+<span class="-n"></span>document.write(substring30);
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(substring301);
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>
+<span class="-n"></span>document.write(slice30);
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(slice301);
+</pre>
+        </div>
+
+        <script>
+            let str30 = 'я учу javascript!'
+
+            let substr30 = str30.substr(2, 4);
+            let substr301 = str30.substr(6, 10);
+
+            let substring30 = str30.substring(1, 5);
+            let substring301 = str30.substring(6, 16);
+
+            let slice30 = str30.slice(2, 5);
+            let slice301 = str30.slice(6, 16);
+
+            document.write(substr30);
+            document.write('<br>');
+            document.write(substr301);
+            document.write('<br>');
+
+            document.write(substring30);
+            document.write('<br>');
+            document.write(substring301);
+            document.write('<br>');
+
+            document.write(slice30);
+            document.write('<br>');
+            document.write(slice301);
+        </script>
 
         <h2>Метод indexOf</h2>
 

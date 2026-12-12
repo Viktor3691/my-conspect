@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="06-01-matematMetodi.html">Математические
                 методы в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="06-03-metodiDlaMassivov.html">Методы для массивов в JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -895,9 +896,6 @@
         </script>
 
 
-
-
-
         <h2>Метод startsWith()</h2>
 
         <p>Метод startsWith() помогает определить, начинается ли строка с символов указанных в скобках, возвращая,
@@ -1004,24 +1002,330 @@ document.write('&lt;br>');
 
         <p>Дана строка. Проверьте, начинается ли эта строка на 'http://'.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str37 = 'http://example.com';
+<span class="-n"></span>let charToCheck37 = 'http://';
+<span class="-n"></span>
+<span class="-n"></span>if (str37.startsWith(charToCheck37)) {
+<span class="-n"></span>     document.write('Строка начинается с "http://"');
+<span class="-n"></span>} else {
+<span class="-n"></span>     document.write('Строка НЕ начинается с "http://"');
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let str37 = 'http://example.com';
+            let charToCheck37 = 'http://';
+
+            if (str37.startsWith(charToCheck37)) {
+                document.write('Строка начинается с "http://"');
+            } else {
+                document.write('Строка НЕ начинается с "http://"');
+            }
+        </script>
+
+
+
         <h3>Задача 11</h3>
 
         <p>Дана строка. Проверьте, заканчивается ли эта строка на '.html'.</p>
 
-        Работа с split
-        Изучите теорию по следующим ссылкам:
 
-        split
+
+        <h2>Метод split</h2>
+
+        <p>Метод split осуществляет разбиение строки в массив по указанному разделителю. <br>
+            <br>
+            Разделитель указывается первым необязательным параметром. Если он не задан - вернется вся строка. Если он
+            задан как
+            пустые кавычки '' - то каждый символ строки попадет в отдельный элемент массива.<br>
+            <br>
+            Вторым необязательным параметром можно указать максимальное количество элементов в получившемся массиве (см.
+            примеры).
+        </p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>строка.split([разделитель], [максимальное количество элементов])
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Пусть дана некоторая строка с дефисами. Давайте разобьем эту строку в массив по разделителю '-':</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str38 = 'html-css-javascript';
+<span class="-n"></span>let arr38 = str38.split('-');
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr38 = [', arr38, ']');
+</pre>
+        </div>
+
+        <script>
+            let str38 = 'html-css-javascript';
+            let arr38 = str38.split('-');
+
+            document.write('arr38 = [', arr38, ']');
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>Давайте опять разобьем строку по разделителю '-', однако вторым параметром укажем максимальное количество
+            элементов в
+            получившемся массиве, например, 2. <br>
+            <br>
+            В этом случае в массив запишется только 2 элемента:
+        </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str39 = 'html-css-javascript';
+<span class="-n"></span>let arr39 = str39.split('-', 2);
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr39 = [', arr39, ']');
+</pre>
+        </div>
+
+        <script>
+            let str39 = 'html-css-javascript';
+            let arr39 = str39.split('-', 2);
+
+            document.write('arr39 = [', arr39, '];');
+        </script>
+
+        <h3>Пример 3</h3>
+
+        <p>Давайте каждый символ строки запишем в отдельный элемент массива:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str40 = 'abcde';
+<span class="-n"></span>let arr40 = str40.split('');
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr40 = [', arr40, '];');
+</pre>
+        </div>
+
+        <script>
+            let str40 = 'abcde';
+            let arr40 = str40.split('');
+
+            document.write('arr40 = [', arr40, '];');
+        </script>
+
+        <h3>Пример 4</h3>
+
+        <p>Давайте первые 3 символа строки запишем в отдельный элемент массива:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str41 = 'abcde';
+<span class="-n"></span>let arr41 = str41.split('', 3);
+<span class="-n"></span>
+<span class="-n"></span>document.write(arr41);
+</pre>
+        </div>
+
+        <script>
+            let str41 = 'abcde';
+            let arr41 = str41.split('', 3);
+
+            document.write('arr41 = [', arr41, ']');
+        </script>
+
+        <h3>Пример 5</h3>
+
+        <p>Сейчас с помощью split разбивается строка с числами. Обратите внимание на то, что в результате получится
+            массив строк
+            ['1', '2', '3', '4', '5'], а не массив чисел [1, 2, 3, 4, 5]:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str42 = '12345';
+<span class="-n"></span>let arr42 = str42.split('');
+<span class="-n"></span>
+<span class="-n"></span>console.log('arr42 = [', arr42, '];');
+// arr42 = [ (5) ['1', '2', '3', '4', '5'];
+</pre>
+        </div>
+
+        <script>
+            let str42 = '12345';
+            let arr42 = str42.split('');
+
+            console.log('arr42 = [', arr42, '];');
+        </script>
+
+        <h3>Пример 6. Применение</h3>
+
+        <p>Давайте перевернем символы строки в обратном порядке. Для этого разобьем строку в массив с помощью split по
+            разделителю
+            '' (это разместит каждый символ строки в отдельный элемент массива), перевернем этот массив с помощью
+            reverse и затем
+            сольем перевернутый массив обратно с помощью join:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str43 = '123456789';
+<span class="-n"></span>let arr431 = str43.split('');
+<span class="-n"></span>let arr432 = arr431.reverse();
+<span class="-n"></span>let result43 = arr432.join('');
+
+<span class="-n"></span>console.log(result43);
+<span class="-n"></span>document.write(result43);
+</pre>
+        </div>
+
+        <script>
+            let str43 = '123456789';
+            let arr431 = str43.split('');
+            let arr432 = arr431.reverse();
+            let result43 = arr432.join('');
+
+            console.log(result43);
+            document.write(result43);
+        </script>
+
+        <h3>Пример 7. Применение</h3>
+
+        <p>Упростим решение предыдущей задачи - сольем все команды в цепочку:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str44 = '123456789';
+<span class="-n"></span>
+<span class="-n"></span>let result44 = str44.split('').reverse().join('');
+<span class="-n"></span>document.write(result44);
+</pre>
+        </div>
+
+        <script>
+            let str44 = '123456789';
+
+            let result44 = str44.split('').reverse().join('');
+            document.write(result44);
+        </script>
+
+        <h3>Пример 8. Применение</h3>
+
+        <p>Дана строка с цифрами. Найдем сумму цифр из этой строки. Для этого разобьем строку в массив, а затем
+            переберем этот
+            массив и найдем его сумму. Нас ждет подвох: split возвращает строки, поэтому при суммировании преобразуем
+            эти
+            цифры-строки в настоящие числа с помощью Number:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str45 = '12345';
+<span class="-n"></span>let arr45 = str45.split('');
+<span class="-n"></span>let sum45 = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let i = 0; i < arr45.length; i++) {
+<span class="-n"></span>    sum45 += Number(arr45[i]);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(sum45);
+</pre>
+        </div>
+
+        <script>
+            let str45 = '12345';
+            let arr45 = str45.split('');
+            let sum45 = 0;
+
+            for (let i = 0; i < arr45.length; i++) {
+                sum45 += Number(arr45[i]);
+            }
+
+            document.write(sum45);
+        </script>
+
+        <h3>Пример 9. Применение</h3>
+
+        <p>Дано число. Давайте запишем каждую цифру этого числа в отдельный элемент массива. Тут есть подвох - split
+            применяется
+            только к строкам, а у нас число. Преобразуем вначале число к строке с помощью String, а затем применим
+            split:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num46 = 12345;
+<span class="-n"></span>let str46 = String(num46);
+<span class="-n"></span>let arr46 = str46.split('');
+<span class="-n"></span>
+<span class="-n"></span>document.write(arr46);
+</pre>
+        </div>
+
+        <script>
+            let num46 = 12345;
+            let str46 = String(num46);
+            let arr46 = str46.split('');
+
+            document.write('arr46 = [', arr46, ']');
+        </script>
+
 
         <h3>Задача 12</h3>
 
         <p>Дана строка '1-2-3-4-5'. С помощью метода split запишите каждое число этой строки в отдельный элемент
             массива.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str47 = '1-2-3-4-5';
+<span class="-n"></span>let arr47 = str47.split('-');
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr47 = [', arr47, '];');
+</pre>
+        </div>
+
+        <script>
+            let str47 = '1-2-3-4-5';
+            let arr47 = str47.split('-');
+
+            document.write('arr47 = [', arr47, '];');
+        </script>
+
         <h3> Задача 13 </h3>
 
         <p>Дана строка '12345'. С помощью метода split запишите каждый символ этой строки в отдельный элемент массива.
         </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str48 = '12345';
+<span class="-n"></span>let arr48 = str48.split('');
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr48 = [', arr48, '];');
+</pre>
+        </div>
+
+        <script>
+            let str48 = '12345';
+            let arr48 = str48.split('');
+
+            document.write('arr48 = [', arr48, '];');
+        </script>
 
 
 
@@ -1190,7 +1494,22 @@ document.write('&lt;br>');
 
         <p>С помощью метода join слейте его в строку '1-2-3-4-5'.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr49 = [1, 2, 3, 4, 5];
+<span class="-n"></span>let str49 = arr49.join('-');
+<span class="-n"></span>
+<span class="-n"></span>document.write(str49);
+</pre>
+        </div>
 
+        <script>
+            let arr49 = [1, 2, 3, 4, 5];
+            let str49 = arr49.join('-');
+
+            document.write('str49 = "', str49, '"');
+        </script>
 
 
     </main>

@@ -714,27 +714,188 @@
 
         <p>Дана строка 'abcde'. Определите позицию буквы 'c' в этой строке.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str31 = 'abcde';
+<span class="-n"></span>document.write(str31.indexOf('c'));
+</pre>
+        </div>
+
+        <script>
+            let str31 = 'abcde';
+            document.write(str31.indexOf('c'));
+        </script>
+
         <h3>Задача 5</h3>
 
         <p>Дана строка. Проверьте, есть ли в этой строке символ 'a'.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str32 = 'abcde';
+<span class="-n"></span>
+<span class="-n"></span>if (str32.indexOf('a') !== -1) {
+<span class="-n"></span>document.write(`в этой строке есть символ 'a'`);
+<span class="-n"></span>}
+<span class="-n"></span>document.write('<br>');
+<span class="-n"></span>document.write(str32.indexOf('a'));
+</pre>
+        </div>
+
+        <script>
+            let str32 = 'abcde';
+
+            if (str32.indexOf('a') !== -1) {
+                document.write(`в этой строке есть символ 'a'`);
+            }
+            document.write('<br>');
+            document.write(str32.indexOf('a'));
+        </script>
 
         <h3>Задача 6</h3>
 
         <p>Дана строка. Проверьте, начинается ли эта строка с символа 'a'.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str33 = 'abcde';
+<span class="-n"></span>
+<span class="-n"></span>if (str33.indexOf('a') === 0) {
+<span class="-n"></span>document.write('Строка начинается с "a"');
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let str33 = 'abcde';
+
+            if (str33.indexOf('a') === 0) {
+                document.write('Строка начинается с "a"');
+            } else {
+                document.write('Строка НЕ начинается с "a"');
+            }
+
+        </script>
+
         <h3>Задача 7</h3>
 
         <p>Дана строка. Проверьте, заканчивается ли эта строка на символ 'a'.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str34 = 'abcde';
+<span class="-n"></span>const charToCheck = 'a';
+<span class="-n"></span>
+<span class="-n"></span>if (str34.lastIndexOf(charToCheck) === str34.length - 1) {
+<span class="-n"></span>    document.write('Строка заканчивается на "a"');
+<span class="-n"></span>} else {
+<span class="-n"></span>    document.write('Строка НЕ заканчивается на "a"');
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let str34 = 'abcde';
+            const charToCheck34 = 'a';
+
+            if (str34.lastIndexOf(charToCheck34) === str34.length - 1) {
+                document.write('Строка заканчивается на "a"');
+            } else {
+                document.write('Строка НЕ заканчивается на "a"');
+            }
+
+        </script>
 
         <h3>Задача 8</h3>
 
         <p>Дана строка. Проверьте, начинается ли эта строка на 'http://'.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str35 = 'https://alice.yandex.ru';
+<span class="-n"></span>let str351 = 'http://alice.yandex.ru';
+<span class="-n"></span>const charToCheck35 = 'http://';
+<span class="-n"></span>
+<span class="-n"></span>if (str35.indexOf(charToCheck35) === 0) {
+<span class="-n"></span>document.write('Строка начинается с "http://"');
+<span class="-n"></span>} else {
+<span class="-n"></span>document.write('Строка НЕ начинается с "http://"');
+<span class="-n"></span>}
+<span class="-n"></span>if (str351.indexOf(charToCheck35) === 0) {
+<span class="-n"></span>document.write('Строка начинается с "http://"');
+<span class="-n"></span>} else {
+<span class="-n"></span>document.write('Строка НЕ начинается с "http://"');
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let str35 = 'https://alice.yandex.ru';
+            let str351 = 'http://alice.yandex.ru';
+
+            const charToCheck35 = 'http://';
+
+            if (str35.indexOf(charToCheck35) === 0) {
+                document.write('Строка начинается с "http://"');
+            } else {
+                document.write('Строка НЕ начинается с "http://"');
+            }
+
+            document.write('<br>');
+
+            if (str351.indexOf(charToCheck35) === 0) {
+                document.write('Строка начинается с "http://"');
+            } else {
+                document.write('Строка НЕ начинается с "http://"');
+            }
+        </script>
+
+
+
         <h3>Задача 9</h3>
 
         <p>Дана строка. Проверьте, заканчивается ли эта строка на '.html'.</p>
 
-        Работа с startsWith, endsWith
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str36 = 'http://cl.inwc.kz/ru/javascript/book/prime/inbuilt/string/index.html';
+<span class="-n"></span>const charToCheck36 = '.html';
+<span class="-n"></span>if (str36.lastIndexOf(charToCheck36) === str36.length - charToCheck36.length) {
+<span class="-n"></span>document.write('Строка заканчивается на ".html"');
+<span class="-n"></span>} else {
+<span class="-n"></span>document.write('Строка НЕ заканчивается на ".html"');
+<span class="-n"></span>}
+//lastIndexOf(charToCheck36) возвращает индекс начала подстроки .html, а не её конца. Длина .html — 5 символов, поэтому
+условие должно быть таким:
+//str36.lastIndexOf(charToCheck36) === str36.length - charToCheck36.length
+</pre>
+        </div>
+
+        <script>
+
+            let str36 = 'http://cl.inwc.kz/ru/javascript/book/prime/inbuilt/string/index.html';
+            let str361 = 'http://alice.yandex.ru';
+            const charToCheck36 = '.html';
+
+            if (str36.lastIndexOf(charToCheck36) === str36.length - charToCheck36.length) {
+                document.write('Строка заканчивается на ".html"');
+            } else {
+                document.write('Строка НЕ заканчивается на ".html"');
+            }
+            //lastIndexOf(charToCheck36) возвращает индекс начала подстроки .html, а не её конца. Длина .html — 5 символов, поэтому условие должно быть таким:
+            //str36.lastIndexOf(charToCheck36) === str36.length - charToCheck36.length
+
+
+        </script>
+
+
+
 
 
         <h2>Метод startsWith()</h2>

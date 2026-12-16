@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="06-02-strokovieMetodi.html">Строковые методы
                 JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="06-04-praktikaIspolzIzuchMetodov.html">Практика на использования изученных
+                методов</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -774,12 +775,48 @@
             С помощью метода splice преобразуйте массив в следующий:
             [1, 4, 5] </p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr27 = [1, 2, 3, 4, 5];
+<span class="-n"></span>arr27.splice(1, 2);
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr27 = [', arr27, '];');
+</pre>
+        </div>
+
+        <script>
+            let arr27 = [1, 2, 3, 4, 5];
+            arr27.splice(1, 2);
+
+            document.write('arr27 = [', arr27, '];');
+        </script>
+
+
+
         <h3>Задача 8 </h3>
 
         <p>Дан следующий массив:
 
             [1, 2, 3, 4, 5] С помощью метода splice сделайте из него массив:
             [1, 2, 3, 'a', 'b', 'c', 4, 5]</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr28 = [1, 2, 3, 4, 5];
+<span class="-n"></span>arr28.splice(3, 0, 'a', 'b', 'c');
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr28 = [', arr28, '];');
+</pre>
+        </div>
+
+        <script>
+            let arr28 = [1, 2, 3, 4, 5];
+            arr28.splice(3, 0, 'a', 'b', 'c');
+
+            document.write('arr28 = [', arr28, '];');
+        </script>
 
 
         <h3> Задача 9</h3>
@@ -788,25 +825,195 @@
             С помощью метода splice сделайте из него массив:
             [1, 'a', 'b', 2, 3, 4, 'c', 5, 'e'] </p>
 
-        Работа с indexOf
-        Изучите теорию по следующим ссылкам:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr29 = [1, 2, 3, 4, 5];
+<span class="-n"></span>
+<span class="-n"></span>arr29.splice(1, 0, 'a', 'b');
+<span class="-n"></span>arr29.splice(6, 0, 'c');
+<span class="-n"></span>arr29.splice(8, 0, 'e');
+<span class="-n"></span>
+<span class="-n"></span>document.write('arr29 = [', arr29, '];');
+</pre>
+        </div>
 
-        indexOf
+        <script>
+            let arr29 = [1, 2, 3, 4, 5];
+            arr29.splice(1, 0, 'a', 'b');
+            arr29.splice(6, 0, 'c');
+            arr29.splice(8, 0, 'e');
+
+            document.write('arr29 = [', arr29, '];');
+        </script>
+
+        <br>
+
+        <h2>Метод indexOf</h2>
+
+        <p>Метод <b>indexOf()</b> возвращает первый индекс, по которому данный элемент может быть найден в массиве или
+            -1, если такого
+            индекса нет.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>arr.indexOf(searchElement[, fromIndex = 0])
+</pre>
+        </div>
+
+        <h3>Параметры</h3>
+
+        <p><b>searchElement</b> - Искомый элемент в массиве.</p>
+        <p><b>fromIndex</b> - Индекс, с которого начинать поиск. Если индекс больше или равен длине массива,
+            возвращается -1, что означает, что массив
+            даже не просматривается. Если индекс является отрицательным числом, он трактуется как смещение с конца
+            массива. <br>
+
+            Обратите
+            внимание: <b>если индекс отрицателен,</b> массив всё равно просматривается от начала к концу. Если
+            рассчитанный
+            индекс
+            оказывается меньше 0, поиск ведётся по всему массиву. Значение по умолчанию равно 0, что означает, что
+            просматривается
+            весь массив.</p>
+
+        <h3>Описание</h3>
+
+        <p>Метод <b>indexOf()</b> сравнивает искомый элемент searchElement с элементами в массиве, используя строгое
+            сравнение (тот же
+            метод используется оператором ===, тройное равно).</p>
+
+        <h3>Пример 1</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let array = [2, 5, 9];
+<span class="-n"></span>
+<span class="-n"></span>document.write(array.indexOf(2)) // 0
+<span class="-n"></span>document.write(array.indexOf(7)); // -1
+<span class="-n"></span>document.write(array.indexOf(9, 2)); // 2
+<span class="-n"></span>document.write(array.indexOf(2, -1));
+<span class="-n"></span>document.write(array.indexOf(2, -3));
+</pre>
+        </div>
+
+        <script>
+            let array = [2, 5, 9];
+            document.write(array.indexOf(2))  // 0
+            document.write('<br>');
+            document.write(array.indexOf(7)); // -1
+            document.write('<br>');
+            document.write(array.indexOf(9, 2)); // 2
+            document.write('<br>');
+            document.write(array.indexOf(2, -1)); // -1
+            document.write('<br>');
+            document.write(array.indexOf(2, -3)); // 0
+        </script>
+
 
         <h3>Задача 10</h3>
 
         <p> Дан следующий массив: [1, 2, 3, 4, 5]
             Найдите позицию числа 3 в этом массиве. </p>
 
-        Работа с includes
-        Изучите теорию по следующим ссылкам:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr30 = [1, 2, 3, 4, 5];
+<span class="-n"></span>
+<span class="-n"></span>document.write(arr30.indexOf(3, 2));
+</pre>
+        </div>
 
-        includes
+        <script>
+            let arr30 = [1, 2, 3, 4, 5];
+
+            document.write(arr30.indexOf(3, 2));
+        </script>
+        <br>
+
+        <h2>Метод includes</h2>
+
+        <p>Метод includes проверяет наличие элемента в массиве.</p>
+
+        <h3>Синтаксис</h3>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>массив.includes(элемент)
+</pre>
+        </div>
+
+        <h3>Пример 1</h3>
+
+        <p>Давайте проверим наличие элемента в массиве:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr31 = [1, 2, 3, 4, 5];
+<span class="-n"></span>let result31 = arr31.includes(3);
+<span class="-n"></span>
+<span class="-n"></span>document.write(result31);
+</pre>
+        </div>
+
+        <script>
+            let arr31 = [1, 2, 3, 4, 5];
+            let result31 = arr31.includes(3);
+
+            document.write(result31);
+        </script>
+
+        <h3>Пример 2</h3>
+
+        <p>Пусть теперь проверяемого элемента нет в массиве:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr32 = [1, 2, 3, 4, 5];
+<span class="-n"></span>let result32 = arr32.includes(6);
+<span class="-n"></span>
+<span class="-n"></span>document.write(result32);
+</pre>
+        </div>
+
+        <script>
+            let arr32 = [1, 2, 3, 4, 5];
+            let result32 = arr32.includes(6);
+
+            document.write(result32);
+        </script>
+
+
 
         <h3>Задача 11 </h3>
 
         <p> Дан следующий массив: [1, 2, 3, 4, 5]
-            Проверьте, есть ли в этом массиве число 3. </p>
+            Проверьте, есть ли в этом массиве число 4. </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr33 = [1, 2, 3, 4, 5];
+<span class="-n"></span>let result33 = arr33.includes(4);
+<span class="-n"></span>
+<span class="-n"></span>document.write(result33);
+</pre>
+        </div>
+
+        <script>
+            let arr33 = [1, 2, 3, 4, 5];
+            let result33 = arr33.includes(4);
+
+            document.write(result33);
+        </script>
 
 
 

@@ -222,11 +222,64 @@
         Преобразуйте строку 'var_test_text' в 'VarTestText' . Написанный код должен работать для любых строк такого типа
         (то есть для строк, в которых слова разделены символов подчеркивания).
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str7 = 'var_test_text';
+<span class="-n"></span>let res7 = str7.split('_');
+// split('_') разбивает строку на массив слов: ['var', 'test', 'text'].
+<span class="-n"></span>
+<span class="-n"></span>for (let i = 0; i &lt; res7.length; i++) {
+<span class="-n"></span>    res7[i] = res7[i].slice(0, 1).toUpperCase() + res7[i].slice(1);
+<span class="-n"></span>}
+// Цикл проходит по каждому элементу, делает первую букву заглавной,
+ а остальное оставляет как есть:
+<span class="-n"></span>res7 = res7.join('');
+// join('') склеивает массив обратно в строку без разделителей: 'VarTestText'.
+<span class="-n"></span>document.write(res7);
+</pre>
+        </div>
+
+        <script>
+            let str7 = 'var_test_text';
+            let res7 = str7.split('_');
+
+
+            for (let i = 0; i < res7.length; i++) {
+                res7[i] = res7[i].slice(0, 1).toUpperCase() + res7[i].slice(1);
+            }
+            res7 = res7.join('');
+            document.write(res7);
+
+        </script>
+
         <h3>Задача 6</h3>
 
-        Модифицируйте предыдущую задачу так, чтобы
-        первая буква новой строки была в нижнем регистре. Переворот строки Пусть у нас есть некоторая переменная со
-        строкой:
+        <p> Модифицируйте предыдущую задачу так, чтобы
+            первая буква новой строки была в нижнем регистре.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str8 = 'VarTestText';
+<span class="-n"></span>
+<span class="-n"></span>let result8 = str8.charAt(0).toLowerCase() + str8.slice(1);
+<span class="-n"></span>
+<span class="-n"></span>document.write(result8);
+</pre>
+        </div>
+
+        <script>
+            let str8 = 'VarTestText';
+            let result8 = str8.charAt(0).toLowerCase() + str8.slice(1);
+            document.write(result8); // varTestText
+
+        </script>
+
+
+        <h2>Переворот строки</h2>
+
+        <p> Пусть у нас есть некоторая переменная со строкой:</p>
 
         <div data-w="bock/code">
             script.js
@@ -252,6 +305,24 @@
 
         <h3>Задача 7</h3>
         <p>Дана строка со словами. Напишите скрипт, который переставит слова в строке в обратном порядке.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let str9 = 'Дана строка со словами';
+<span class="-n"></span>let res9 = str9.split(' ').reverse().join(' ');
+<span class="-n"></span>
+<span class="-n"></span>document.write(res9);
+</pre>
+        </div>
+
+        <script>
+            let str9 = 'Дана строка со словами';
+            let res9 = str9.split(' ').reverse().join(' ');
+
+            document.write(res9);
+        </script>
+
     </main>
 
     <footer data-w="nict/finf">

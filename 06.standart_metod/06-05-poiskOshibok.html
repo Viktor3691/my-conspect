@@ -19,12 +19,14 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-06-standart_metod.html">Стандартные методы</a>
-            <a href="06-.html"># of 312</a>
+            <a href="06-05-poiskOshibok.html">108 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T"
+                href="06-04-praktikaIspolzIzuchMetodov.html">Практика на использования изученных методов</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="../07.polz_funkcii/07-01-osnoviRabotiPolzFunkciami.html">Основы работы с
+                пользовательскими функциями в JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -44,71 +46,245 @@
         делает ли
         код то, что описано. Если код работает некорректно, вы должны исправить ошибки.
 
-        Задача 1⋕js.Pm.SM.Mst.1
+        <h3>Задача 1</h3>
 
-        Код должен найти сумму цифр числа:
+        <p>Код должен найти сумму цифр числа:</p>
 
-        let num = 12345;
-        let arr = num.split('');
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>let arr = num.split('');
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr) {
+<span class="-n"></span>sum += digit;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(sum);
+</pre>
+        </div>
 
-        let sum = 0;
-        for (let digit of arr) {
-        sum += digit;
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num1 = 12345;
+<span class="-n"></span>str1 = String(num1);
+<span class="-n"></span>let arr1 = str1.split('');
+<span class="-n"></span>document.write(arr1);
+<span class="-n"></span>let sum1 = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr1) {
+<span class="-n"></span>sum1 += +digit;
+<span class="-n"></span>}
+<span class="-n"></span>document.write('&lt;br>');
+<span class="-n"></span>document.write(sum1);
+</pre>
+        </div>
 
-        console.log(sum);
-        Задача 2⋕js.Pm.SM.Mst.2
+        <script>
+            let num1 = 12345;
+            let arr1 = String(num1).split('');
 
-        Код должен найти сумму цифр числа:
+            document.write(arr1);
+            let sum1 = 0;
 
-        let num = 12345;
-        let arr = String(num).split('');
+            for (let digit of arr1) {
+                sum1 += +digit;
+            }
+            document.write('<br>');
+            document.write(sum1);
+        </script>
 
-        let sum = 0;
-        for (let digit of arr) {
-        sum += digit;
-        }
+        <h3>Задача 2</h3>
 
-        console.log(sum);
-        Задача 3⋕js.Pm.SM.Mst.3
+        <p>Код должен найти сумму цифр числа:</p>
 
-        Код должен найти сумму цифр числа:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>let arr = String(num).split('');
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>for (let digit of arr) {
+<span class="-n"></span>sum += digit;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(sum);
+</pre>
+        </div>
 
-        let num = 12345;
-        let arr = String(num).split('');
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num2 = 12345;
+<span class="-n"></span>let arr2 = String(num2).split('');
+<span class="-n"></span>let sum2 = 0;
+<span class="-n"></span>for (let digit of arr2) {
+<span class="-n"></span>sum2 += +digit;
+// sum += digit;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(sum2);
+</pre>
+        </div>
 
-        let sum = 0;
-        for (let digit of arr) {
-        sum = Number(digit);
-        }
+        <script>
+            let num2 = 12345;
+            let arr2 = String(num2).split('');
+            let sum2 = 0;
+            for (let digit of arr2) {
+                sum2 += +digit;
+            }
 
-        console.log(sum); // почему-то выводит 5, а не 15
-        Задача 4⋕js.Pm.SM.Mst.4
+            document.write(sum2);
+        </script>
 
-        Код должен найти сумму цифр числа:
+        <h3>Задача 3</h3>
 
-        let num = 12345;
-        let arr = String(num).split('');
+        <p>Код должен найти сумму цифр числа:</p>
 
-        let sum = '';
-        for (let digit of arr) {
-        sum += Number(digit);
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>let arr = String(num).split('');
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr) {
+<span class="-n"></span>sum = Number(digit);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(sum); // почему-то выводит 5, а не 15
+</pre>
+        </div>
 
-        console.log(sum);
-        Задача 5⋕js.Pm.SM.Mst.5
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>let arr = String(num).split('');
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr) {
+<span class="-n"></span>sum += Number(digit);
+// sum = Number(digit);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(sum); // почему-то выводит 5, а не 15
+</pre>
+        </div>
 
-        Код должен найти произведение цифр числа:
+        <script>
+            let num3 = 12345;
+            let arr3 = String(num3).split('');
+            let sum3 = 0;
 
-        let num = 12345;
-        let arr = String(num).split('');
+            for (let digit of arr3) {
+                sum3 += Number(digit);
+            }
 
-        let prod = 0;
-        for (let digit of arr) {
-        prod *= digit;
-        }
+            document.write(sum3);
+        </script>
 
-        console.log(prod);
+        <h3>Задача 4 </h3>
+
+        <p>Код должен найти сумму цифр числа:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>let arr = String(num).split('');
+<span class="-n"></span>let sum = '';
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr) {
+<span class="-n"></span>sum += Number(digit);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span> console.log(sum);
+// 12345
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num4 = 12345;
+<span class="-n"></span>let arr4 = String(num4).split('');
+<span class="-n"></span>let sum4 = 0;
+// let sum = '';
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr4) {
+<span class="-n"></span>sum4 += Number(digit);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span> document.write(sum4);
+</pre>
+        </div>
+
+        <script>
+            let num4 = 12345;
+            let arr4 = String(num4).split('');
+            let sum4 = 0;
+
+            for (let digit of arr4) {
+                sum4 += Number(digit);
+            }
+
+            document.write(sum4);
+        </script>
+
+        <h3>Задача 5 </h3>
+
+        <p>Код должен найти произведение цифр числа: </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>let arr = String(num).split('');
+<span class="-n"></span>let prod = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr) {
+<span class="-n"></span>prod *= digit;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(prod);
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num5 = 12345;
+<span class="-n"></span>let arr5 = String(num5).split('');
+<span class="-n"></span>let prod5 = 1;
+// let prod = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit of arr5) {
+<span class="-n"></span>    prod5 *= Number(digit);
+// prod *= digit;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(prod5);
+</pre>
+        </div>
+
+        <script>
+            let num5 = 12345;
+            let arr5 = String(num5).split('');
+            let prod5 = 1;
+
+            for (let digit of arr5) {
+                prod5 *= Number(digit);
+
+            }
+
+            document.write(prod5);
+
+        </script>
+
 
 
 

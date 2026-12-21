@@ -26,7 +26,8 @@
                 href="../06.standart_metod/06-05-poiskOshibok.html">Поиск ошибок в коде со стандартными методами
                 JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="07-02-parametriFunkcii.html">Параметры функций в JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -42,55 +43,141 @@
 
         <h2>Основы работы с пользовательскими функциями в JavaScript</h2>
 
-        Сейчас мы с вами научимся создавать свои функции, которые затем можно будет использовать подобно стандартным
-        функциям и
-        методам JavaScript. Давайте рассмотрим синтаксис для создания своей функции.
+        <p> Сейчас мы с вами научимся создавать свои функции, которые затем можно будет использовать подобно стандартным
+            функциям и
+            методам JavaScript. Давайте рассмотрим синтаксис для создания своей функции.<br>
+            <br>
+            Функция создается с помощью команды function. Далее через пробел следует имя функции, круглые скобки, а
+            затем
+            фигурные
+            скобки, в которых пишется какой-то код:
+        </p>
 
-        Функция создается с помощью команды function. Далее через пробел следует имя функции, круглые скобки, а затем
-        фигурные
-        скобки, в которых пишется какой-то код:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func() {
+<span class="-n"></span>// какой-то код
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function func() {
-        // какой-то код
-        }
-        Давайте посмотрим на каком-нибудь примере. Сделаем функцию с именем func, которая при своем вызове будет
-        выводить
-        алертом восклицательный знак:
 
-        function func() {
-        alert('!');
-        }
-        Давайте теперь вызовем нашу функцию. Для этого необходимо написать ее имя и круглые скобки:
 
-        function func() {
-        alert('!');
-        }
 
-        // Вызываем нашу функцию:
-        func(); // выведет '!'
-        Можно вызвать нашу функцию несколько раз - в этом случае каждый вызов функции будет выдавать новый алерт:
 
-        function func() {
-        alert('!');
-        }
+        <p>Давайте посмотрим на каком-нибудь примере. Сделаем функцию с именем func, которая при своем вызове будет
+            выводить
+            алертом восклицательный знак: </p>
 
-        func(); // выведет '!'
-        func(); // выведет '!'
-        func(); // выведет '!'
-        Функции могут быть вызваны до места своего определения:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func() {
+<span class="-n"></span>alert('!');
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        func(); // выведет '!'
 
-        function func() {
-        alert('!');
-        }
-        Задача 1⋕js.Pm.UF.CC.1
 
-        Сделайте функцию, выводящую на экран ваше имя.
 
-        Задача 2⋕js.Pm.UF.CC.2
+        <p>Давайте теперь вызовем нашу функцию. Для этого необходимо написать ее имя и круглые скобки: </p>
 
-        Сделайте функцию, выводящую на экран сумму чисел от 1 до 100.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func() {
+<span class="-n"></span>alert('!');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>// Вызываем нашу функцию:
+<span class="-n"></span>func(); // выведет '!'
+</pre>
+        </div>
+
+        <p>Можно вызвать нашу функцию несколько раз - в этом случае каждый вызов функции будет выдавать новый алерт:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func() {
+<span class="-n"></span>alert('!');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>func(); // выведет '!'
+<span class="-n"></span>func(); // выведет '!'
+<span class="-n"></span>func(); // выведет '!'
+</pre>
+        </div>
+
+        <p> Функции могут быть вызваны до места своего определения:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>func(); // выведет '!'
+<span class="-n"></span>
+<span class="-n"></span>function func() {
+<span class="-n"></span>alert('!');
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <h3>Задача 1 </h3>
+
+        <p>Сделайте функцию, выводящую на экран ваше имя. </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func() {
+<span class="-n"></span>    document.write('my name is Viktor');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>func();
+</pre>
+        </div>
+
+        <script>
+            function func() {
+                document.write('my name is Viktor');
+            }
+
+            func();
+        </script>
+
+
+        <h3>Задача 2</h3>
+
+        <p>Сделайте функцию, выводящую на экран сумму чисел от 1 до 100. </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function sum() {
+<span class="-n"></span>    let res2 = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let i = 1; i &lt;= 100; i++) {
+<span class="-n"></span>        res2 += i;
+<span class="-n"></span>    }
+<span class="-n"></span>    document.write(res2);
+<span class="-n"></span>}
+<span class="-n"></span>sum();
+</pre>
+        </div>
+
+        <script>
+            function sum() {
+                let res2 = 0;
+                for (let i = 1; i <= 100; i++) {
+                    res2 += i;
+                }
+                document.write(res2);
+            }
+            sum();
+
+        </script>
 
 
 

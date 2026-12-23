@@ -19,10 +19,11 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-07-polz_funkcii.html">Пользовательские функции</a>
-            <a href="07-.html"># of 312</a>
+            <a href="07-03-instrukciaReturn.html">111 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-02-parametriFunkcii.html">Параметры функций
+                в JavaScript</a>
 
             <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
         </div>
@@ -40,79 +41,168 @@
 
         <h2>Инструкция return в JavaScript</h2>
 
-        Пусть у нас есть функция, которая выводит на экран квадрат переданного числа:
+        <p><b>return </b>  это оператор, который завершает выполнение функции и возвращает значение в
+            место её вызова.</p>
 
-        function func(num) {
-        alert(num * num);
-        }
+        <h3>Что делает return</h3>
 
-        func(3); // выведет 9
-        Пусть мы хотим не выводить значение на экран, а записать в какую-нибудь переменную, вот так:
+        <ul>
+            <li> <b>Останавливает функцию.</b> Всё, что написано после return, не выполнится.</li>
+            <li> <b>Передаёт результат.</b> То, что стоит после return, становится результатом работы функции.</li>
+            <li> <b>Может быть без значения.</b> Тогда функция вернёт undefined.</li>
+        </ul>
 
-        let result = func(3); // в переменной result теперь 9
-        Для этого в JavaScript существует специальная инструкция return, которая позволяет указать значение, которое
-        возвращает
-        функция. Под словом "возвращает" понимают то значение, которое запишется в переменную, если ей присвоить
-        вызванную
-        функцию.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function demo() {
+<span class="-n"></span>console.log('До return');
+<span class="-n"></span>return 42;
+<span class="-n"></span>console.log('Это не выполнится'); // недостижимый код
+<span class="-n"></span>}
+<span class="-n"></span>const result = demo();
+<span class="-n"></span>document.write('&lt;br>result = ' + result);
+</pre>
+        </div>
 
-        Итак, давайте перепишем нашу функцию так, чтобы она не выводила результат на экран, а возвращала его в
-        переменную:
+        <script>
+            function demo() {
+                document.write('До return');
+                return 42;
+                document.write('Это не выполнится'); // недостижимый код
+            }
+            const result = demo();
+            document.write('<br>result = ' + result);
+        </script>
 
-        function func(num) {
-        return num * num;
-        }
+        <p>Пусть у нас есть функция, которая выводит на экран квадрат переданного числа: </p>
 
-        let result = func(3); // в переменной result теперь 9
-        После того, как данные записаны в переменную, их можно, например, вывести на экран:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>alert(num * num);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>func(3); // выведет 9
+</pre>
+        </div>
 
-        function func(num) {
-        return num * num;
-        }
+        <p>Пусть мы хотим не выводить значение на экран, а записать в какую-нибудь переменную, вот так:</p>
 
-        let result = func(3);
-        alert(result); // выведет 9
-        А можно сначала как-то изменить эти данные, а затем вывести их на экран:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let result = func(3); // в переменной result теперь 9
+</pre>
+        </div>
 
-        function func(num) {
-        return num * num;
-        }
 
-        let result = func(3);
-        result = result + 1;
-        alert(result); // выведет 10
-        Можно сразу выполнять какие-то действия с результатом работы функции перед записью в переменную:
+        <p>Для этого в JavaScript существует специальная инструкция return, которая позволяет указать значение, которое
+            возвращает
+            функция. Под словом "возвращает" понимают то значение, которое запишется в переменную, если ей присвоить
+            вызванную
+            функцию. </p>
 
-        function func(num) {
-        return num * num;
-        }
+        <p>Итак, давайте перепишем нашу функцию так, чтобы она не выводила результат на экран, а возвращала его в
+            переменную: </p>
 
-        let result = func(3) + 1;
-        alert(result); // выведет 10
-        А можно не записывать результат в переменную, а сразу вывести его на экран:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>return num * num;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result = func(3); // в переменной result теперь 9
+</pre>
+        </div>
 
-        function func(num) {
-        return num * num;
-        }
+        <p>После того, как данные записаны в переменную, их можно, например, вывести на экран:</p>
 
-        alert(func(3)); // выведет 9
-        Задача 1⋕js.Pm.UF.Rt.1
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>return num * num;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result = func(3);
+<span class="-n"></span>alert(result); // выведет 9
+</pre>
+        </div>
 
-        Сделайте функцию, которая параметром принимает число, а возвращает куб этого числа. С помощью этой функции
-        найдите куб
-        числа 3 и запишите его в переменную result.
+        <p>А можно сначала как-то изменить эти данные, а затем вывести их на экран:</p>
 
-        Использование функций в выражении
-        В следующем примере с помощью функции func мы сначала найдем квадрат числа 2, а затем - 3 квадрат числа, сложим
-        эти
-        значения и запишем в переменную:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>return num * num;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result = func(3);
+<span class="-n"></span>result = result + 1;
+<span class="-n"></span>alert(result); // выведет 10
+</pre>
+        </div>
 
-        function func(num) {
-        return num * num;
-        }
+        <p>Можно сразу выполнять какие-то действия с результатом работы функции перед записью в переменную:</p>
 
-        let result = func(2) + func(3);
-        alert(result); // выведет 13
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>return num * num;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result = func(3) + 1;
+<span class="-n"></span>alert(result); // выведет 10
+</pre>
+        </div>
+
+        <p> А можно не записывать результат в переменную, а сразу вывести его на экран:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span> function func(num) {
+<span class="-n"></span>return num * num;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>alert(func(3)); // выведет 9
+</pre>
+        </div>
+
+
+
+
+
+
+        <h3> Задача 1 </h3>
+
+        <p>Сделайте функцию, которая параметром принимает число, а возвращает куб этого числа. С помощью этой функции
+            найдите куб
+            числа 3 и запишите его в переменную result.</p>
+
+        <h2>Использование функций в выражении </h2>
+
+        <p>В следующем примере с помощью функции func мы сначала найдем квадрат числа 2, а затем - 3 квадрат числа,
+            сложим
+            эти
+            значения и запишем в переменную:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>return num * num;
+<span class="-n"></span>}
+<span class="-n"></span>let result = func(2) + func(3);
+<span class="-n"></span>alert(result); // выведет 13
+</pre>
+        </div>
+
         Задача 2⋕js.Pm.UF.Rt.2
 
         Сделайте функцию, которая параметром принимает число, а возвращает квадратный корень из этого числа. С помощью

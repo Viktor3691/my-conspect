@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-01-osnoviRabotiPolzFunkciami.html">Основы
                 работы с пользовательскими функциями в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="07-03-instrukciaReturn.html">Инструкция return в JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -98,6 +99,29 @@
 
         <p>Сделайте функцию, которая параметром принимает число и выводит на экран куб этого числа.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task1(num) {
+<span class="-n"></span>    let kubN = Math.pow(num, 3);
+<span class="-n"></span>    document.write(kubN, '&lt;br>');
+<span class="-n"></span>}
+<span class="-n"></span>task1(2);
+<span class="-n"></span>task1(3);
+<span class="-n"></span>task1(5);
+</pre>
+        </div>
+
+        <script>
+            function task1(num) {
+                let kubN = Math.pow(num, 3);
+                document.write(kubN, '<br>');
+            }
+            task1(2);
+            task1(3);
+            task1(5);
+        </script>
+
         <h3>Задача 2 </h3>
 
         <p>Сделайте функцию, которая параметром принимает число и проверяет, положительное это число или отрицательное.
@@ -105,12 +129,40 @@
             первом
             случае пусть функция выводит на экран текст '+++', а во втором '---'.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task2(num) {
+<span class="-n"></span>if (num > 0) {
+<span class="-n"></span>document.write('+++', '&lt;br>');
+<span class="-n"></span>} else {
+<span class="-n"></span>document.write('---', '&lt;br>');
+<span class="-n"></span>}
+<span class="-n"></span>}
+<span class="-n"></span>task2(56);
+<span class="-n"></span>task2(-122);
+<span class="-n"></span>task2(1234);
+</pre>
+        </div>
+
+        <script>
+            function task2(num) {
+                if (num > 0) {
+                    document.write('+++', '<br>');
+                } else {
+                    document.write('---', '<br>');
+                }
+            }
+            task2(56);
+            task2(-122);
+            task2(1234);
+
+        </script>
+
         <h2>Несколько параметров </h2>
 
         <p>Функция может принимать не один параметр, а несколько. В этом случае их нужно перечислить через запятую.
-            Давайте
-            для
-            примера сделаем функцию, параметром принимающую два числа и выводящую на экран их сумму:</p>
+            Давайте для примера сделаем функцию, параметром принимающую два числа и выводящую на экран их сумму:</p>
 
         <div data-w="bock/code">
             script.js
@@ -125,7 +177,30 @@
 
         <h3>Задача 3 </h3>
 
-        Сделайте функцию, которая параметрами принимает 3 числа и выводит на экран сумму этих чисел.
+        <p>Сделайте функцию, которая параметрами принимает 3 числа и выводит на экран сумму этих чисел.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task3(num1, num2, num3) {
+<span class="-n"></span>    let sum = num1 + num2 + num3;
+<span class="-n"></span>    document.write(sum, '&lt;br> ');
+<span class="-n"></span>}
+<span class="-n"></span>task3(111, 222, 333);
+<span class="-n"></span>task3(444, 555, 666);
+<span class="-n"></span>task3(444, 555, 666);
+</pre>
+        </div>
+
+        <script>
+            function task3(num1, num2, num3) {
+                let sum = num1 + num2 + num3;
+                document.write(sum, '<br> ');
+            }
+            task3(111, 222, 333);
+            task3(444, 555, 666);
+            task3(444, 555, 666);
+        </script>
 
         <h2>Параметры-переменные</h2>
 
@@ -177,6 +252,34 @@
         </div>
 
         <p>С помощью созданной вами функции выведите на экран сумму значений эти переменных. </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let param1 = 1;
+<span class="-n"></span>let param2 = 2;
+<span class="-n"></span>let param3 = 3;
+<span class="-n"></span>
+<span class="-n"></span>function task4(param1, param2, param3) {
+<span class="-n"></span>    let sum4 = param1 + param2 + param3;
+<span class="-n"></span>    document.write(sum4);
+<span class="-n"></span>}
+<span class="-n"></span>task4(param1, param2, param3);
+</pre>
+        </div>
+
+
+        <script>
+            let param1 = 1;
+            let param2 = 2;
+            let param3 = 3;
+
+            function task4(param1, param2, param3) {
+                let sum4 = param1 + param2 + param3;
+                document.write(sum4);
+            }
+            task4(param1, param2, param3);
+        </script>
 
         <h2>Необязательные параметры</h2>
 
@@ -231,10 +334,6 @@
 <span class="-n"></span>func('Вася'); // выведет 'ваше имя: Вася'
 </pre>
         </div>
-
-
-
-
 
 
         <p>Пусть теперь наша функция принимает два параметра: имя и возраст: </p>
@@ -310,6 +409,28 @@
 
         <p>Расскажите, каким будет результат каждого из вызовов функции. </p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task5(num = 5) {
+<span class="-n"></span>    document.write(num * num, '&lt;br>');
+<span class="-n"></span>}
+<span class="-n"></span>task5(2);
+<span class="-n"></span>task5(3);
+<span class="-n"></span>task5();
+<span class="-n"></span>
+</pre>
+        </div>
+
+        <script>
+            function task5(num = 5) {
+                document.write(num * num, '<br>');
+            }
+            task5(2);
+            task5(3);
+            task5();
+        </script>
+
         <h3>Задача 6</h3>
 
         <p>Дана функция: </p>
@@ -317,7 +438,7 @@
         <div data-w="bock/code">
             script.js
             <pre>
-<span class="-n"></span>function func(num1 = 0, num2 = 0) {
+<span class="-n"></span>function task6(num1 = 0, num2 = 0) {
 <span class="-n"></span>alert(num1 + num2);
 <span class="-n"></span>}
 </pre>
@@ -328,13 +449,35 @@
         <div data-w="bock/code">
             script.js
             <pre>
-<span class="-n"></span>func(2, 3);
-<span class="-n"></span>func(3);
-<span class="-n"></span>func();
+<span class="-n"></span>task6(2, 3);
+<span class="-n"></span>task6(3);
+<span class="-n"></span>task6();
 </pre>
         </div>
 
         <p>Расскажите, каким будет результат каждого из вызовов функции.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task6(num1 = 0, num2 = 0) {
+<span class="-n"></span>alert(num1 + num2);
+<span class="-n"></span>}
+<span class="-n"></span>task6(2, 3);
+<span class="-n"></span>task6(3);
+<span class="-n"></span>task6();
+</pre>
+        </div>
+
+        <script>
+            function task6(num1 = 0, num2 = 0) {
+                document.write((num1 + num2), '<br>');
+            }
+
+            task6(2, 3);
+            task6(3);
+            task6();
+        </script>
 
 
 

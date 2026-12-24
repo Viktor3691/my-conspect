@@ -453,6 +453,36 @@
 
         <p> С помощью этих функций найдите сумму корней чисел 2, 3 и 4 и запишите ее в переменную result.</p>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function sqrt4(num) {
+<span class="-n"></span>     return Math.sqrt(num);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function sum4(num1, num2, num3) {
+<span class="-n"></span>    return num1 + num2 + num3;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result4 = sum4(sqrt4(2), sqrt4(3), sqrt4(4));
+<span class="-n"></span>document.write(result4);
+</pre>
+        </div>
+
+        <script>
+            function sqrt4(num) {
+                return Math.sqrt(num);
+            }
+
+            function sum4(num1, num2, num3) {
+                return num1 + num2 + num3;
+            }
+
+
+            let result4 = sum4(sqrt4(2), sqrt4(3), sqrt4(4));
+            document.write(result4);
+        </script>
+
         <h3>Задача 5</h3>
 
         <p>Пусть у вас есть функция, округляющая дробь до трех знаков в дробной части:</p>
@@ -469,6 +499,36 @@
         <p>С помощью этой функции модифицируйте предыдущую задачу так, чтобы в переменную result записывалась дробь,
             округленная до
             3-х знаков в дробной части.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function sqrt5(num) {
+<span class="-n"></span>     return Math.sqrt(num);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function sum4(num1, num2, num3) {
+<span class="-n"></span>    return num1 + num2 + num3;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result5 = sum4(sqrt5(2), sqrt5(3), sqrt5(4));
+<span class="-n"></span>document.write(result5.toFixed(3));
+</pre>
+        </div>
+
+        <script>
+            function sqrt5(num) {
+                return Math.sqrt(num);
+            }
+
+            function sum4(num1, num2, num3) {
+                return num1 + num2 + num3;
+            }
+
+
+            let res5 = sum4(sqrt5(2), sqrt5(3), sqrt5(4));
+            document.write(res5.toFixed(3));
+        </script>
 
         <h2>Тонкое место return </h2>
         <p>После того, как выполнится инструкция return - функция закончит свою работу и никакой код дальше не
@@ -520,10 +580,36 @@
 <span class="-n"></span>return result;
 <span class="-n"></span>}
 <span class="-n"></span> alert( func(3) );
+// 3
 </pre>
         </div>
 
         <p> Объясните почему.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+// return num;
+<span class="-n"></span>
+<span class="-n"></span>let result = num * num;
+<span class="-n"></span>return result;
+<span class="-n"></span>}
+<span class="-n"></span> document.write(func(3));
+</pre>
+        </div>
+
+        <script>
+            function func(num) {
+                // return num;
+
+                let result = num * num;
+                return result;
+            }
+            document.write(func(3));
+        </script>
+
+
 
         <h3>Задача 7</h3>
 
@@ -546,6 +632,19 @@
 
         <p>Объясните почему.</p>
 
+        <script>
+            function func(num) {
+                if (num <= 0) {
+                    return Math.abs(num);
+                } else {
+                    return num * num;
+                }
+            }
+            document.write(func(10));
+            document.write(' ');
+            document.write(func(-5));
+        </script>
+
         <h3>Задача 8</h3>
 
         <p>Что выведет каждый из алертов в результате выполнения следующего
@@ -566,6 +665,19 @@
 
         <p> Объясните почему.</p>
 
+        <p>Здесь два пути выполнения, и всегда срабатывает только один из них — тот, что идёт после return, завершает
+            функцию:</p>
+
+        <ul>
+            <li>func(10) — число 10 больше нуля, поэтому условие num &lt;= 0 даёт false, ветка с Math.abs пропускается.
+                Выполняется
+                строка после if: возвращается 10 * 10, то есть 100.</li>
+            <li>func(-5) — число −5 меньше нуля, условие num &lt;=0 даёт
+                true, срабатывает return Math.abs(-5) — модуль числа, то есть 5. Функция завершается, и до строки return
+                num
+                * num дело не доходит.</li>
+        </ul>
+
         <h2>Цикл и return </h2>
 
         <p>Пусть у нас есть функция, возвращающая сумму чисел от 1 до 5:</p>
@@ -578,12 +690,24 @@
 <span class="-n"></span>for (let i=1; i &lt;=5; i++) {
 <span class="-n"></span>sum +=i;
 <span class="-n"></span>}
-<span class="-n"></span>return sum;
+<span class="-n"></span><b>return sum;</b>
 <span class="-n"></span>}
 <span class="-n"></span>let result=func();
 <span class="-n"></span>alert(result); // выведет 15
 </pre>
         </div>
+
+        <script>
+            function func() {
+                let sum = 0;
+                for (let i = 1; i <= 5; i++) {
+                    sum += i;
+                }
+                return sum;
+            }
+            let result7 = func();
+            document.write(result7);
+        </script>
 
 
         <p>Пусть теперь мы расположим return внутри цикла, вот так:</p>
@@ -595,7 +719,7 @@
 <span class="-n"></span>let sum=0;
 <span class="-n"></span>for (let i=1; i &lt;=5; i++) {
 <span class="-n"></span>sum +=i;
-<span class="-n"></span>return sum;
+<span class="-n"></span><b>return sum;</b>
 <span class="-n"></span>}
 <span class="-n"></span>}
 <span class="-n"></span>let result=func();
@@ -603,7 +727,20 @@
 </pre>
         </div>
 
-        <p>В этом случае цикл прокрутится лишь одну итерацию и произойдет автоматический выход из функции (ну и заодно
+        <script>
+            function func() {
+                let sum = 0;
+                for (let i = 1; i <= 5; i++) {
+                    sum += i;
+                    return sum;
+                }
+            }
+            let result8 = func();
+            document.write(result8);
+        </script>
+
+        <p>В этом случае цикл прокрутится лишь одну итерацию и произойдет автоматический выход из функции (ну и
+            заодно
             из
             цикла). А за одну итерацию цикла в переменной sum окажется лишь число 1, а не вся нужная сумма.</p>
 
@@ -618,7 +755,7 @@
 <span class="-n"></span>let sum=0;
 <span class="-n"></span>for (let i=1; i &lt;=num; i++) {
 <span class="-n"></span>sum +=i;
-<span class="-n"></span>return sum;
+<span class="-n"></span><b>return sum;</b> // ошибка
 <span class="-n"></span>}
 <span class="-n"></span>}
 <span class="-n"></span>alert( func(5) );
@@ -627,33 +764,89 @@
 
         <p>Объясните почему. Что хотел сделать автор данного кода? Исправьте ошибку автора.</p>
 
+        <script>
+            function func(num) {
+                let sum = 0;
+                for (let i = 1; i <= num; i++) {
+                    sum += i;
+                    return sum;
+                }
+            }
+            document.write(func(5));
+        </script>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>let sum=0;
+<span class="-n"></span>for (let i=1; i &lt;=num; i++) {
+<span class="-n"></span>sum +=i;
+<span class="-n"></span>}
+<span class="-n"></span><b>return sum;</b>
+<span class="-n"></span>}
+<span class="-n"></span>alert( func(5) );
+</pre>
+        </div>
+
+        <script>
+            function func(num) {
+                let sum = 0;
+                for (let i = 1; i <= num; i++) {
+                    sum += i;
+                }
+                return sum;
+            }
+            document.write(func(5));
+        </script>
+
         <h2>Применение return в цикле</h2>
 
-        <p>То, что return расположен внутри цикла, не всегда может быть ошибкой. В следующем примере сделана функция,
-            которая определяет, сколько первых элементов массива нужно сложить, чтобы сумма стала больше или равна 10:
+        <p>То, что return расположен внутри цикла, не всегда может быть ошибкой. В следующем примере сделана
+            функция,
+            которая определяет, сколько первых элементов массива нужно сложить, чтобы сумма стала больше или равна
+            10:
         </p>
 
         <div data-w="bock/code">
             script.js
             <pre>
 <span class="-n"></span>function func(arr) {
-<span class="-n"></span>let sum=0;
-<span class="-n"></span>for (let i=0; i &lt; arr.length; i++) {
+<span class="-n"></span>    let sum=0;
+<span class="-n"></span>    for (let i=0; i &lt; arr.length; i++) {
 <span class="-n"></span>sum +=arr[i];
 // Если сумма больше или равна 10:
-<span class="-n"></span>if (sum>= 10) {
-<span class="-n"></span>return i + 1;
+<span class="-n"></span>        if (sum>= 10) {
+<span class="-n"></span>            return i + 1;
 // выходим из цикла и из функции
-<span class="-n"></span>}
-<span class="-n"></span>}
+<span class="-n"></span>        }
+<span class="-n"></span>    }
 <span class="-n"></span>}
 <span class="-n"></span>let result = func([1, 2, 3, 4, 5]);
 <span class="-n"></span>alert(result);
 </pre>
         </div>
 
+        <script>
+            function func(arr) {
+                let sum = 0;
+                for (let i = 0; i < arr.length; i++) {
+                    sum += arr[i];
+                    // Если сумма больше или равна 10:
+                    if (sum >= 10) {
+                        return i + 1;
+                        // выходим из цикла и из функции
+                    }
+                }
+            }
+            let result9 = func([1, 2, 3, 4, 5]);
+            document.write(result9);
+        </script>
 
-        <p>А в следующем примере сделана функция, которая вычисляет, сколько целых чисел, начиная с 1, нужно сложить,
+
+
+        <p>А в следующем примере сделана функция, которая вычисляет, сколько целых чисел, начиная с 1, нужно
+            сложить,
             чтобы
             результат был больше 100: </p>
 
@@ -679,9 +872,11 @@
 
         <h3>Задача 10 </h3>
 
-        <p>Напишите функцию, которая параметром будет принимать число и делить его на 2 столько раз, пока результат не
+        <p>Напишите функцию, которая параметром будет принимать число и делить его на 2 столько раз, пока результат
+            не
             станет
-            меньше 10. Пусть функция возвращает количество итераций, которое потребовалось для достижения результата.
+            меньше 10. Пусть функция возвращает количество итераций, которое потребовалось для достижения
+            результата.
         </p>
 
         <h2>Приемы работы с return </h2>
@@ -710,7 +905,8 @@
             другое
             значение. А последней строкой функции содержимое переменной result возвращается через return.</p>
 
-        <p>Давайте перепишем этот код в более сокращенной форме, избавившись от ненужной здесь переменной result: </p>
+        <p>Давайте перепишем этот код в более сокращенной форме, избавившись от ненужной здесь переменной result:
+        </p>
 
         <div data-w="bock/code">
             script.js

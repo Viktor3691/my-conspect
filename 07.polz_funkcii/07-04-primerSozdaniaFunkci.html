@@ -91,96 +91,297 @@
             придется код,
             находящий сумму, повторить два раза: для первого и для второго массива, вот так:</p>
 
-        let arr1 = [1, 2, 3, 4];
-        let arr2 = [5, 6, 7, 8];
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr1 = [1, 2, 3, 4];
+<span class="-n"></span>let arr2 = [5, 6, 7, 8];
+// Код, находящий сумму первого массива:
+<span class="-n"></span>let sum1 = 0;
+<span class="-n"></span>for (let elem of arr1) {
+<span class="-n"></span>sum1 += elem;
+<span class="-n"></span>}
+// Код, находящий сумму второго массива:
+<span class="-n"></span>let sum2 = 0;
+<span class="-n"></span>for (let elem of arr2) {
+<span class="-n"></span>sum2 += elem;
+<span class="-n"></span>}
+ // Код, выводящий найденные суммы:
+<span class="-n"></span>alert(sum1);
+<span class="-n"></span>alert(sum2);
+</pre>
+        </div>
 
-        // Код, находящий сумму первого массива:
-        let sum1 = 0;
+        <p>Как мы видим, у нас возникает дублирование кода. Давайте избавимся от него, создав свою функцию, находящую
+            сумму
+            элементов переданного параметром массива. Вот код этой функции:</p>
 
-        for (let elem of arr1) {
-        sum1 += elem;
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>sum += elem;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>return sum;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        // Код, находящий сумму второго массива:
-        let sum2 = 0;
+        <p>Используем теперь нашу функцию для нахождения суммы одного и второго массива: </p>
 
-        for (let elem of arr2) {
-        sum2 += elem;
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>sum += elem;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let arr1 = [1, 2, 3, 4];
+<span class="-n"></span>let arr2 = [5, 6, 7, 8];
+<span class="-n"></span>alert(getSum(arr1));
+<span class="-n"></span>alert(getSum(arr2));
+</pre>
+        </div>
 
-        // Код, выводящий найденные суммы:
-        alert(sum1);
-        alert(sum2);
-        Как мы видим, у нас возникает дублирование кода. Давайте избавимся от него, создав свою функцию, находящую сумму
-        элементов переданного параметром массива. Вот код этой функции:
+        <h3>Задача 1 </h3>
 
-        function getSum(arr) {
-        let sum = 0;
+        <p>Напишите функцию, которая будет находить сумму квадратов элементов массива.</p>
 
-        for (let elem of arr) {
-        sum += elem;
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum1(arr) {
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>elem = elem * elem;
+<span class="-n"></span>sum += elem;
+<span class="-n"></span>}
+<span class="-n"></span>return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let arr1 = [1, 2, 3, 4];
+<span class="-n"></span>let arr2 = [5, 6, 7, 8];
+</pre>
+        </div>
 
-        return sum;
-        }
-        Используем теперь нашу функцию для нахождения суммы одного и второго массива:
+        <script>
+            function getSum1(arr) {
+                let sum = 0;
 
-        function getSum(arr) {
-        let sum = 0;
+                for (let elem of arr) {
+                    elem = elem * elem;
+                    sum += elem;
+                }
+                return sum;
+            }
 
-        for (let elem of arr) {
-        sum += elem;
-        }
+            let arr1 = [1, 2, 3, 4];
+            let arr2 = [5, 6, 7, 8];
 
-        return sum;
-        }
+            document.write('getSum1(arr1) = ', getSum1(arr1), ' ');
+            document.write('getSum1(arr2) = ', getSum1(arr2));
+        </script>
 
-        let arr1 = [1, 2, 3, 4];
-        let arr2 = [5, 6, 7, 8];
-        alert(getSum(arr1));
-        alert(getSum(arr2));
-        Задача 1⋕js.Pm.UF.Ex.1
+        <h3>Задача 2</h3>
 
-        Напишите функцию, которая будет находить сумму квадратов элементов массива.
+        <p>Сделайте функцию getDigitsSum, которая параметром будет принимать целое число и возвращать сумму его цифр.
+        </p>
 
-        Задача 2⋕js.Pm.UF.Ex.2
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigitsSum(num) {
+<span class="-n"></span>let str = String(Math.abs(num));
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let i = 0; i &lt; str.length; i++) {
+<span class="-n"></span>sum += Number(str[i]);
+<span class="-n"></span>}
+<span class="-n"></span>return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(getDigitsSum(123456), '&ltbr>');
+<span class="-n"></span>document.write(getDigitsSum(99999999));
+</pre>
+        </div>
 
-        Сделайте функцию getDigitsSum, которая параметром будет принимать целое число и возвращать сумму его цифр.
+        <script>
+            function getDigitsSum(num) {
+                let str = String(Math.abs(num));
+                let sum = 0;
 
-        Задача 3⋕js.Pm.UF.Ex.3
+                for (let i = 0; i < str.length; i++) {
+                    sum += Number(str[i]);
+                }
+                return sum;
+            }
+            document.write(getDigitsSum(123456), '<br>');
+            document.write(getDigitsSum(99999999));
+        </script>
 
-        Реализуйте функцию getDivisors, которая параметром будет принимать число и возвращать массив его делителей, то
-        есть
-        чисел, на которое делится наше число. К примеру, если мы передадим число 24 - мы должны получить следующий
-        массив:
+        <ul>
+            <li> <b><i>Math.abs(num)</i></b> — убираем минус, чтобы отрицательные числа не ломали логику.</li>
+            <li> <b><i>String(...)</i></b> — превращаем число в строку, чтобы можно было пройтись по каждой цифре.</li>
+            <li>Цикл for идёт от 0 до str.length - 1, на каждом шаге берём символ str[i], превращаем его в число через
+                Number и
+                прибавляем к сумме.</li>
+        </ul>
 
-        [1, 2, 3, 4, 6, 8, 12, 24]
-        Задача 4⋕js.Pm.UF.Ex.4
+        <h3>Задача 3 </h3>
 
-        Сделайте функцию reverseStr, которая параметром будет принимать строку и переворачивать ее символы в обратном
-        порядке.
-        Решите задачу без цикла, используя комбинацию стандартных функций JavaScript.
+        <p> Реализуйте функцию getDivisors, которая параметром будет принимать число и возвращать массив его делителей,
+            то
+            есть
+            чисел, на которое делится наше число. К примеру, если мы передадим число 24 - мы должны получить следующий
+            массив: [1, 2, 3, 4, 6, 8, 12, 24]</p>
 
-        Задача 5⋕js.Pm.UF.Ex.5
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDivisors(num) {
+<span class="-n"></span>    let divisors = [];
+<span class="-n"></span>
+<span class="-n"></span>for (let i = 1; i &lt;= num; i++) {
+<span class="-n"></span>        if (num % i === 0) {
+<span class="-n"></span>            divisors.push(i);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return divisors;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(getDivisors(24), '&lt;br>');
+<span class="-n"></span>document.write(getDivisors(33), '&lt;br>');
+<span class="-n"></span>document.write(getDivisors(7), '&lt;br>');
+</pre>
+        </div>
 
-        Сделайте функцию delElem, которая параметрами будет принимать значение и массив и удалять из массива все
-        элементы с
-        таким значением.
+        <script>
+            function getDivisors(num) {
+                let divisors = [];
 
-        Задача 6⋕js.Pm.UF.Ex.6
+                for (let i = 1; i <= num; i++) {
+                    if (num % i === 0) {
+                        divisors.push(i);
+                    }
+                }
+                return divisors;
+            }
+            document.write(getDivisors(24), '<br>');
+            document.write(getDivisors(33), '<br>');
+            document.write(getDivisors(7), '<br>');
 
-        Сделайте функцию, заполняющую массив целыми числами от 1 до заданного. Пример работы такой функции:
+        </script>
 
-        console.log(func(5)); // выведет [1, 2, 3, 4, 5]
-        Задача 7⋕js.Pm.UF.Ex.7
+        <h3>Задача 4</h3>
 
-        Сделайте функцию, заполняющую массив целыми числами от начального до конечного заданных чисел. Пример работы
-        такой
-        функции:
+        <p>Сделайте функцию reverseStr, которая параметром будет принимать строку и переворачивать ее символы в обратном
+            порядке.
+            Решите задачу без цикла, используя комбинацию стандартных функций JavaScript.</p>
 
-        console.log(func(3, 7)); // выведет [3, 4, 5, 6, 7]
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function reverseStr(str) {
+<span class="-n"></span>
+<span class="-n"></span>str = str.split('').reverse().join('');
+<span class="-n"></span>return str;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(reverseStr('Сделайте функцию reverseStr 123456'));
+</pre>
+        </div>
+
+        <script>
+            function reverseStr(str) {
+
+                str = str.split('').reverse().join('');
+                return str;
+            }
+            document.write(reverseStr('Сделайте функцию reverseStr 123456'));
+        </script>
 
 
+        <h3>Задача 5 </h3>
+
+        <p>Сделайте функцию delElem, которая параметрами будет принимать значение и массив и удалять из массива все
+            элементы с
+            таким значением.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function delElem(value, arr) {
+<span class="-n"></span>    for (let i = arr.length - 1; i >= 0; i--) {
+<span class="-n"></span>        if (arr[i] === value) {
+<span class="-n"></span>           arr.splice(i, 1);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return arr;
+<span class="-n"></span>}
+<span class="-n"></span>let array = [1, 2, 3, 4, 2, 3, 2, 4];
+<span class="-n"></span>delElem(2, array);
+<span class="-n"></span>
+<span class="-n"></span>document.write(array);
+</pre>
+        </div>
+
+        <script>
+            function delElem(value, arr) {
+                for (let i = arr.length - 1; i >= 0; i--) {
+                    if (arr[i] === value) {
+                        arr.splice(i, 1);
+                    }
+                }
+                return arr;
+            }
+
+            let array = [1, 2, 3, 4, 2, 3, 2, 4];
+            delElem(2, array);
+            document.write(array);
+        </script>
+
+
+
+        <h3>Задача 6 </h3>
+
+        <p>Сделайте функцию, заполняющую массив целыми числами от 1 до заданного. Пример работы такой функции:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(func(5)); // выведет [1, 2, 3, 4, 5]
+</pre>
+        </div>
+
+        <script>
+            function task6(num) {
+                let
+            }
+        </script>
+
+        <h3>Задача 7 </h3>
+
+        <p>Сделайте функцию, заполняющую массив целыми числами от начального до конечного заданных чисел. Пример работы
+            такой
+            функции:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(func(3, 7)); // выведет [3, 4, 5, 6, 7]
+</pre>
+        </div>
 
 
     </main>

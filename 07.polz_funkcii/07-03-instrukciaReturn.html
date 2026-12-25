@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-02-parametriFunkcii.html">Параметры функций
                 в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="07-04-primerSozdaniaFunkci.html">Примеры на создание функций в JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -870,6 +871,23 @@
 </pre>
         </div>
 
+        <script>
+            function func() {
+                let sum = 0;
+                let i = 1;
+                while (true) {
+                    // бесконечный цикл
+                    sum += i;
+                    if (sum >= 100) {
+                        return i;
+                        // цикл крутится пока не выйдет тут
+                    }
+                    i++;
+                }
+            }
+            document.write(func());
+        </script>
+
         <h3>Задача 10 </h3>
 
         <p>Напишите функцию, которая параметром будет принимать число и делить его на 2 столько раз, пока результат
@@ -878,6 +896,54 @@
             меньше 10. Пусть функция возвращает количество итераций, которое потребовалось для достижения
             результата.
         </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task10(num) {
+<span class="-n"></span>let numberOfIterations;
+<span class="-n"></span>let current = num;
+<span class="-n"></span>
+<span class="-n"></span>for (numberOfIterations = 0; num >= 10; numberOfIterations++) {
+<span class="-n"></span>num = num / 2;
+<span class="-n"></span>}
+<span class="-n"></span>return numberOfIterations;
+<span class="-n"></span>}
+<span class="-n"></span>document.write(task10(100200));
+</pre>
+        </div>
+
+        <script>
+            function task10(num) {
+                let numberOfIterations;
+                let current = num;
+
+                for (numberOfIterations = 0; num >= 10; numberOfIterations++) {
+                    num = num / 2;
+                }
+                return numberOfIterations;
+            }
+            document.write('task10(10000) = ', task10(100200));
+        </script>
+
+        <ul>
+            <li>iterations = 0 — инициализация счётчика (выполняется один раз перед циклом);</li>
+            <li>num >= 10 — условие продолжения: пока число не меньше 10, крутимся дальше;</li>
+            <li>iterations++ — инкремент после каждой итерации.</li>
+        </ul>
+
+        <p>Тело цикла осталось только для деления: num = num / 2. <br>
+
+            <b>Обрати внимание:</b> переменную iterations пришлось объявить до цикла (let iterations;), потому что она
+            нужна
+            нам в return
+            уже после выхода из него. Если бы мы написали for (let iterations = 0; ...), то переменная жила бы только
+            внутри цикла,
+            и после него была бы недоступна.
+        </p>
+
+
+        <br>
 
         <h2>Приемы работы с return </h2>
 
@@ -941,10 +1007,42 @@
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>alert(func(3, 4));
+// 12
 </pre>
         </div>
 
         <p>Перепишите ее в сокращенной форме согласно изученной теории.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num1, num2) {
+<span class="-n"></span>    let result;
+<span class="-n"></span>    if (num1 > 0 && num2 > 0) {
+<span class="-n"></span>        return num1 * num2;
+<span class="-n"></span>    } else {
+<span class="-n"></span>        return num1 - num2;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(func(3, 4));
+<span class="-n"></span>document.write(func(-20, -4));
+</pre>
+        </div>
+
+        <script>
+            function func(num1, num2) {
+                let result;
+                if (num1 > 0 && num2 > 0) {
+                    return num1 * num2;
+                } else {
+                    return num1 - num2;
+                }
+            }
+
+            document.write(func(3, 4), '<br>');
+            document.write(func(-20, -4));
+        </script>
 
 
     </main>

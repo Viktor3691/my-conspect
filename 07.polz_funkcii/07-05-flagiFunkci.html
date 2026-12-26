@@ -19,12 +19,14 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-07-polz_funkcii.html">Пользовательские функции</a>
-            <a href="07-.html"># of 312</a>
+            <a href="07-.html">113 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-04-primerSozdaniaFunkci.html">Примеры на
+                создание функций в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="07-06-logOperatoriBezIf.html">Логические операторы без if в функциях
+                JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -40,41 +42,265 @@
 
         <h2>Флаги в функциях JavaScript</h2>
 
-        Пусть у нас есть код, проверяющий число на простоту:
+        <p>Пусть у нас есть код, проверяющий число на простоту:</p>
 
-        let num = 31;
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num = 31;
+<span class="-n"></span>let flag = true;
+<span class="-n"></span>
+<span class="-n"></span>for (let i = 2; i &lt; num; i++) {
+<span class="-n"></span>    if (num % i==0) {
+<span class="-n"></span>        flag=false;
+<span class="-n"></span>        break;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>console.log(flag);
+</pre>
+        </div>
 
-        let flag = true;
-        for (let i = 2; i < num; i++) { if (num % i==0) { flag=false; break; } } console.log(flag); Давайте оформим этот
-            код в виде функции: function isPrime(num) { let flag=true; for (let i=2; i < num; i++) { if (num % i==0) {
-            flag=false; break; } } return flag; } Проверим работу нашей функции: console.log( isPrime(10) );
-            console.log( isPrime(31) ); Давайте теперь посмотрим, как можно упростить работу с флагами, если мы
+        <p>Давайте оформим этот код в виде функции:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isPrime(num) {
+<span class="-n"></span>    let flag=true;
+<span class="-n"></span>
+<span class="-n"></span>    for (let i=2; i &lt; num; i++) {
+<span class="-n"></span>        if (num % i==0) {
+<span class="-n"></span>            flag=false;
+<span class="-n"></span>            break;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return flag;
+<span class="-n"></span>}
+// Проверим работу нашей функции:
+<span class="-n"></span>console.log(isPrime(10));
+<span class="-n"></span>console.log(isPrime(31));
+</pre>
+        </div>
+
+        <script>
+            function isPrime(num) {
+                let flag = true;
+
+                for (let i = 2; i < num; i++) {
+                    if (num % i == 0) {
+                        flag = false;
+                        break;
+                    }
+                }
+                return flag;
+            }
+            // Проверим работу нашей функции:
+            document.write(isPrime(10), ' ');
+            document.write(isPrime(31));
+        </script>
+
+        <p>Давайте теперь посмотрим, как можно упростить работу с флагами, если мы
             используем их в функции. На самом деле в случае с функцией переменная flag и команда break нам не
-            понадобятся - вместо них все сделает команда return. Делается это следующим образом: внутри функции
+            понадобятся - вместо них все сделает команда return.</p>
+
+        <p>Делается это следующим образом: внутри функции
             запускаем наш цикл с ифом и, если мы попали в иф - возвращаем false, тем самым выходя из цикла и из функции.
-            А если цикл прокрутился, но выхода из функции не случилось - после цикла возвращаем true: function
-            isPrime(num) { for (let i=2; i < num; i++) { if (num % i==0) { return false; } } return true; } Еще раз как
-            это работает: если в массиве найдется нужный элемент - мы выйдем из функции (и из цикла тоже) с помощью
+            А если цикл прокрутился, но выхода из функции не случилось - после цикла возвращаем true:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isPrime(num) {
+<span class="-n"></span>    for (let i=2; i &lt; num; i++) {
+<span class="-n"></span>        if (num % i==0) {
+<span class="-n"></span>            return false;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return true;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>Еще раз как это работает: если в массиве найдется нужный элемент - мы выйдем из функции (и из цикла тоже) с
+            помощью
             return. Но если в массиве не найдется нужный элемент - выхода из функции не произойдет и выполнение дойдет
-            до команды return true. И получится, что функция вернет true в знак того, что число простое. Проверка по
-            массиву Давайте теперь сделаем функцию, которая параметром будет принимать массив, и проверять, что все
+            до команды return true. И получится, что функция вернет true в знак того, что число простое.</p>
+
+        <h2>Проверка по массиву</h2>
+
+        <p>Давайте теперь сделаем функцию, которая параметром будет принимать массив, и проверять, что все
             элементы в этом массиве положительные. Пусть функция возвращает true, если это так, и false, если хотя бы
-            один из элементов массива отрицательный. Вот примеры того, как должна работать наша функция: console.log(
-            isPositive([1, -2, 3, 4, -5]) ); // выведет false console.log( isPositive([1, 2, 3, 4, 5]) ); // выведет
-            true Реализуем описанную функцию с помощью неявного использования флагов: function isPositive(arr) { for
-            (let elem of arr) { if (elem < 0) { return false; } } return true; } Задача 1⋕js.Pm.UF.Fl.1 Сделайте
-            функцию, которая параметром будет принимать массив с числами, и проверять, что все элементы в этом массиве
-            являются четными числами. Задача 2⋕js.Pm.UF.Fl.2 Сделайте функцию, которая параметром будет принимать число
-            и проверять, что все цифры это числа являются нечетными. Задача 3⋕js.Pm.UF.Fl.3 Сделайте функцию, которая
-            параметром будет принимать массив и проверять, есть ли в этом массиве два одинаковых элемента подряд.
-            </main>
+            один из элементов массива отрицательный. Вот примеры того, как должна работать наша функция:</p>
 
-            <footer data-w="nict/finf">
-                <span data-e="text">Мой личный конспект © 2026</span>
-            </footer>
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(  isPositive([1, -2, 3, 4, -5]) );
+// выведет false
+<span class="-n"></span>console.log( isPositive([1, 2, 3, 4, 5]) );
+// выведет true
+</pre>
+        </div>
 
-            <script src="../js/loader.js" defer></script>
-            <script src="../js/app.js" defer></script>
+        <p>Реализуем описанную функцию с помощью неявного использования флагов:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>document.write(isPositive([1, -2, 3, 4, -5]), ' ');
+<span class="-n"></span>document.write(isPositive([1, 2, 3, 4, 5]));
+<span class="-n"></span>function isPositive(arr) {
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        if (elem &lt; 0) {
+<span class="-n"></span>            return false;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return true;
+<span class="-n"></span>}
+
+</pre>
+        </div>
+
+        <script>
+            document.write(isPositive([1, -2, 3, 4, -5]), ' ');
+            document.write(isPositive([1, 2, 3, 4, 5]));
+
+            function isPositive(arr) {
+                for (let elem of arr) {
+                    if (elem < 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+        </script>
+
+
+        <h3>Задача 1 </h3>
+
+        <p> Сделайте функцию, которая параметром будет принимать массив с числами, и проверять, что все элементы в этом
+            массиве
+            являются четными числами.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isEven(arr) {
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        if (elem % 2 !== 0) {
+<span class="-n"></span>             return false;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return true;
+<span class="-n"></span>}
+<span class="-n"></span>let array1 = [2, 4, 6];
+<span class="-n"></span>let array2 = [2, 4, 6, 7]
+<span class="-n"></span>
+<span class="-n"></span>document.write(isEven(array1), ' ');
+<span class="-n"></span>document.write(isEven(array2));
+</pre>
+        </div>
+
+        <script>
+            function isEven(arr) {
+                for (let elem of arr) {
+                    if (elem % 2 !== 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            let array1 = [2, 4, 6];
+            let array2 = [2, 4, 6, 7]
+            document.write(isEven(array1), ' ');
+            document.write(isEven(array2));
+        </script>
+
+        <h3> Задача 2 </h3>
+
+        <p>Сделайте функцию, которая параметром будет принимать число
+            и проверять, что все цифры это числа являются нечетными.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function oddNum(num) {
+<span class="-n"></span>    let str = String(num);
+<span class="-n"></span>    for (let i = 0; i < str.length; i++) {
+<span class="-n"></span>        if (str[i] % 2 === 0) {
+<span class="-n"></span>            return false;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return true;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(oddNum(135), ' ');
+<span class="-n"></span>document.write(oddNum(1345), ' ');
+</pre>
+        </div>
+
+        <script>
+            function oddNum(num) {
+                let str = String(num);
+                for (let i = 0; i < str.length; i++) {
+                    if (str[i] % 2 === 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            document.write(oddNum(135), ' ');
+            document.write(oddNum(1345), ' ');
+        </script>
+
+        <h3>Задача 3 </h3>
+
+        <p>Сделайте функцию, которая
+            параметром будет принимать массив и проверять, есть ли в этом массиве два одинаковых элемента подряд.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function twoInRow(arr) {
+<span class="-n"></span>    for (let i = 0; i <= arr.length - 1; i++) {
+<span class="-n"></span>        if (arr[i] === arr[i + 1]) {
+<span class="-n"></span>            return true;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return false;
+<span class="-n"></span>}
+<span class="-n"></span>let array3 = [1, 2, 3, 3, 4];
+<span class="-n"></span>let array4 = [1, 2, 3, 4];
+<span class="-n"></span>document.write(twoInRow(array3), ' ');
+<span class="-n"></span>document.write(twoInRow(array4));
+</pre>
+        </div>
+
+        <script>
+            function twoInRow(arr) {
+                for (let i = 0; i <= arr.length - 1; i++) {
+                    if (arr[i] === arr[i + 1]) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            let array3 = [1, 2, 3, 3, 4];
+            let array4 = [1, 2, 3, 4];
+            document.write(twoInRow(array3), ' ');
+            document.write(twoInRow(array4));
+        </script>
+
+
+    </main>
+
+    <footer data-w="nict/finf">
+        <span data-e="text">Мой личный конспект © 2026</span>
+    </footer>
+
+    <script src="../js/loader.js" defer></script>
+    <script src="../js/app.js" defer></script>
 </body>
 
 </html>

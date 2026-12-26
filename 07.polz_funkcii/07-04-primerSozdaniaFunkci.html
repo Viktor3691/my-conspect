@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-03-instrukciaReturn.html">Инструкция return
                 в JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="07-05-flagiFunkci.html">Флаги в функциях JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -364,10 +365,31 @@
 </pre>
         </div>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task6(num) {
+<span class="-n"></span>let arr6 = [];
+<span class="-n"></span>for (let i = 1; i <= num; i++) {
+<span class="-n"></span>arr6.push(i)
+<span class="-n"></span>}
+<span class="-n"></span>return arr6
+<span class="-n"></span>}
+<span class="-n"></span>document.write('[', task6(5), ']');
+</pre>
+        </div>
+
         <script>
+
             function task6(num) {
-                let
+                let arr6 = [];
+                for (let i = 1; i <= num; i++) {
+                    arr6.push(i)
+                }
+                return arr6
             }
+            document.write('[', task6(5), ']');
+
         </script>
 
         <h3>Задача 7 </h3>
@@ -382,6 +404,34 @@
 <span class="-n"></span>console.log(func(3, 7)); // выведет [3, 4, 5, 6, 7]
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task7(num1, num2) {
+<span class="-n"></span>let arr7 = [];
+<span class="-n"></span>for (let i = num1; i <= num2; i++) {
+<span class="-n"></span>arr7.push(i)
+<span class="-n"></span>}
+<span class="-n"></span>return arr7
+<span class="-n"></span>}
+<span class="-n"></span>document.write('[', task7(3, 7), ']');
+</pre>
+        </div>
+
+
+        <script>
+
+            function task7(num1, num2) {
+                let arr7 = [];
+                for (let i = num1; i <= num2; i++) {
+                    arr7.push(i)
+                }
+                return arr7
+            }
+            document.write('[', task7(3, 7), ']');
+
+        </script>
 
 
     </main>

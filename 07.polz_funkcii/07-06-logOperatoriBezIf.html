@@ -19,10 +19,11 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-07-polz_funkcii.html">Пользовательские функции</a>
-            <a href="07-.html"># of 312</a>
+            <a href="07-06-logOperatoriBezIf.html">114 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-05-flagiFunkci.html">Флаги в функциях
+                JavaScript</a>
 
             <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
         </div>
@@ -40,75 +41,200 @@
 
         <h2>Логические операторы без if в функциях JavaScript</h2>
 
-        Пусть у нас есть функция с ифом. Вот она:
+        <p>Пусть у нас есть функция с ифом. Вот она:</p>
 
-        function func(a, b) {
-        if (a > b) {
-        return true;
-        } else {
-        return false;
-        }
-        }
-        Как вы уже знаете из предыдущих уроков, конструкции if, возвращающие булевы значения, можно переписывать в
-        сокращенной
-        форме.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(a, b) {
+<span class="-n"></span>    if (a > b) {
+<span class="-n"></span>        return true;
+<span class="-n"></span>    } else {
+<span class="-n"></span>        return false;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Давайте сделаем это:
+        <p>Как вы уже знаете из предыдущих уроков, конструкции if, возвращающие булевы значения, можно переписывать в
+            сокращенной форме.</p>
 
-        function func(a, b) {
-        return a > b;
-        }
-        Задача 1⋕js.Pm.UF.LO.1
+        <p>Давайте сделаем это:</p>
 
-        Дана следующая функция:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(a, b) {
+<span class="-n"></span>    return a > b;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function func(a, b) {
-        if (a == b) {
-        return true;
-        } else {
-        return false;
-        }
-        }
-        Перепишите ее код в сокращенной форме согласно изученной теории.
+        <h3>Задача 1 </h3>
 
-        Задача 2⋕js.Pm.UF.LO.2
+        <p>Дана следующая функция:</p>
 
-        Дана следующая функция:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(a, b) {
+<span class="-n"></span>    if (a == b) {
+<span class="-n"></span>        return true;
+<span class="-n"></span>    } else {
+<span class="-n"></span>        return false;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>document.write(func(2, 3), ' ');
+<span class="-n"></span>document.write(func(2, 2), ' ');
+</pre>
+        </div>
 
-        function func(a, b) {
-        if (a != b) {
-        return true;
-        } else {
-        return false;
-        }
-        }
-        Перепишите ее код в сокращенной форме согласно изученной теории.
+        <script>
+            function func(a, b) {
+                if (a == b) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            document.write(func(2, 3), ' ');
+            document.write(func(2, 2), ' ');
+        </script>
 
-        Задача 3⋕js.Pm.UF.LO.3
+        <p>Перепишите ее код в сокращенной форме согласно изученной теории.</p>
 
-        Дана следующая функция:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task1(a, b) {
+<span class="-n"></span>    return a == b
+<span class="-n"></span>}
+<span class="-n"></span>document.write(task1(2, 3), ' ');
+<span class="-n"></span>document.write(task1(2, 2));
+</pre>
+        </div>
 
-        function func(a, b) {
-        if (a + b >= 10) {
-        return true;
-        } else {
-        return false;
-        }
-        }
-        Перепишите ее код в сокращенной форме согласно изученной теории.
+        <script>
+            function task1(a, b) {
+                return a == b
+            }
+            document.write(task1(2, 3), ' ');
+            document.write(task1(2, 2));
+        </script>
 
-        Задача 4⋕js.Pm.UF.LO.4
+        <h3>Задача 2</h3>
 
-        Дана следующая функция:
+        <p>Дана следующая функция:</p>
 
-        function func(num) {
-        if (num >= 0) {
-        return true;
-        } else {
-        return false;
-        }
-        }
-        Перепишите ее код в сокращенной форме согласно изученной теории.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(a, b) {
+<span class="-n"></span>    if (a != b) {
+<span class="-n"></span>        return true;
+<span class="-n"></span>    } else {
+<span class="-n"></span>        return false;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p> Перепишите ее код в сокращенной форме согласно изученной теории.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task2(a, b) {
+<span class="-n"></span>    return a != b;
+<span class="-n"></span>}
+<span class="-n"></span>document.write(task2(2, 3), ' ');
+<span class="-n"></span>document.write(task2(2, 2));
+</pre>
+        </div>
+
+        <script>
+            function task2(a, b) {
+                return a != b;
+            }
+            document.write(task2(2, 3), ' ');
+            document.write(task2(2, 2));
+        </script>
+
+        <h3>Задача 3</h3>
+
+        <p>Дана следующая функция:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(a, b) {
+<span class="-n"></span>if (a + b >= 10) {
+<span class="-n"></span>return true;
+<span class="-n"></span>} else {
+<span class="-n"></span>return false;
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p> Перепишите ее код в сокращенной форме согласно изученной теории.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task3(a, b) {
+<span class="-n"></span>    return a + b >= 10;
+<span class="-n"></span>}
+<span class="-n"></span>document.write(task3(5, 6), ' ');
+<span class="-n"></span>document.write(task3(2, 2));
+</pre>
+        </div>
+
+        <script>
+            function task3(a, b) {
+                return a + b >= 10;
+            }
+            document.write(task3(5, 6), ' ');
+            document.write(task3(2, 2));
+        </script>
+
+        <h3>Задача 4</h3>
+
+        <p>Дана следующая функция:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func(num) {
+<span class="-n"></span>if (num >= 0) {
+<span class="-n"></span>return true;
+<span class="-n"></span>} else {
+<span class="-n"></span>return false;
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>Перепишите ее код в сокращенной форме согласно изученной теории.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function task4(num) {
+<span class="-n"></span>    return num >= 0
+<span class="-n"></span>}
+<span class="-n"></span>document.write(task4(5), ' ');
+<span class="-n"></span>document.write(task4(-20));
+</pre>
+        </div>
+
+        <script>
+            function task4(num) {
+                return num >= 0
+            }
+            document.write(task4(5), ' ');
+            document.write(task4(-20));
+        </script>
 
 
 

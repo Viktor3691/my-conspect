@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T" href="07-06-logOperatoriBezIf.html">Логические
                 операторы без if в функциях JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="../08.praktika_funkcii/08-01-pravilnoeIspolzFunkci.html">Правильное использование
+                функций JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -65,6 +66,32 @@
 </pre>
         </div>
 
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func1() {
+<span class="-n"></span>    return 3
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function func2() {
+<span class="-n"></span>    return 5
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(func1() + func2());
+</pre>
+        </div>
+
+        <script>
+            function func1() {
+                return 3
+            }
+
+            function func2() {
+                return 5
+            }
+            document.write('func1() + func2() = ', func1() + func2());
+        </script>
+
 
         <h3>Задача 2</h3>
 
@@ -74,16 +101,44 @@
             script.js
             <pre>
 <span class="-n"></span>function sum(arr) {
-<span class="-n"></span>let res = 0;
+<span class="-n"></span>    let res = 0;
 <span class="-n"></span>    for (let elem of arr) {
 <span class="-n"></span>        res += elem;
-<span class="-n"></span>        return res;
+<span class="-n"></span>        <b>return res;</b>
 <span class="-n"></span>    }
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>alert(sum([1, 2, 3, 4, 5]));
 </pre>
+            // 1
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function sum(arr) {
+<span class="-n"></span>    let res = 0;
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        res += elem;
+<span class="-n"></span>    }
+<span class="-n"></span>    <b>return res;</b>
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(sum([1, 2, 3, 4, 5]));
+</pre>
+        </div>
+
+        <script>
+            function sum(arr) {
+                let res = 0;
+                for (let elem of arr) {
+                    res += elem;
+                }
+                return res;
+            }
+
+            document.write(sum([1, 2, 3, 4, 5]));
+        </script>
 
         <h3>Задача 3</h3>
 
@@ -95,7 +150,7 @@
 <span class="-n"></span>let arr = [1, 2, 3, 4, 5];
 <span class="-n"></span>
 <span class="-n"></span>function func(arr) {
-<span class="-n"></span>let res = 0;
+<span class="-n"></span>    let res = 0;
 <span class="-n"></span>
 <span class="-n"></span>    for (let elem of arr) {
 <span class="-n"></span>        res += elem;
@@ -105,6 +160,38 @@
 <span class="-n"></span>}
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr3 = [1, 2, 3, 4, 5];
+<span class="-n"></span>
+<span class="-n"></span>function func(arr3) {
+<span class="-n"></span>    let res = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr3) {
+<span class="-n"></span>        res += elem;
+<span class="-n"></span>    }
+<span class="-n"></span>    <b>return res;</b>
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span><b>document.write(func(arr3));</b>
+</pre>
+        </div>
+
+        <script>
+            let arr3 = [1, 2, 3, 4, 5];
+
+            function func(arr3) {
+                let res = 0;
+
+                for (let elem of arr3) {
+                    res += elem;
+                }
+                return res;
+            }
+            document.write(func(arr3));
+        </script>
 
         <h3>Задача 4</h3>
 
@@ -120,9 +207,34 @@
 <span class="-n"></span>    return 5;
 <span class="-n"></span>}
 <span class="-n"></span>
-<span class="-n"></span>console.log( func1 + func2 );
+<span class="-n"></span><b>console.log( func1 + func2 );</b>
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function func1() {
+<span class="-n"></span>    return 3;
+<span class="-n"></span>}
+<span class="-n"></span>function func2() {
+<span class="-n"></span>    return 5;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span><b>document.write(func1() + func2());</b>
+</pre>
+        </div>
+
+        <script>
+            function func1() {
+                return 3;
+            }
+            function func2() {
+                return 5;
+            }
+
+            document.write(func1() + func2());
+        </script>
 
         <h3>Задача 5</h3>
 
@@ -135,16 +247,50 @@
 <span class="-n"></span>alert(sum);
 <span class="-n"></span>
 <span class="-n"></span>function sum(arr) {
-<span class="-n"></span>let sum = 0;
+<span class="-n"></span>    let sum = 0;
 <span class="-n"></span>
-<span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>sum += elem;
-<span class="-n"></span>}
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum += elem;
+<span class="-n"></span>    }
 <span class="-n"></span>
 <span class="-n"></span>return elem;
 <span class="-n"></span>}
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let sum5 = sum([1, 2, 3, 4, 5]);
+<span class="-n"></span>document.write(sum5);
+<span class="-n"></span>
+<span class="-n"></span>function sum(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr5) {
+<span class="-n"></span>        sum += elem;
+<span class="-n"></span>    }
+<span class="-n"></span>    <b>return sum;</b>
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let sum5 = sum([1, 2, 3, 4, 5]);
+            document.write(sum5);
+
+            function sum(arr) {
+                let sum = 0;
+
+                for (let elem of arr) {
+                    sum += elem;
+                }
+
+                return sum;
+            }
+        </script>
+
+
         <h3>Задача 6</h3>
 
         <p>Код должен найти сумму элементов массива:</p>
@@ -156,14 +302,46 @@
 <span class="-n"></span>alert(res);
 <span class="-n"></span>
 <span class="-n"></span>function sum(arr) {
-<span class="-n"></span>let sum = 0;
+<span class="-n"></span>    let sum = 0;
 <span class="-n"></span>
 <span class="-n"></span>    for (let elem of arr) {
 <span class="-n"></span>        sum += elem;
 <span class="-n"></span>    }
 <span class="-n"></span>}
+// undefined
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let res = sum([1, 2, 3, 4, 5]);
+<span class="-n"></span>document.write(res);
+<span class="-n"></span>
+<span class="-n"></span>function sum(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum += elem;
+<span class="-n"></span>    }
+<span class="-n"></span>    <b>return sum;</b>
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let res = sum([1, 2, 3, 4, 5]);
+            document.write(res);
+
+            function sum(arr) {
+                let sum = 0;
+
+                for (let elem of arr) {
+                    sum += elem;
+                }
+                return sum;
+            }
+        </script>
 
         <h3>Задача 7</h3>
 
@@ -177,8 +355,37 @@
 <span class="-n"></span>        return '0' + num;
 <span class="-n"></span>    }
 <span class="-n"></span>}
+<span class="-n"></span>document.write(add(5), ' ');
+<span class="-n"></span>document.write(add(22));
+// 05 undefined
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function add(num) {
+<span class="-n"></span>    if (num <= 9) {
+<span class="-n"></span>         return '0' + num;
+<span class="-n"></span>    }
+<span class="-n"></span>    <b>return num;</b>
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(add(5), ' ');
+<span class="-n"></span>document.write(add(22));
+</pre>
+        </div>
+
+        <script>
+            function add(num) {
+                if (num <= 9) {
+                    return '0' + num;
+                }
+                return num;
+            }
+            document.write(add(5), ' ');
+            document.write(add(22));
+        </script>
 
         <h3>Задача 8</h3>
 
@@ -200,6 +407,37 @@
 <span class="-n"></span>}
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr=[1, 2, 3, 4, 5];
+<span class="-n"></span><b>let sum8 = sum(arr);</b>
+<span class="-n"></span>document.write(<b>sum8</b>);
+<span class="-n"></span>
+<span class="-n"></span>function sum(arr) {
+<span class="-n"></span>    let res=0;
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        res +=elem;
+<span class="-n"></span>    }
+<span class="-n"></span>    return res;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let arr = [1, 2, 3, 4, 5];
+            let sum8 = sum(arr);
+            document.write(sum8);
+
+            function sum(arr) {
+                let res = 0;
+                for (let elem of arr) {
+                    res += elem;
+                }
+                return res;
+            }
+        </script>
 
         <h3>Задача 9</h3>
 
@@ -223,6 +461,42 @@
 <span class="-n"></span>}
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num9=12345;
+<span class="-n"></span>let res9=getDigitsSum(num9);
+<span class="-n"></span>
+<span class="-n"></span>document.write(res9);
+<span class="-n"></span>
+<span class="-n"></span>function getDigitsSum(num9) {
+<span class="-n"></span>    <b>let arr = String(num9).split('');</b>
+<span class="-n"></span>    let sum=0;
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>         <b>sum += +elem;</b>
+<span class="-n"></span>    }
+<span class="-n"></span>return sum;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <script>
+            let num9 = 12345;
+            let res9 = getDigitsSum(num9);
+
+            document.write(res9);
+
+            function getDigitsSum(num9) {
+                let arr = String(num9).split('');
+                let sum = 0;
+                for (let elem of arr) {
+                    sum += +elem;
+                }
+                return sum;
+            }
+        </script>
+
 
     </main>
 

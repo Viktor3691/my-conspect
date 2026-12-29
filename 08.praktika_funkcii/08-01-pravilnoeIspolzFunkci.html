@@ -41,210 +41,521 @@
 
         <h2>Правильное использование функций JavaScript</h2>
 
-        Пусть у нас дан вот такой массив с четырехзначными числами:
+        <p>Пусть у нас дан вот такой массив с четырехзначными числами:</p>
 
-        let arr = [1524, 1321, 4563, 7144, 2879];
-        Давайте запишем в новый массив только те элементы, сумма первых двух цифр в которых равна сумме вторых двух
-        цифр.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr = [1524, 1321, 4563, 7144, 2879];
+</pre>
+        </div>
 
-        Очевидно, что для решения задачи необходимо перебирать циклом наш массив и проверять каждый элемент.
 
-        Давайте вынесем проверку в отдельную функцию, назвав ее checkDigitsPairsSum (проверить суммы пар цифр). Пусть
-        эта
-        функция параметром принимает четырехзначное число и проверяет суммы пар цифр. Если суммы равны, пусть функция
-        возвращает
-        true, а если не равны - false.
+        <p>Давайте запишем в новый массив только те элементы, сумма первых двух цифр в которых равна сумме вторых двух
+            цифр.</p>
 
-        Не будем пока реализовывать функцию checkDigitsPairsSum, а будем писать дальнейший код так, как будто у нас уже
-        есть эта
-        функция, а затем ее реализуем.
+        <p>Очевидно, что для решения задачи необходимо перебирать циклом наш массив и проверять каждый элемент.</p>
 
-        Итак, если бы у нас была функция checkDigitsPairsSum, мы бы легко решили поставленную задачу вот так:
+        <p>Давайте вынесем проверку в отдельную функцию, назвав ее checkDigitsPairsSum (проверить суммы пар цифр). Пусть
+            эта
+            функция параметром принимает четырехзначное число и проверяет суммы пар цифр. Если суммы равны, пусть
+            функция
+            возвращает
+            true, а если не равны - false.</p>
 
-        let result = [];
-        let arr = [1524, 1321, 4563, 7144, 2879];
+        <p>Не будем пока реализовывать функцию checkDigitsPairsSum, а будем писать дальнейший код так, как будто у нас
+            уже
+            есть эта
+            функция, а затем ее реализуем.</p>
 
-        for (let elem of arr) {
-        if (checkDigitsPairsSum(elem)) { // используем нашу функцию
-        result.push(elem);
-        }
-        }
+        <p> Итак, если бы у нас была функция checkDigitsPairsSum, мы бы легко решили поставленную задачу вот так:</p>
 
-        console.log(result);
-        Напишем теперь реализацию нашей функции:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let result = [];
+<span class="-n"></span>let arr = [1524, 1321, 4563, 7144, 2879];
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
+    // используем нашу функцию
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(result);
+</pre>
+        </div>
 
-        function checkDigitsPairsSum(num) {
-        let str = String(num);
-        let sum1 = Number(str[0]) + Number(str[1]);
-        let sum2 = Number(str[2]) + Number(str[3]);
+        <p>Напишем теперь реализацию нашей функции:</p>
 
-        if (sum1 == sum2) {
-        return true;
-        } else {
-        return false;
-        }
-        }
-        Упростим код функции, используя вместо конструкции if простой оператор ==:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function checkDigitsPairsSum(num) {
+<span class="-n"></span>let str = String(num);
+<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>
+<span class="-n"></span>if (sum1 == sum2) {
+<span class="-n"></span>return true;
+<span class="-n"></span>} else {
+<span class="-n"></span>return false;
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function checkDigitsPairsSum(num) {
-        let str = String(num);
-        let sum1 = Number(str[0]) + Number(str[1]);
-        let sum2 = Number(str[2]) + Number(str[3]);
+        <p>Упростим код функции, используя вместо конструкции if простой оператор ==:</p>
 
-        return sum1 == sum2;
-        }
-        Окончательный код будет выглядеть так:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function checkDigitsPairsSum(num) {
+<span class="-n"></span>let str = String(num);
+<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>
+<span class="-n"></span>return sum1 == sum2;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        let result = [];
-        let arr = [1524, 1321, 4563, 7144, 2879];
+        <p> Окончательный код будет выглядеть так: </p>
 
-        for (let elem of arr) {
-        if (checkDigitsPairsSum(elem)) {
-        result.push(elem);
-        }
-        }
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let result = [];
+<span class="-n"></span>let arr = [1524, 1321, 4563, 7144, 2879];
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(result);
+<span class="-n"></span>
+<span class="-n"></span>function checkDigitsPairsSum(num) {
+<span class="-n"></span>let str = String(num);
+<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>
+<span class="-n"></span>return sum1 == sum2;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        console.log(result);
+        <h2>Преимущества </h2>
 
-        function checkDigitsPairsSum(num) {
-        let str = String(num);
-        let sum1 = Number(str[0]) + Number(str[1]);
-        let sum2 = Number(str[2]) + Number(str[3]);
+        <p>Давайте теперь разберем, что же нам дало вынесение проверки в отдельную функцию. </p>
 
-        return sum1 == sum2;
-        }
-        Преимущества
-        Давайте теперь разберем, что же нам дало вынесение проверки в отдельную функцию.
+        <p>Во-первых, наш код стал более понятным и очевидным. Для того, чтобы понять, что имеется ввиду, посмотрите на
+            следующий
+            цикл:</p>
 
-        Во-первых, наш код стал более понятным и очевидным. Для того, чтобы понять, что имеется ввиду, посмотрите на
-        следующий
-        цикл:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        for (let elem of arr) {
-        if (checkDigitsPairsSum(elem)) {
-        result.push(elem);
-        }
-        }
-        При чтении кода сразу становится более-менее понятно, что именно проверяется в условии - находится и проверяется
-        какая-то сумма пар чисел.
+        <p>При чтении кода сразу становится более-менее понятно, что именно проверяется в условии - находится и
+            проверяется
+            какая-то сумма пар чисел. </p>
 
-        Очевидность нашего кода достигается удачно подобранным названием функции. Представьте себе, что мы бы назвали
-        нашу
-        функцию просто func:
+        <p> Очевидность нашего кода достигается удачно подобранным названием функции. Представьте себе, что мы бы
+            назвали
+            нашу
+            функцию просто func:</p>
 
-        for (let elem of arr) {
-        if (func(elem)) {
-        result.push(elem);
-        }
-        }
-        Как вы видите, код теперь далеко не такой очевидный! Понадобится детально изучить код функции func, чтобы
-        понять, что же
-        она такое делает.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>if (func(elem)) {
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Для сравнения давайте напишем наш цикл вообще без использования функции:
+        <p>Как вы видите, код теперь далеко не такой очевидный! Понадобится детально изучить код функции func, чтобы
+            понять, что же
+            она такое делает. </p>
 
-        for (let elem of arr) {
-        let str = String(elem);
-        let sum1 = Number(str[0]) + Number(str[1]);
-        let sum2 = Number(str[2]) + Number(str[3]);
+        <p>Для сравнения давайте напишем наш цикл вообще без использования функции:</p>
 
-        if (sum1 == sum2) {
-        result.push(elem);
-        }
-        }
-        Как вы видите, теперь код менее компактный и требует изучения, для того, чтобы понять, что в нем происходит.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>let str = String(elem);
+<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>
+<span class="-n"></span>if (sum1 == sum2) {
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Кроме того, из-за своего объема данный код больше подвержен ошибкам, а самое главное - его части нельзя
-        потестировать
-        отдельно.
+        <p>Как вы видите, теперь код менее компактный и требует изучения, для того, чтобы понять, что в нем происходит.
+        </p>
 
-        Поясню, что имеется ввиду. Пусть вы разработали нужную нам функцию checkDigitsPairsSum:
+        <p>Кроме того, из-за своего объема данный код больше подвержен ошибкам, а самое главное - его части нельзя
+            потестировать
+            отдельно. </p>
 
-        function checkDigitsPairsSum(num) {
-        let str = String(num);
-        let sum1 = Number(str[0]) + Number(str[1]);
-        let sum2 = Number(str[2]) + Number(str[3]);
+        <p>Поясню, что имеется ввиду. Пусть вы разработали нужную нам функцию checkDigitsPairsSum:</p>
 
-        return sum1 == sum2;
-        }
-        Лучше не пытаться сразу же использовать функцию в задаче, а сначала проверить то, что она работает правильно.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function checkDigitsPairsSum(num) {
+<span class="-n"></span>let str = String(num);
+<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>
+<span class="-n"></span>return sum1 == sum2;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Проверим:
+        <p>Лучше не пытаться сразу же использовать функцию в задаче, а сначала проверить то, что она работает правильно.
+        </p>
 
-        console.log(checkDigitsPairsSum(1524)); // выведет true
-        console.log(checkDigitsPairsSum(1525)); // выведет false
-        Вот теперь, после проверки, мы уверены в нашей функции, и можем спокойно использовать ее в цикле:
+        <p>Проверим: </p>
 
-        for (let elem of arr) {
-        if (checkDigitsPairsSum(elem)) {
-        result.push(elem);
-        }
-        }
-        А теперь опять посмотрим на наш большой код без функции:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(checkDigitsPairsSum(1524)); // выведет true
+<span class="-n"></span>console.log(checkDigitsPairsSum(1525)); // выведет false
+</pre>
+        </div>
 
-        for (let elem of arr) {
-        let str = String(elem);
-        let sum1 = Number(str[0]) + Number(str[1]);
-        let sum2 = Number(str[2]) + Number(str[3]);
+        <p>Вот теперь, после проверки, мы уверены в нашей функции, и можем спокойно использовать ее в цикле:</p>
 
-        if (sum1 == sum2) {
-        result.push(elem);
-        }
-        }
-        В этом коде проблематично отдельно потестировать код проверки. И придется тестировать весь код на предмет того,
-        решает
-        ли он поставленную задачу или нет.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        И, чем сложнее задача, тем больше существует мест, где вы могли ошибиться, и, соответственно, если писать
-        достаточно
-        большой код без функций, то впоследствии очень тяжело будет найти, в чем же была ошибка, особенно если она была
-        не одна.
+        <p> А теперь опять посмотрим на наш большой код без функции: </p>
 
-        Выводы: достаточно большой код следует разбивать на функции, при этом функциям нужно давать удачные, понятные
-        имена.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>let str = String(elem);
+<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>
+<span class="-n"></span>if (sum1 == sum2) {
+<span class="-n"></span>result.push(elem);
+<span class="-n"></span>}
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Практические задачи
-        Задача 1⋕js.Pm.FP.PU.1
+        <p> В этом коде проблематично отдельно потестировать код проверки. И придется тестировать весь код на предмет
+            того,
+            решает
+            ли он поставленную задачу или нет.</p>
 
-        Дана функция, проверяющая числа на простоту:
+        <p> И, чем сложнее задача, тем больше существует мест, где вы могли ошибиться, и, соответственно, если писать
+            достаточно
+            большой код без функций, то впоследствии очень тяжело будет найти, в чем же была ошибка, особенно если она
+            была
+            не одна. </p>
 
-        function isPrime(num) {
-        for (let i = 2; i < num; i++) { if (num % i==0) { return false; } } return true; } С помощью приведенной функции
-            найдите все простые числа в интервале от 1 до 100. Задача 2⋕js.Pm.FP.PU.2 Дана функция getDigitsSum, которая
-            параметром принимает целое число и возвращает сумму его цифр: function getDigitsSum(num) { let sum=0; let
-            digits=String(num).split(''); for (let digit of digits) { sum +=Number(digit); } return sum; } С помощью
-            приведенной функции getDigitsSum найдите все года от 1 до 2030, сумма цифр которых равна 13. Задача
-            3⋕js.Pm.FP.PU.3 Пусть дан какой-то массив с числами, например, такой: [123, 456, 789] Давайте сделаем так,
-            чтобы цифры в каждом элементе массива были в обратном порядке. То есть из нашего массива сделаем следующий:
-            [321, 654, 987] Некий программист уже написал код, реализующий описанную задачу: let nums=[123, 456, 789];
-            let result=[]; for (let num of nums) { result.push(String(num).split('').reverse().join('')); }
-            console.log(result); // выведет [321, 654, 987] Переделайте приведенный код так, чтобы переворот числа
-            выполняла отдельная функция. Задача 4⋕js.Pm.FP.PU.4 Даны два числа. Необходимо проверить, равна ли сумма
-            цифр первого числа сумме цифр второго числа. Некий программист уже написал решение задачи, вот оно: let
-            num1=234; let num2=531; let digits1=String(num1).split(''); let digitsSum1=0; for (let digit1 of digits1) {
-            digitsSum1 +=Number(digit1); } let digits2=String(num1).split(''); let digitsSum2=0; for (let digit2 of
-            digits2) { digitsSum2 +=Number(digit2); } if (digitsSum1==digitsSum2) { alert('суммы цифр совпадают'); }
-            else { alert('суммы цифр не совпадают'); } В чем недостатки приведенного кода? Переделайте код так, чтобы он
-            был более удачным. Задача 5⋕js.Pm.FP.PU.5 Дан массив с числами. Необходимо перебрать этот массив с числами и
-            вывести в консоль нетривиальные делители этих чисел (то есть исключая число 1 и само число). Некий
-            программист уже написал решение задачи: let nums=[12, 24, 35, 14]; for (let num of nums) { console.log(num
-            + ': ' + getDivisors(num).join(', '));
-}
+        <p>Выводы: достаточно большой код следует разбивать на функции, при этом функциям нужно давать удачные, понятные
+            имена. </p>
 
-function getDivisors(num) {
-	let result = [];
+        <h2>Практические задачи</h2>
 
-	for (let i = 2; i < num; i++) {
-		if (num % i == 0) {
-			result.push(num);
-		}
-	}
+        <h3>Задача 1 </h3>
 
-	return result;
-}
-Программист не тестировал отдельно работу функции getDivisors, а написал весь код сразу и затем запустил его. При запуске оказалось, что код работает как-то не так. Видимо, в функции getDivisors была допущена какая-то ошибка.
+        <p> Дана функция, проверяющая числа на простоту:</p>
 
-Найдите и исправьте ошибку. Потестируйте отдельно функцию getDivisors, чтобы убедиться, что она работает корректно после вашей правки. После того, как вы убедитесь в корректности работы функции - проверьте полный код решения задачи.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isPrime(num) {
+<span class="-n"></span>for (let i = 2; i &lt; num; i++) {
+<span class="-n"></span>if (num % i==0) {
+<span class="-n"></span>return false;
+<span class="-n"></span>}
+<span class="-n"></span>}
+<span class="-n"></span>return true;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>С помощью приведенной функции найдите все простые числа в интервале от 1 до 100.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isPrime(num) {
+<span class="-n"></span>    for (let i = 2; i &lt; num; i++) {
+<span class="-n"></span>    if (num % i==0) {
+<span class="-n"></span>        return false;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>return true;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let primes = [];
+<span class="-n"></span>
+<span class="-n"></span>for (let num = 1; num <= 100; num++) {
+<span class="-n"></span>    if (isPrime(num)) {
+<span class="-n"></span>         primes.push(num);
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(primes);
+</pre>
+        </div>
+
+        <script>
+
+            function isPrime(num) {
+                for (let i = 2; i < num; i++) {
+                    if (num % i == 0) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            let primes = [];
+
+            for (let num = 1; num <= 100; num++) {
+                if (isPrime(num)) {
+                    primes.push(num);
+                }
+            }
+
+            document.write(primes);
+        </script>
+
+
+        <h3>Задача 2 </h3>
+
+        <p>Дана функция getDigitsSum, которая параметром принимает целое число и возвращает сумму его цифр: </p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigitsSum(num) {
+<span class="-n"></span>    let sum=0;
+<span class="-n"></span>    let digits=String(num).split('');
+<span class="-n"></span>
+<span class="-n"></span>    for (let digit of digits) {
+<span class="-n"></span>         sum +=Number(digit);
+<span class="-n"></span>    }
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>С помощью приведенной функции getDigitsSum найдите все года от 1 до 2030, сумма цифр которых равна 13.</p>
+
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigitsSum(num) {
+<span class="-n"></span>     let sum=0;
+<span class="-n"></span>     let digits=String(num).split('');
+<span class="-n"></span>
+<span class="-n"></span>     for (let digit of digits) {
+<span class="-n"></span>         sum +=Number(digit);
+<span class="-n"></span>     }
+<span class="-n"></span>     return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let res13 = [];
+<span class="-n"></span>
+<span class="-n"></span>for (let num = 1; num <= 2030; num++) {
+<span class="-n"></span>    if (getDigitsSum(num) === 13) {
+<span class="-n"></span>        res13.push(num);
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write('&lt;div style="max-width: 800px">' + res13.join(', ') + '&lt;/div>');
+</pre>
+        </div>
+
+        <script>
+            function getDigitsSum(num) {
+                let sum = 0;
+                let digits = String(num).split('');
+
+                for (let digit of digits) {
+                    sum += Number(digit);
+                }
+                return sum;
+            }
+
+            let res13 = [];
+
+            for (let num = 1; num <= 2030; num++) {
+                if (getDigitsSum(num) === 13) {
+                    res13.push(num);
+                }
+            }
+
+            document.write('<div style="max-width: 800px">' + res13.join(', ') + '</div>');
+        </script>
+
+        <h3>Задача 3</h3>
+
+        <p>Пусть дан какой-то массив с числами, например, такой:</p>
+
+        <p>[123, 456, 789]</p>
+
+        <p>Давайте сделаем так, чтобы цифры в каждом элементе массива были в обратном порядке. То есть из нашего массива
+            сделаем следующий:</p>
+
+        <p>[321, 654, 987] </p>
+
+        <p>Некий программист уже написал код, реализующий описанную задачу:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let nums=[123, 456, 789];
+<span class="-n"></span>let result=[];
+<span class="-n"></span>
+<span class="-n"></span>for (let num of nums) {
+<span class="-n"></span>result.push(String(num).split('').reverse().join(''));
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(result);
+// выведет [321, 654, 987]
+</pre>
+        </div>
+
+        <p>Переделайте приведенный код так, чтобы переворот числа выполняла отдельная функция.</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let nums = [123, 456, 789];
+<span class="-n"></span>let result = [];
+<span class="-n"></span>
+<span class="-n"></span>function reverseNum(nums) {
+<span class="-n"></span>for (let num of nums) {
+<span class="-n"></span>result.push(String(num).split('').reverse().join(''));
+<span class="-n"></span>}
+<span class="-n"></span>return result;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>document.write(reverseNum(nums));
+</pre>
+        </div>
+
+        <script>
+            let nums = [123, 456, 789];
+            let result = [];
+
+            function reverseNum(nums) {
+                for (let num of nums) {
+                    result.push(String(num).split('').reverse().join(''));
+                }
+                return result;
+            }
+
+            document.write(reverseNum(nums));
+        </script>
+
+        <h3>Задача 4</h3>
+
+        <p>Даны два числа. Необходимо проверить, равна ли сумма цифр первого числа сумме цифр второго числа. Некий
+            программист уже написал решение задачи, вот оно:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let num1=234;
+<span class="-n"></span>let num2=531;
+<span class="-n"></span>let digits1=String(num1).split('');
+<span class="-n"></span>let digitsSum1=0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit1 of digits1) {
+<span class="-n"></span>digitsSum1 +=Number(digit1);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let digits2=String(num1).split('');
+<span class="-n"></span>let digitsSum2=0;
+<span class="-n"></span>
+<span class="-n"></span>for (let digit2 of digits2) {
+<span class="-n"></span>digitsSum2 +=Number(digit2);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>if (digitsSum1==digitsSum2) {
+<span class="-n"></span>alert('суммы цифр совпадают');
+<span class="-n"></span>} else {
+<span class="-n"></span>alert('суммы цифр не совпадают');
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p> В чем недостатки приведенного кода? Переделайте код так, чтобы он был более удачным.</p>
+
+        <h3>Задача 5</h3>
+
+        <p>Дан массив с числами. Необходимо перебрать этот массив с числами и вывести в консоль нетривиальные делители
+            этих
+            чисел (то есть исключая число 1 и само число). Некий программист уже написал решение задачи:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let nums=[12, 24, 35, 14];
+<span class="-n"></span>
+<span class="-n"></span>for (let num of nums) {
+<span class="-n"></span>console.log(num + ': ' + getDivisors(num).join(', '));
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getDivisors(num) {
+<span class="-n"></span>let result = [];
+<span class="-n"></span>
+<span class="-n"></span>for (let i = 2; i &lt; num; i++) {
+<span class="-n"></span>if (num % i == 0) {
+<span class="-n"></span>result.push(num);
+<span class="-n"></span>}
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>return result;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>Программист не тестировал отдельно работу функции getDivisors, а написал весь код сразу и затем запустил его.
+            При запуске оказалось, что код работает как-то не так. Видимо, в функции getDivisors была допущена какая-то
+            ошибка.</p>
+
+        <p>Найдите и исправьте ошибку. Потестируйте отдельно функцию getDivisors, чтобы убедиться, что она работает
+            корректно после вашей правки. После того, как вы убедитесь в корректности работы функции - проверьте полный
+            код
+            решения задачи.</p>
 
 
 

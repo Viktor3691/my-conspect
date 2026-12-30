@@ -25,7 +25,8 @@
             <span class="arrow-left">&larr;</span><a data-mCurr="T"
                 href="../07.polz_funkcii/07-07-poiskOshibok.html">Поиск ошибок в коде с функциями JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="08-02-kombIspolzFunkci.html">Комбинация вспомогательных функций JavaScript</a><span
+                class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -77,10 +78,10 @@
 <span class="-n"></span>let arr = [1524, 1321, 4563, 7144, 2879];
 <span class="-n"></span>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>    if (checkDigitsPairsSum(elem)) {
     // используем нашу функцию
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>console.log(result);
@@ -93,15 +94,15 @@
             script.js
             <pre>
 <span class="-n"></span>function checkDigitsPairsSum(num) {
-<span class="-n"></span>let str = String(num);
-<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
-<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>    let str = String(num);
+<span class="-n"></span>    let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>    let sum2 = Number(str[2]) + Number(str[3]);
 <span class="-n"></span>
-<span class="-n"></span>if (sum1 == sum2) {
-<span class="-n"></span>return true;
-<span class="-n"></span>} else {
-<span class="-n"></span>return false;
-<span class="-n"></span>}
+<span class="-n"></span>    if (sum1 == sum2) {
+<span class="-n"></span>        return true;
+<span class="-n"></span>    } else {
+<span class="-n"></span>        return false;
+<span class="-n"></span>    }
 <span class="-n"></span>}
 </pre>
         </div>
@@ -112,11 +113,11 @@
             script.js
             <pre>
 <span class="-n"></span>function checkDigitsPairsSum(num) {
-<span class="-n"></span>let str = String(num);
-<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
-<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>     let str = String(num);
+<span class="-n"></span>     let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>     let sum2 = Number(str[2]) + Number(str[3]);
 <span class="-n"></span>
-<span class="-n"></span>return sum1 == sum2;
+<span class="-n"></span>     return sum1 == sum2;
 <span class="-n"></span>}
 </pre>
         </div>
@@ -130,19 +131,19 @@
 <span class="-n"></span>let arr = [1524, 1321, 4563, 7144, 2879];
 <span class="-n"></span>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>    if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>            result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>console.log(result);
 <span class="-n"></span>
 <span class="-n"></span>function checkDigitsPairsSum(num) {
-<span class="-n"></span>let str = String(num);
-<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
-<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>    let str = String(num);
+<span class="-n"></span>    let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>    let sum2 = Number(str[2]) + Number(str[3]);
 <span class="-n"></span>
-<span class="-n"></span>return sum1 == sum2;
+<span class="-n"></span>    return sum1 == sum2;
 <span class="-n"></span>}
 </pre>
         </div>
@@ -159,9 +160,9 @@
             script.js
             <pre>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>    if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 </pre>
         </div>
@@ -179,9 +180,9 @@
             script.js
             <pre>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>if (func(elem)) {
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>    if (func(elem)) {
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 </pre>
         </div>
@@ -196,13 +197,13 @@
             script.js
             <pre>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>let str = String(elem);
-<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
-<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>    let str = String(elem);
+<span class="-n"></span>    let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>    let sum2 = Number(str[2]) + Number(str[3]);
 <span class="-n"></span>
-<span class="-n"></span>if (sum1 == sum2) {
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>    if (sum1 == sum2) {
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 </pre>
         </div>
@@ -220,11 +221,11 @@
             script.js
             <pre>
 <span class="-n"></span>function checkDigitsPairsSum(num) {
-<span class="-n"></span>let str = String(num);
-<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
-<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>    let str = String(num);
+<span class="-n"></span>    let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>    let sum2 = Number(str[2]) + Number(str[3]);
 <span class="-n"></span>
-<span class="-n"></span>return sum1 == sum2;
+<span class="-n"></span>    return sum1 == sum2;
 <span class="-n"></span>}
 </pre>
         </div>
@@ -248,9 +249,9 @@
             script.js
             <pre>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>if (checkDigitsPairsSum(elem)) {
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>    if (checkDigitsPairsSum(elem)) {
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 </pre>
         </div>
@@ -261,13 +262,13 @@
             script.js
             <pre>
 <span class="-n"></span>for (let elem of arr) {
-<span class="-n"></span>let str = String(elem);
-<span class="-n"></span>let sum1 = Number(str[0]) + Number(str[1]);
-<span class="-n"></span>let sum2 = Number(str[2]) + Number(str[3]);
+<span class="-n"></span>    let str = String(elem);
+<span class="-n"></span>    let sum1 = Number(str[0]) + Number(str[1]);
+<span class="-n"></span>    let sum2 = Number(str[2]) + Number(str[3]);
 <span class="-n"></span>
-<span class="-n"></span>if (sum1 == sum2) {
-<span class="-n"></span>result.push(elem);
-<span class="-n"></span>}
+<span class="-n"></span>    if (sum1 == sum2) {
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
 <span class="-n"></span>}
 </pre>
         </div>
@@ -296,12 +297,12 @@
             script.js
             <pre>
 <span class="-n"></span>function isPrime(num) {
-<span class="-n"></span>for (let i = 2; i &lt; num; i++) {
-<span class="-n"></span>if (num % i==0) {
-<span class="-n"></span>return false;
-<span class="-n"></span>}
-<span class="-n"></span>}
-<span class="-n"></span>return true;
+<span class="-n"></span>    for (let i = 2; i &lt; num; i++) {
+<span class="-n"></span>        if (num % i==0) {
+<span class="-n"></span>            return false;
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>    return true;
 <span class="-n"></span>}
 </pre>
         </div>
@@ -313,9 +314,9 @@
             <pre>
 <span class="-n"></span>function isPrime(num) {
 <span class="-n"></span>    for (let i = 2; i &lt; num; i++) {
-<span class="-n"></span>    if (num % i==0) {
-<span class="-n"></span>        return false;
-<span class="-n"></span>    }
+<span class="-n"></span>        if (num % i==0) {
+<span class="-n"></span>            return false;
+<span class="-n"></span>        }
 <span class="-n"></span>}
 <span class="-n"></span>return true;
 <span class="-n"></span>}
@@ -444,7 +445,7 @@
 <span class="-n"></span>let result=[];
 <span class="-n"></span>
 <span class="-n"></span>for (let num of nums) {
-<span class="-n"></span>result.push(String(num).split('').reverse().join(''));
+<span class="-n"></span>    result.push(String(num).split('').reverse().join(''));
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>console.log(result);
@@ -461,10 +462,10 @@
 <span class="-n"></span>let result = [];
 <span class="-n"></span>
 <span class="-n"></span>function reverseNum(nums) {
-<span class="-n"></span>for (let num of nums) {
-<span class="-n"></span>result.push(String(num).split('').reverse().join(''));
-<span class="-n"></span>}
-<span class="-n"></span>return result;
+<span class="-n"></span>    for (let num of nums) {
+<span class="-n"></span>        result.push(String(num).split('').reverse().join(''));
+<span class="-n"></span>    }
+<span class="-n"></span>    return result;
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>document.write(reverseNum(nums));
@@ -499,25 +500,108 @@
 <span class="-n"></span>let digitsSum1=0;
 <span class="-n"></span>
 <span class="-n"></span>for (let digit1 of digits1) {
-<span class="-n"></span>digitsSum1 +=Number(digit1);
+<span class="-n"></span>    digitsSum1 +=Number(digit1);
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>let digits2=String(num1).split('');
 <span class="-n"></span>let digitsSum2=0;
 <span class="-n"></span>
 <span class="-n"></span>for (let digit2 of digits2) {
-<span class="-n"></span>digitsSum2 +=Number(digit2);
+<span class="-n"></span>    digitsSum2 +=Number(digit2);
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>if (digitsSum1==digitsSum2) {
-<span class="-n"></span>alert('суммы цифр совпадают');
+<span class="-n"></span>    alert('суммы цифр совпадают');
 <span class="-n"></span>} else {
-<span class="-n"></span>alert('суммы цифр не совпадают');
+<span class="-n"></span>    alert('суммы цифр не совпадают');
 <span class="-n"></span>}
 </pre>
         </div>
 
         <p> В чем недостатки приведенного кода? Переделайте код так, чтобы он был более удачным.</p>
+
+        <p><b>Недостатки</b></p>
+
+        <ul>
+            <li><b>Главная ошибка</b> — копипаст: во втором блоке написано String(num1).split('') вместо String(num2).
+                То есть
+                обе суммы
+                считаются от первого числа, и сравнение всегда даёт «совпадают». Для 234 и 531 суммы, кстати,
+                действительно равны (9 =
+                9), но код работает неверно для любых других пар — например, 234 и 532 тоже покажет «совпадают».
+                (копипаст - это жаргонное название операции «скопировать–вставить»)</li>
+            <li> <b>Дублирование кода:</b> два почти одинаковых блока вычисления суммы. Если логику нужно поменять,
+                придётся править в двух
+                местах — это прямой путь к ошибке, которая здесь и случилась. Правильное решение — функция.</li>
+            <li> <b>== вместо ===:</b> сравнение с приведением типов может дать неожиданные результаты. Здесь числа, так
+                что
+                пронесёт, но
+                правилом хорошего тона считается ===.</li>
+            <li> <b>Числа жёстко зашиты в код</b>— удобнее оформить как параметры функции, чтобы проверять любые пары.
+            </li>
+        </ul>
+
+        <p><b>Переделанный код</b></p>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result4"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigitsSum(num) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>    let digits = String(num).split('');
+<span class="-n"></span>
+<span class="-n"></span>    for (let digit of digits) {
+<span class="-n"></span>        sum += Number(digit);
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let num1 = 234;
+<span class="-n"></span>let num2 = 531;
+<span class="-n"></span>
+<span class="-n"></span>let res4 = document.querySelector('#result4');
+<span class="-n"></span>
+<span class="-n"></span>if (getDigitsSum(num1) === getDigitsSum(num2)) {
+<span class="-n"></span>    res4.textContent = 'суммы цифр совпадают';
+<span class="-n"></span>} else {
+<span class="-n"></span>    res4.textContent = 'суммы цифр не совпадают';
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <div id="result4"></div>
+
+        <script>
+            function getDigitsSum(num) {
+                let sum = 0;
+                let digits = String(num).split('');
+
+                for (let digit of digits) {
+                    sum += Number(digit);
+                }
+
+                return sum;
+            }
+
+            let num1 = 234;
+            let num2 = 531;
+
+            let res4 = document.querySelector('#result4');
+
+            if (getDigitsSum(num1) === getDigitsSum(num2)) {
+                res4.textContent = 'суммы цифр совпадают';
+            } else {
+                res4.textContent = 'суммы цифр не совпадают';
+            }
+        </script>
 
         <h3>Задача 5</h3>
 
@@ -531,22 +615,28 @@
 <span class="-n"></span>let nums=[12, 24, 35, 14];
 <span class="-n"></span>
 <span class="-n"></span>for (let num of nums) {
-<span class="-n"></span>console.log(num + ': ' + getDivisors(num).join(', '));
+<span class="-n"></span>    console.log(num + ': ' + getDivisors(num).join(', '));
 <span class="-n"></span>}
 <span class="-n"></span>
 <span class="-n"></span>function getDivisors(num) {
-<span class="-n"></span>let result = [];
+<span class="-n"></span>    let result = [];
 <span class="-n"></span>
-<span class="-n"></span>for (let i = 2; i &lt; num; i++) {
-<span class="-n"></span>if (num % i == 0) {
-<span class="-n"></span>result.push(num);
-<span class="-n"></span>}
-<span class="-n"></span>}
+<span class="-n"></span>    for (let i = 2; i &lt; num; i++) {
+<span class="-n"></span>        if (num % i == 0) {
+<span class="-n"></span>            result.push(num);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
 <span class="-n"></span>
-<span class="-n"></span>return result;
+<span class="-n"></span>    return result;
 <span class="-n"></span>}
+// 12: 12, 12, 12, 12
+//24: 24, 24, 24, 24, 24, 24
+//35: 35, 35
+//14: 14, 14
 </pre>
         </div>
+
+
 
         <p>Программист не тестировал отдельно работу функции getDivisors, а написал весь код сразу и затем запустил его.
             При запуске оказалось, что код работает как-то не так. Видимо, в функции getDivisors была допущена какая-то
@@ -556,6 +646,70 @@
             корректно после вашей правки. После того, как вы убедитесь в корректности работы функции - проверьте полный
             код
             решения задачи.</p>
+
+        <li>
+            <p> <b>Ошибка в функции getDivisors:</b> в массив пушится само число num вместо делителя i. Поэтому и
+                выводится «12:
+                12, 12, 12,
+                12» — вместо каждого найденного делителя в массив попадает исходное число.
+            </p>
+        </li>
+        <p><b>Исправление — одна строчка: <i>result.push(i);</b> // было: result.push(num)</i></p>
+
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result5"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let nums5 = [12, 24, 35, 14];
+<span class="-n"></span>let res5 = document.querySelector('#result5');
+<span class="-n"></span>
+<span class="-n"></span>for (let num of nums5) {
+<span class="-n"></span>    res5.innerHTML += num + ': ' + getDivisors(num).join(', ') + '&lt;br>';
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getDivisors(num) {
+<span class="-n"></span>    let result = [];
+<span class="-n"></span>
+<span class="-n"></span>    for (let i = 2; i < num; i++) {
+<span class="-n"></span>        if (num % i == 0) {
+<span class="-n"></span>            result.push(i);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return result;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <div id="result5"></div>
+
+        <script>
+            let nums5 = [12, 24, 35, 14];
+            let res5 = document.querySelector('#result5');
+
+            for (let num of nums5) {
+                res5.innerHTML += num + ': ' + getDivisors(num).join(', ') + '<br>';
+            }
+
+            function getDivisors(num) {
+                let result = [];
+
+                for (let i = 2; i < num; i++) {
+                    if (num % i == 0) {
+                        result.push(i);
+                    }
+                }
+
+                return result;
+            }
+        </script>
 
 
 

@@ -19,12 +19,14 @@
         <div data-e="subb">
             <a href="../index.html">Оглавление</a>
             <a href="razdel-08-praktika_funkcii.html">Практика на функции</a>
-            <a href="08-.html"># of 312</a>
+            <a href="08-02-kombIspolzFunkci.html">117 of 312</a>
         </div>
         <div data-e="subb">
-            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="#">#</a>
+            <span class="arrow-left">&larr;</span><a data-mCurr="T" href="08-01-pravilnoeIspolzFunkci.html">Правильное
+                использование функций JavaScript</a>
 
-            <a data-mCurr="T" href="#">#</a><span class="arrow-right">&rarr;</span>
+            <a data-mCurr="T" href="08-03-vspomogFunkciVnutriDrugihFunkci.html">Вспомогательные функции внутри других
+                функций в JavaScript</a><span class="arrow-right">&rarr;</span>
         </div>
 
     </header>
@@ -40,85 +42,306 @@
 
         <h2>Комбинация вспомогательных функций JavaScript</h2>
 
-        Пусть у нас дана функция getSum, возвращающая сумму элементов переданного массива:
+        <p>Пусть у нас дана функция getSum, возвращающая сумму элементов переданного массива:</p>
 
-        function getSum(arr) {
-        let sum = 0;
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum += elem;
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        for (let elem of arr) {
-        sum += elem;
-        }
+        <p>Пусть также дана функция getSquare, возвращающая квадрат переданного числа:</p>
 
-        return sum;
-        }
-        Пусть также дана функция getSquare, возвращающая квадрат переданного числа:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSquare(num) {
+<span class="-n"></span>    return num * num;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function getSquare(num) {
-        return num * num;
-        }
-        Пусть у нас есть какой-то массив с числами. Давайте найдем квадрат суммы элементов этого массива, используя
-        комбинацию
-        приведенных выше функций:
+        <p> Пусть у нас есть какой-то массив с числами. Давайте найдем квадрат суммы элементов этого массива, используя
+            комбинацию
+            приведенных выше функций:</p>
 
-        console.log( getSquare(getSum([1, 2, 3, 4, 5])) );
-        Задача 1⋕js.Pm.FP.AFC.1
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log( getSquare(getSum([1, 2, 3, 4, 5])) );
+</pre>
+        </div>
 
-        Дана функция getSum, находящая сумму элементов переданного массива:
 
-        function getSum(arr) {
-        let sum = 0;
+        <h3>Задача 1</h3>
 
-        for (let elem of arr) {
-        sum += Number(elem);
-        }
+        <p>Дана функция getSum, находящая сумму элементов переданного массива:</p>
 
-        return sum;
-        }
-        Дана функция getDigits, возвращающая массив цифр числа:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum += Number(elem);
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function getDigits(num) {
-        return String(num).split('');
-        }
-        Используя комбинацию приведенных функций найдите сумму цифр числа 12345.
+        <p>Дана функция getDigits, возвращающая массив цифр числа:</p>
 
-        Задача 2⋕js.Pm.FP.AFC.2
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+</pre>
+        </div>
+        <p> Используя комбинацию приведенных функций найдите сумму цифр числа 12345.</p>
 
-        Дано число. Нужно найти его делители (без 1 и самого числа), а затем найти среднее арифметическое (сумма делить
-        на
-        количество) делителей числа и вывести результат на экран. Некий программист уже написал решение задачи:
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result1"&gt;&lt;/div&gt;
+</pre>
+        </div>
 
-        console.log( getAvg(getDivisors(24)) );
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let res1 = document.querySelector('#result1');
+<span class="-n"></span>let num = 12345;
+<span class="-n"></span>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>        for (let elem of arr) {
+<span class="-n"></span>            sum += Number(elem);
+<span class="-n"></span>        }
+<span class="-n"></span>
+<span class="-n"></span>        return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let arr = getDigits(num);
+<span class="-n"></span>
+<span class="-n"></span>res1.innerHTML = getSum(arr);
+</pre>
+        </div>
 
-        // Нахождение среднего арифметического:
-        function getAvg(arr) {
-        let sum = 0;
+        <div id="result1"></div>
 
-        for (let elem of arr) {
-        sum = elem;
-        }
+        <script>
+            let res1 = document.querySelector('#result1');
+            let num = 12345;
 
-        return sum / arr.length;
-        }
+            function getSum(arr) {
+                let sum = 0;
 
-        // Нахождение массива делителей числа:
-        function getDivisors(num) {
-        let result = [];
+                for (let elem of arr) {
+                    sum += Number(elem);
+                }
 
-        for (let i = 2; i > num; i++) {
-        if (num % i == 0) {
-        result.push(i);
-        }
-        }
-        }
-        Программист не тестировал отдельно работу своих функций, а написал весь код сразу и затем запустил его. При
-        запуске
-        оказалось, что код работает неверно.
+                return sum;
+            }
 
-        Найдите и исправьте ошибки программиста. Потестируйте отдельно работу всех функций, чтобы убедиться, что они
-        работают
-        корректно после ваших правок. После того, как вы убедитесь в корректности работы функций - проверьте полный код
-        решения
-        задачи.
+            function getDigits(num) {
+                return String(num).split('');
+            }
+
+            let arr = getDigits(num);
+
+            res1.innerHTML = getSum(arr);
+        </script>
+
+        <h3>Задача 2</h3>
+
+        <p>Дано число. Нужно найти его делители (без 1 и самого числа), а затем найти среднее арифметическое (сумма
+            делить
+            на
+            количество) делителей числа и вывести результат на экран. Некий программист уже написал решение задачи:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span> console.log( getAvg(getDivisors(24)) );
+// Нахождение среднего арифметического:
+<span class="-n"></span>function getAvg(arr) {
+<span class="-n"></span>
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum = elem;
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum / arr.length;
+<span class="-n"></span>}
+// Нахождение массива делителей числа:
+<span class="-n"></span>function getDivisors(num) {
+<span class="-n"></span>    let result = [];
+<span class="-n"></span>
+<span class="-n"></span>    for (let i = 2; i > num; i++) {
+<span class="-n"></span>        if (num % i == 0) {
+<span class="-n"></span>            result.push(i);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>}
+// Uncaught TypeError: arr is not iterable
+at getAvg (08-02-kombIspolzFunkci.html:167:34)
+at 08-02-kombIspolzFunkci.html:162:25
+
+</pre>
+        </div>
+
+
+
+
+        <p> Программист не тестировал отдельно работу своих функций, а написал весь код сразу и затем запустил его. При
+            запуске
+            оказалось, что код работает неверно.</p>
+
+        <p> Найдите и исправьте ошибки программиста. Потестируйте отдельно работу всех функций, чтобы убедиться, что они
+            работают
+            корректно после ваших правок. После того, как вы убедитесь в корректности работы функций - проверьте полный
+            код
+            решения
+            задачи.</p>
+
+        <script>
+            console.log(getAvg(getDivisors(24)));
+            // Нахождение среднего арифметического:
+            function getAvg(arr) {
+
+                let sum = 0;
+                for (let elem of arr) {
+                    sum = elem;
+                }
+
+                return sum / arr.length;
+            }
+            // Нахождение массива делителей числа:
+            function getDivisors(num) {
+                let result = [];
+
+                for (let i = 2; i > num; i++) {
+                    if (num % i == 0) {
+                        result.push(i);
+                    }
+                }
+            }
+        </script>
+
+        <p><b>Решение</b></p>
+
+        <p>В этом коде уже три ошибки, и та ошибка в консоли (arr is not iterable) — только верхушка айсберга. Разберём
+            по порядку.</p>
+
+        <ul>
+            <li> <b>Ошибка 1.</b> Условие цикла в getDivisors. Написано for (let i = 2; i > num; i++). Проверка 2 > 24
+                ложна с первого же шага —
+                цикл не выполняется ни разу. Должно быть i < num: <p>for (let i = 2; i < num; i++) </p>
+            </li>
+            <li> <b>Ошибка 2.</b> Нет <b>return result;</b>. Функция накапливает делители в массив result, но не
+                возвращает
+                его. <b>Без return любая
+                    функция в JavaScript отдаёт undefined.</b> Именно поэтому getAvg получил undefined вместо массива и
+                цикл
+                for...of упал с
+                «arr is not iterable».</li>
+            <li> <b>Ошибка 3.</b> <i>В getAvg</i> не накапливается сумма. Написано sum = elem; — на каждой итерации
+                сумма затирается текущим элементом,
+                и в итоге вернётся последний делитель, делённый на длину. <b>Нужно sum += elem;.</b></li>
+        </ul>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result2"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let res2 = document.querySelector('#result2');
+<span class="-n"></span>
+// Нахождение массива делителей числа:
+<span class="-n"></span>function getDivisors(num) {
+<span class="-n"></span>    let result = [];
+<span class="-n"></span>
+<span class="-n"></span>    for (let i = 2; i < num; i++) {
+<span class="-n"></span>        if (num % i == 0) {
+<span class="-n"></span>            result.push(i);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return result;
+<span class="-n"></span>}
+// Нахождение среднего арифметического:
+<span class="-n"></span>function getAvg(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum += elem;
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum / arr.length;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>res2.innerHTML = getAvg(getDivisors(24));
+// (сумма делителей 24: 2 + 3 + 4 + 6 + 8 + 12 = 35, делим на 6 → 5.833…)
+</pre>
+        </div>
+
+        <div id="result2"></div>
+
+        <script>
+            let res2 = document.querySelector('#result2');
+
+
+            // Нахождение массива делителей числа:
+            function getDivisors(num) {
+                let result = [];
+
+                for (let i = 2; i < num; i++) {
+                    if (num % i == 0) {
+                        result.push(i);
+                    }
+                }
+
+                return result;
+            }
+
+            // Нахождение среднего арифметического:
+            function getAvg(arr) {
+                let sum = 0;
+
+                for (let elem of arr) {
+                    sum += elem;
+                }
+
+                return sum / arr.length;
+            }
+
+            res2.innerHTML = getAvg(getDivisors(24));
+
+        </script>
 
 
 

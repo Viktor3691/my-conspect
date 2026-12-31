@@ -41,80 +41,194 @@
 
         <h2>Вспомогательные функции внутри других функций в JavaScript</h2>
 
-        В данном уроке я покажу вам, как решать более сложные задачи, используя комбинации вспомогательных функций.
-        Давайте
-        рассмотрим условие задачи.
+        <p> В данном уроке я покажу вам, как решать более сложные задачи, используя комбинации вспомогательных функций.
+            Давайте
+            рассмотрим условие задачи.</p>
 
-        Пусть у нас дан массив с числами. Решим следующую задачу: запишем в новый массив только те элементы, сумма цифр
-        в
-        которых от 1 до 9.
+        <p>Пусть у нас дан массив с числами. Решим следующую задачу: запишем в новый массив только те элементы, сумма
+            цифр
+            в
+            которых от 1 до 9. </p>
 
-        Я начну решение с разработки вспомогательной функции getDigits (digit - цифра), которая параметром будет
-        принимать
-        число, а возвращать массив цифр. Вот эта функция:
+        <p>Я начну решение с разработки вспомогательной функции getDigits (digit - цифра), которая параметром будет
+            принимать
+            число, а возвращать массив цифр. Вот эта функция:</p>
 
-        function getDigits(num) {
-        let str = String(num);
-        return str.split('');
-        }
-        Этот код можно переписать короче в одну строчку:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    let str = String(num);
+<span class="-n"></span>    return str.split('');
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function getDigits(num) {
-        return String(num).split('');
-        }
-        Давайте потестируем нашу функцию на каком-нибудь числе:
+        <p>Этот код можно переписать короче в одну строчку:</p>
 
-        console.log(getDigits(123)); // выведет ['1', '2', '3']
-        Обратите внимание на то, что функция вернула массив строк, а не массив чисел. Это результат работы split.
-        Давайте здесь
-        с этим ничего не будем делать, а просто учтем в дальнейшем.
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        Следующая функция, которую я хотел бы написать - это функция getSum, параметром принимающая массив и
-        возвращающая сумму
-        элементов этого массива. Пусть эта функция работает и с массивом чисел, и с массивом строк. Мы достигнем этого с
-        помощью
-        функции Number, в которую мы обернем элементы нашего массива:
+        <p>Давайте потестируем нашу функцию на каком-нибудь числе:</p>
 
-        function getSum(arr) {
-        let sum = 0;
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>console.log(getDigits(123)); // выведет ['1', '2', '3']
+</pre>
+        </div>
 
-        for (let elem of arr) {
-        sum += Number(elem);
-        }
+        <p>Обратите внимание на то, что функция вернула массив строк, а не массив чисел. Это результат работы split.
+            Давайте здесь
+            с этим ничего не будем делать, а просто учтем в дальнейшем.</p>
 
-        return sum;
-        }
-        Давайте потестируем комбинацию наших двух функций - найдем сумму цифр заданного числа:
+        <p> Следующая функция, которую я хотел бы написать - это функция getSum, параметром принимающая массив и
+            возвращающая сумму
+            элементов этого массива. Пусть эта функция работает и с массивом чисел, и с массивом строк. Мы достигнем
+            этого с
+            помощью
+            функции Number, в которую мы обернем элементы нашего массива:</p>
 
-        let sum = getSum(getDigits(123));
-        alert(sum); // выведет 6
-        Следующая функция, которую мне хотелось бы иметь - это функция inRange, которая параметром принимает число и
-        возвращает
-        true, если сумма цифр этого числа от 1 до 9, и false - если это не так. Вот эта функция:
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum += Number(elem);
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+</pre>
+        </div>
 
-        function inRange(num) {
-        let sum = getSum(getDigits(num)); // используем вспомогательные функции
+        <p>Давайте потестируем комбинацию наших двух функций - найдем сумму цифр заданного числа:</p>
 
-        if (sum >= 1 && sum <= 9) { return true; } else { return false; } } Можно переписать функцию inRange в более
-            короткой форме: function inRange(num) { let sum=getSum(getDigits(num)); return sum>= 1 && sum <= 9; }
-                Давайте теперь решим нашу исходную задачу. Напомню ее: дан массив с числами, запишем в новый массив
-                только те элементы, сумма цифр в которых от 1 до 9. Для этого возьмем массив с числами, переберем его
-                циклом и в цикле с помощью нашей функции inRange будем проверять, подходит ли нам этот элемент массива.
-                Если подходит - забираем его себе: let arr=[12, 19, 28, 13, 14, 345]; let result=[]; for (let elem of
-                arr) { if (inRange(elem)) { // если подходит - берем result.push(elem); } } console.log(result);
-                Окончательное решение будет выглядеть так: let arr=[12, 19, 28, 13, 14, 345]; let result=[]; function
-                inRange(num) { let sum=getSum(getDigits(num)); return sum>= 1 && sum <= 9; } function getSum(arr) { let
-                    sum=0; for (let elem of arr) { sum +=Number(elem); } return sum; } function getDigits(num) { return
-                    String(num).split(''); } for (let elem of arr) { if (inRange(elem)) { result.push(elem); } }
-                    console.log(result); Задача 1⋕js.Pm.FP.AFIF.1 Самостоятельно, не подсматривая в мой код, повторите
-                    решение описанной задачи. </main>
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let sum = getSum(getDigits(123));
+<span class="-n"></span>alert(sum); // выведет 6
+</pre>
+        </div>
 
-                    <footer data-w="nict/finf">
-                        <span data-e="text">Мой личный конспект © 2026</span>
-                    </footer>
+        <p>Следующая функция, которую мне хотелось бы иметь - это функция inRange, которая параметром принимает число и
+            возвращает
+            true, если сумма цифр этого числа от 1 до 9, и false - если это не так. </p>
 
-                    <script src="../js/loader.js" defer></script>
-                    <script src="../js/app.js" defer></script>
+        <p>Вот эта функция:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function inRange(num) {
+<span class="-n"></span>    let sum = getSum(getDigits(num));
+// используем вспомогательные функции
+<span class="-n"></span>    if (sum >= 1 && sum &lt;= 9) {
+<span class="-n"></span>        return true;
+<span class="-n"></span>    } else {
+<span class="-n"></span>        return false;
+<span class="-n"></span>    }
+<span class="-n"></span>}
+</pre>
+        </div>
+
+
+        <p>Можно переписать функцию inRange в более короткой форме:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function inRange(num) {
+<span class="-n"></span>    let sum=getSum(getDigits(num));
+<span class="-n"></span>
+<span class="-n"></span>    return sum>= 1 && sum &lt;= 9;
+<span class="-n"></span>}
+</pre>
+        </div>
+
+        <p>Давайте теперь решим нашу исходную задачу. Напомню ее: дан массив с числами, запишем в новый массив только те
+            элементы, сумма цифр в которых от 1 до 9. Для этого возьмем массив с числами, переберем его
+            циклом и в цикле с помощью нашей функции inRange будем проверять, подходит ли нам этот элемент массива. </p>
+
+        <p>Если подходит - забираем его себе:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr=[12, 19, 28, 13, 14, 345];
+<span class="-n"></span>    let result=[];
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        if (inRange(elem)) {
+    // если подходит - берем
+<span class="-n"></span>            result.push(elem);
+<span class="-n"></span>        }
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(result);
+</pre>
+        </div>
+
+        <p>Окончательное решение будет выглядеть так:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr=[12, 19, 28, 13, 14, 345];
+<span class="-n"></span>let result=[];
+<span class="-n"></span>
+<span class="-n"></span>function inRange(num) {
+<span class="-n"></span>     let sum=getSum(getDigits(num));
+<span class="-n"></span>
+<span class="-n"></span>     return sum>= 1 && sum &lt;= 9;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>    let sum=0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum +=Number(elem);
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>    if (inRange(elem)) {
+<span class="-n"></span>        result.push(elem);
+<span class="-n"></span>    }
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>console.log(result);
+</pre>
+        </div>
+
+        <h3>Задача 1 </h3>
+
+        <p>Самостоятельно, не подсматривая в мой код, повторите решение
+            описанной задачи.</p>
+
+    </main>
+
+    <footer data-w="nict/finf">
+        <span data-e="text">Мой личный конспект © 2026</span>
+    </footer>
+
+    <script src="../js/loader.js" defer></script>
+    <script src="../js/app.js" defer></script>
 </body>
 
 </html>

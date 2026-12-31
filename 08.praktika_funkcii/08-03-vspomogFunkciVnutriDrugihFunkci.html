@@ -84,6 +84,50 @@
 </pre>
         </div>
 
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result1&gt;&lt;/div&gt;
+        </pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    let str = String(num);
+<span class="-n"></span>    return str.split('');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let res1 = document.querySelector('#result1');
+<span class="-n"></span>res1.innerHTML = getDigits(123);
+</pre>
+        </div>
+
+
+
+        <div id="result1"></div>
+
+        <script>
+            function getDigits(num) {
+                let str = String(num);
+                return str.split('');
+            }
+
+            function getDigits(num) {
+                return String(num).split('');
+            }
+
+            let res1 = document.querySelector('#result1');
+            res1.innerHTML = getDigits(123);
+        </script>
+
+
+
         <p>Обратите внимание на то, что функция вернула массив строк, а не массив чисел. Это результат работы split.
             Давайте здесь
             с этим ничего не будем делать, а просто учтем в дальнейшем.</p>
@@ -112,6 +156,7 @@
 
         <p>Давайте потестируем комбинацию наших двух функций - найдем сумму цифр заданного числа:</p>
 
+
         <div data-w="bock/code">
             script.js
             <pre>
@@ -119,6 +164,53 @@
 <span class="-n"></span>alert(sum); // выведет 6
 </pre>
         </div>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result2&gt;&lt;/div&gt;
+        </pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>sum += Number(elem);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let sum = getSum(getDigits(123));
+<span class="-n"></span>
+<span class="-n"></span>let res2 = document.querySelector('#result2');
+<span class="-n"></span>res2.innerHTML = sum;
+</pre>
+        </div>
+
+
+        <div id="result2"></div>
+
+        <script>
+            function getSum(arr) {
+                let sum = 0;
+
+                for (let elem of arr) {
+                    sum += Number(elem);
+                }
+
+                return sum;
+            }
+
+            let sum = getSum(getDigits(123));
+
+            let res2 = document.querySelector('#result2');
+            res2.innerHTML = sum;
+        </script>
 
         <p>Следующая функция, которую мне хотелось бы иметь - это функция inRange, которая параметром принимает число и
             возвращает
@@ -216,14 +308,256 @@
 </pre>
         </div>
 
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result3&gt;&lt;/div&gt;
+    </pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr = [12, 19, 28, 13, 14, 345];
+<span class="-n"></span>let result = [];
+<span class="-n"></span>
+<span class="-n"></span>function inRange(num) {
+<span class="-n"></span>    let sum = getSum(getDigits(num));
+<span class="-n"></span>    return sum >= 1 && sum <= 9;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getSum(arr) {
+<span class="-n"></span>    let sum=0;
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        sum +=Number(elem);
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+<span class="-n"></span>for (let elem of arr) {
+<span class="-n"></span>     if (inRange(elem)) {
+<span class="-n"></span>         result.push(elem);
+<span class="-n"></span>     }
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let res3=document.querySelector('#result3');
+<span class="-n"></span>res3.innerHTML=result;
+</pre>
+        </div>
+
+        <div id="result3"></div>
+
+        <script>
+            let arr = [12, 19, 28, 13, 14, 345];
+            let result = [];
+
+            function inRange(num) {
+                let sum = getSum(getDigits(num));
+
+                return sum >= 1 && sum <= 9;
+            }
+
+            function getSum(arr) {
+                let sum = 0;
+
+                for (let elem of arr) {
+                    sum += Number(elem);
+                }
+
+                return sum;
+            }
+
+            function getDigits(num) {
+                return String(num).split('');
+            }
+
+            for (let elem of arr) {
+                if (inRange(elem)) {
+                    result.push(elem);
+                }
+            }
+
+            let res3 = document.querySelector('#result3');
+            res3.innerHTML = result;
+        </script>
+
         <h3>Задача 1 </h3>
 
         <p>Самостоятельно, не подсматривая в мой код, повторите решение
             описанной задачи.</p>
 
+        <p><b>Разбор исходной задачи</b></p>
+
+        <p>Сначала пишем функции-кирпичики, а потом собираем из них решение:</p>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>// массив цифр числа
+<span class="-n"></span>function getDigits(num) {
+<span class="-n"></span>    return String(num).split('');
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>// сумма цифр числа
+<span class="-n"></span>function getDigitsSum(num) {
+<span class="-n"></span>    let sum = 0;
+<span class="-n"></span>
+<span class="-n"></span>    for (let digit of getDigits(num)) {
+<span class="-n"></span>        sum += Number(digit);
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return sum;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>// фильтрация массива по условию
+<span class="-n"></span>function filter(arr, func) {
+<span class="-n"></span>    let result = [];
+<span class="-n"></span>
+<span class="-n"></span>    for (let elem of arr) {
+<span class="-n"></span>        if (func(elem) === true) {
+<span class="-n"></span>            result.push(elem);
+<span class="-n"></span>        }
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return result;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let arr1 = [12, 19, 123, 4, 256, 8, 38];
+<span class="-n"></span>let result1 = filter(arr, elem => getDigitsSum(elem) >= 1 && getDigitsSum(elem) <= 9);
+<span class="-n"></span>
+<span class="-n"></span>let res4 = document.querySelector('#result4');
+<span class="-n"></span>res4.innerHTML = result1
+</pre>
+        </div>
+
+        <div id="result4"></div>
+
+        <script>
+            // массив цифр числа
+            function getDigits(num) {
+                return String(num).split('');
+            }
+
+            // сумма цифр числа
+            function getDigitsSum(num) {
+                let sum = 0;
+                for (let digit of getDigits(num)) {
+                    sum += Number(digit);
+                }
+                return sum;
+            }
+
+            // фильтрация массива по условию
+            function filter(arr, func) {
+                let result = [];
+                for (let elem of arr) {
+                    if (func(elem) === true) {
+                        result.push(elem);
+                    }
+                }
+                return result;
+            }
+
+
+
+            let arr1 = [12, 19, 123, 4, 256, 8, 38, 121, 44];
+            let result1 = filter(arr, elem => getDigitsSum(elem) >= 1 && getDigitsSum(elem) <= 9);
+
+            let res4 = document.querySelector('#result4');
+            res4.innerHTML = result1
+
+        </script>
+
+        <p><b>Подобные задачи</b></p>
+
+        <p><b>1. Сумма цифр чётная</b></p>
+
+        <p>Меняется только условие — вся остальная структура та же:</p>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="result5&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let result2 = filter(arr, elem => getDigitsSum(elem) % 2 === 0);
+<span class="-n"></span>
+<span class="-n"></span>let res5 = document.querySelector('#result5');
+<span class="-n"></span>res5.innerHTML = result2;
+</pre>
+        </div>
+
+        <div id="result5"></div>
+
+        <script>
+            let result2 = filter(arr, elem => getDigitsSum(elem) % 2 === 0);
+
+            let res5 = document.querySelector('#result5');
+            res5.innerHTML = result2;
+        </script>
+
+        <p><b>2. Произведение цифр больше их суммы</b></p>
+
+        <p>Добавляем ещё один кирпичик — getDigitsProd, пользуемся уже готовым getDigitsSum:</p>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="task1&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function getDigitsProd(num) {
+<span class="-n"></span>    let prod = 1;
+<span class="-n"></span>        for (let digit of getDigits(num)) {
+<span class="-n"></span>            prod *= Number(digit);
+<span class="-n"></span>        }
+<span class="-n"></span>    return prod;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result3 = filter(arr, elem => getDigitsProd(elem) > getDigitsSum(elem));
+<span class="-n"></span>
+<span class="-n"></span>let res6 = document.querySelector('#task1');
+<span class="-n"></span>res6.innerHTML = result3;
+</pre>
+        </div>
+
+        <div id="task1"></div>
+
+        <script>
+            function getDigitsProd(num) {
+                let prod = 1;
+                for (let digit of getDigits(num)) {
+                    prod *= Number(digit);
+                }
+                return prod;
+            }
+
+            let result3 = filter(arr, elem => getDigitsProd(elem) > getDigitsSum(elem));
+
+            let res6 = document.querySelector('#task1');
+            res6.innerHTML = result3;
+        </script>
+
+
+
+
+
+
     </main>
 
-    <footer data-w="nict/finf">
+    <footer data-w=" nict/finf">
         <span data-e="text">Мой личный конспект © 2026</span>
     </footer>
 

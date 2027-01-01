@@ -385,11 +385,6 @@
             res3.innerHTML = result;
         </script>
 
-        <h3>Задача 1 </h3>
-
-        <p>Самостоятельно, не подсматривая в мой код, повторите решение
-            описанной задачи.</p>
-
         <p><b>Разбор исходной задачи</b></p>
 
         <p>Сначала пишем функции-кирпичики, а потом собираем из них решение:</p>
@@ -511,7 +506,7 @@
         <div data-w="bock/code">
             HTML
             <pre>
-<span class="-n"></span>&lt;div id="task1&gt;&lt;/div&gt;
+<span class="-n"></span>&lt;div id="task1"&gt;&lt;/div&gt;
 </pre>
         </div>
 
@@ -550,7 +545,183 @@
             res6.innerHTML = result3;
         </script>
 
+        <p><b>3. Сумма цифр делится на 3 (признак делимости)</b></p>
 
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="task2"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isDiv3(num) {
+<span class="-n"></span>return getDigitsSum(num) % 3 === 0;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result4 = filter(arr, isDiv3);
+<span class="-n"></span>
+<span class="-n"></span>let res7 = document.querySelector('#task2');
+<span class="-n"></span>res7.innerHTML = result4;
+</pre>
+        </div>
+
+        <div id="task2"></div>
+
+        <script>
+            function isDiv3(num) {
+                return getDigitsSum(num) % 3 === 0;
+            }
+
+            let result4 = filter(arr, isDiv3);
+
+            let res7 = document.querySelector('#task2');
+            res7.innerHTML = result4;
+        </script>
+
+        <p><b>4. Простые числа</b></p>
+
+        <p>Здесь свои кирпичики — делитель и проверка простоты:</p>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="task3"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>function isDivisor(num, del) {
+<span class="-n"></span>    return num % del === 0;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>function isPrime(num) {
+<span class="-n"></span>    if (num < 2) return false;
+<span class="-n"></span>    for (let i = 2; i < num; i++) {
+<span class="-n"></span>        if (isDivisor(num, i)) return false;
+<span class="-n"></span>    }
+<span class="-n"></span>
+<span class="-n"></span>    return true
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let result5 = filter(arr, isPrime);
+<span class="-n"></span>
+<span class="-n"></span>let res8 = document.querySelector('#task3');
+<span class="-n"></span>res8.innerHTML = result5;
+</pre>
+        </div>
+
+
+
+        <div id="task3"></div>
+
+        <script>
+            function isDivisor(num, del) {
+                return num % del === 0;
+            }
+
+            function isPrime(num) {
+                if (num < 2) return false;
+                for (let i = 2; i < num; i++) {
+                    if (isDivisor(num, i)) return false;
+                }
+                return true;
+            }
+
+            let result5 = filter(arr, isPrime);
+
+            let res8 = document.querySelector('#task3');
+            res8.innerHTML = result5;
+        </script>
+
+        <p><b>5. То же самое со строками</b></p>
+
+        <p>Тот же приём работает не только с числами — вспомогательные функции просто другие:</p>
+
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="task4"&gt;&lt;/div&gt;
+<span class="-n"></span>&lt;div id="task4_1"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let strArr = ['abba', 'hello', 'окно', 'шалаш'];
+<span class="-n"></span>
+<span class="-n"></span>// первая буква = последняя
+<span class="-n"></span>function isFirstLastEqual(str) {
+<span class="-n"></span>    return str[0] === str[str.length - 1];
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>// длина от 4 до 6
+<span class="-n"></span>function isRightLength(str) {
+<span class="-n"></span>    return str.length >= 4 && str.length <= 6;
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>let res9 = document.querySelector('#task4');
+<span class="-n"></span>res9.innerHTML = (filter(strArr, isFirstLastEqual));
+<span class="-n"></span>
+<span class="-n"></span>let res9_1 = document.querySelector('#task4_1');
+<span class="-n"></span>res9_1.innerHTML = (filter(strArr, isRightLength));
+</pre>
+        </div>
+
+        <div id="task4"></div>
+        <div id="task4_1"></div>
+
+        <script>
+            let strArr = ['abba', 'hello', 'окно', 'шалаш'];
+
+            // первая буква = последняя
+            function isFirstLastEqual(str) {
+                return str[0] === str[str.length - 1];
+            }
+
+            // длина от 4 до 6
+            function isRightLength(str) {
+                return str.length >= 4 && str.length <= 6;
+            }
+
+            let res9 = document.querySelector('#task4');
+            res9.innerHTML = (filter(strArr, isFirstLastEqual));
+
+            let res9_1 = document.querySelector('#task4_1');
+            res9_1.innerHTML = (filter(strArr, isRightLength));
+        </script>
+
+        <p><b>Как решать такие задачи самому</b></p>
+
+        <p>Схема одна и та же:</p>
+
+        <ol>
+            <li>Прочитай условие и выпиши, какой <b>признак</b> элемента проверяется («сумма цифр от 1 до 9», «число
+                простое», «первая буква =
+                последняя»).</li>
+            <li>Напиши вспомогательную функцию, которая проверяет этот признак для <b>одного</b> элемента.</li>
+            <li>Если признак сложный — разбей его на более мелкие функции <b><i>(как getDigits → getDigitsSum).</i></b>
+            </li>
+            <li>Прогони массив через <b><i>filter</i></b> с этой функцией.</li>
+        </ol>
+
+        <h3>Задача 1 </h3>
+
+        <p>Дан массив с числами. Запишите в новый массив только те элементы, у которых сумма цифр чётна. [11, 12, 13,
+            14, 15, 16, 111, 112, 113, 114, 115, 116] </p>
+
+        <script>
+            let arr2 = [11, 12, 13, 14, 15, 16, 111, 112, 113, 114, 115, 116];
+
+
+
+
+        </script>
 
 
 

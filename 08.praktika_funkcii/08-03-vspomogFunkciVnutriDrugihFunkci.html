@@ -715,12 +715,54 @@
         <p>Дан массив с числами. Запишите в новый массив только те элементы, у которых сумма цифр чётна. [11, 12, 13,
             14, 15, 16, 111, 112, 113, 114, 115, 116] </p>
 
+        <div data-w="bock/code">
+            HTML
+            <pre>
+<span class="-n"></span>&lt;div id="task5"&gt;&lt;/div&gt;
+</pre>
+        </div>
+
+        <div data-w="bock/code">
+            script.js
+            <pre>
+<span class="-n"></span>let arr2 = [11, 12, 13, 14, 15, 16, 111, 112, 113, 114, 115, 116];
+<span class="-n"></span>
+<span class="-n"></span>// Функция для вычисления суммы цифр числа
+<span class="-n"></span>function sumDigits(num) {
+<span class="-n"></span>    return Math.abs(num)
+<span class="-n"></span>        .toString()
+<span class="-n"></span>        .split('')
+<span class="-n"></span>        .reduce((sum, digit) => sum + Number(digit), 0);
+<span class="-n"></span>}
+<span class="-n"></span>
+<span class="-n"></span>// Фильтруем элементы с чётной суммой цифр
+<span class="-n"></span>let result6 = arr2.filter(num => sumDigits(num) % 2 === 0);
+<span class="-n"></span>
+<span class="-n"></span>let res10 = document.querySelector('#task5');
+<span class="-n"></span>res10.innerHTML = result6;
+</pre>
+        </div>
+
+
+
+        <div id="task5"></div>
+
         <script>
             let arr2 = [11, 12, 13, 14, 15, 16, 111, 112, 113, 114, 115, 116];
 
+            // Функция для вычисления суммы цифр числа
+            function sumDigits(num) {
+                return Math.abs(num)
+                    .toString()
+                    .split('')
+                    .reduce((sum, digit) => sum + Number(digit), 0);
+            }
 
+            // Фильтруем элементы с чётной суммой цифр
+            let result6 = arr2.filter(num => sumDigits(num) % 2 === 0);
 
-
+            let res10 = document.querySelector('#task5');
+            res10.innerHTML = result6;
         </script>
 
 
